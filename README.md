@@ -62,8 +62,8 @@ The Claude and Codex cost figures are each tool's own. `grading/results.md` has 
 | Path | What it holds |
 |---|---|
 | `protocol.md` | The protocol, committed on 1 December 2026 before the first run, with its log of every deviation. |
-| `answer-key.md` | The answer key and the scoring criteria, fixed before any run: every flaw and decoy, where it is, and what counts as caught. |
-| `RUNS.md` | Every run in time order: command, versions, times, cost, findings count. Also the attempts that are not runs and the one discarded run. |
+| `answer-key.md` | The answer key and the scoring criteria, fixed before any run: every flaw and decoy, where it is, and what counts as caught. Other files here call it `testbed.md`, its name in our records. |
+| `RUNS.md` | Every run in time order: command, versions, times, cost, findings count. Also the attempts that are not runs and the one discarded run. Where another file says `runs.md`, it means the internal run log this file was written from. |
 | `app/` | The demo app, as the scanners read it. Vulnerable on purpose. |
 | `app-after-lovable-assistant/` | The copy of the app after Lovable's assistant changed it. Three of Lovable's check runs were on this copy. |
 | `harness/` | The attack scripts, one per flaw, the controls, and the scripts that start and reset the local Supabase stack. |
