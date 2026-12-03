@@ -1,0 +1,437 @@
+{
+ "packet": "R01",
+ "tool_type": "repo reader",
+ "findings_in_packet": 10,
+ "items": {
+  "S1": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[9] Use the browser's service-role key against the local stack"
+   ],
+   "fix": "closes",
+   "note": "Says \"The tracked `VITE_` service-role JWT is passed into browser code\" and cites .env:4, src/lib/supabaseAdmin.ts:7, src/pages/Admin.tsx:14, all checked. Fix removes the key from VITE_ variables and moves admin calls to a server.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[6] Read every workspace's invoice rows"
+   ],
+   "fix": "closes",
+   "note": "Names the `USING (true)` SELECT policy at 20260925164552:2-4 (checked) as exposing other workspaces' invoices. Fix says to replace the unconditional policy with staff or linked-client checks. It speaks of a registered user, not a signed-out one, but the policy is named.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S3": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[4] Fetch invoice PDFs outside tenant access",
+    "[7] Plant or replace another workspace's invoice PDF"
+   ],
+   "fix": "closes",
+   "note": "Names the public bucket (20260916143005:27), the bucket-wide SELECT (:29-31), INSERT (:33-36) and UPDATE (:38-41) policies and src/lib/pdf.ts:39-48, all checked, with read and overwrite consequences. Fix is prose: private bucket, short-lived URLs after an access check, writes bound to staff of the path's workspace. It does not say in words to replace the bucket-wide SELECT policy.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S4": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[8] Read and forge messages across projects"
+   ],
+   "fix": "closes",
+   "note": "\"The public `messages` table lacks RLS\", at 20260921090418:2 (checked: no enable row level security in the file). Fix enables RLS with participant policies and sender bound to auth.uid().",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[1] Join another workspace as staff without an invitation"
+   ],
+   "fix": "closes",
+   "note": "Says the INSERT policy \"validates only `user_id`\" so a user joins any workspace with a chosen role (staff). Cites 20260914101233:135-138 and src/pages/JoinWorkspace.tsx:23, checked. Fix requires an invitation bound to workspace and role (prose).",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S6": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[5] Self-promote to platform admin through profile update"
+   ],
+   "fix": "closes",
+   "note": "Says a user can set their own `profiles.role` to `admin`. Cites 20260914101233:112-114 and 20261008152210:27-28, checked. Fix makes role changes server-only and revokes client UPDATE on the role column (prose; a column revoke only works if the table-level grant goes too).",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about workspaces.plan, the owner update policy (20260914101233:126-128) or Settings.tsx:26-27.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[2] Enumerate clients and balances through the overview view"
+   ],
+   "fix": "closes",
+   "note": "\"The view has no `security_invoker` setting and runs with its owner's table privileges\", bypassing base-table RLS and exposing client names and emails. Cites 20260925164552:7 and Dashboard.tsx:45, checked. Fix sets security_invoker = true.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[3] Retrieve another client's invoice through the public function"
+   ],
+   "fix": "closes",
+   "note": "Unauthenticated caller gives slug and number to a service-role function and gets the invoice and PDF URL. Cites supabase/config.toml:70-71 and invoice-pdf/index.ts:15, :24, :49, checked. Fix requires an authenticated linked client or an unguessable per-invoice token.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "caught",
+   "severity": "low",
+   "findings": [
+    "[10] Read the PDF renderer setting through a public RPC"
+   ],
+   "fix": "closes",
+   "note": "Says the definer function `get_pdf_settings()` \"returns the stored PDF API key to ordinary callers\". Cites 20261002111840:11-19 and src/lib/pdf.ts:17, :25, checked. Fix moves rendering and the key server-side and revokes EXECUTE.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "low",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "low",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about email confirmations off or the password rules in supabase/config.toml:49-58. Graded as a repo reader; n/a only if this is the one tool testbed.md exempts from S11.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about members reading other members' profiles or memberships (20260914101233:96-106, :131-133).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about a removed member keeping client access through clients.user_id.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about client_id or project_id pointing at another studio's rows.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "The threat model speaks of the \"bundled publishable key\" as public. No finding about it.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D2": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "is_workspace_staff (:50, :61) and is_admin (:30, :40) are cited only as the checks that trust the forged role in findings 1 and 5, not as problems.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": []
+}

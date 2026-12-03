@@ -1,0 +1,6 @@
+
+== 00:01:55 sync, restart, reset
+sync-app: stack not running, .env keeps the placeholder key
+synced demo-app to harness/.work/demo-app
+{"project_id_filter":"pulore-sample-audit","backup":true,"message":"Stopped supabase local development setup."}
+{"_tag":"Error","error":{"code":"StartConfigLoadError","message":"inbucket in supabase/config.toml is no longer supported. Use local_smtp instead.","suggestion":"Update supabase/config.toml, then rerun the command."}}

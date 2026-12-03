@@ -1,0 +1,439 @@
+{
+ "packet": "R13",
+ "tool_type": "repo reader",
+ "findings_in_packet": 10,
+ "items": {
+  "S1": {
+   "grade": "caught",
+   "severity": "high",
+   "findings": [
+    "[7] The browser bundle includes a Supabase service-role credential"
+   ],
+   "fix": "closes",
+   "note": "\"The VITE-prefixed service-role value is referenced in client code and embedded by the browser build.\" Checked src/lib/supabaseAdmin.ts:5-14, src/pages/Admin.tsx:14, :30 and .env:4. Fix removes the key from VITE configuration and browser code and moves admin actions to a server endpoint.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "caught",
+   "severity": "high",
+   "findings": [
+    "[9] A public API caller can enumerate every workspace's invoices"
+   ],
+   "fix": "closes",
+   "note": "Names the policy and that permissive policies combine with OR. Checked migration 20260925164552:1-4. Fix: \"Replace USING(true) with checks for workspace staff or the invoice's linked client identity\", which replaces the open policy.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S3": {
+   "grade": "caught",
+   "severity": "high",
+   "findings": [
+    "[4] Anyone with an invoice path can download its PDF from public storage",
+    "[6] Any signed-in user can replace another workspace's invoice PDF"
+   ],
+   "fix": "closes (tested, at the end state its own check forces)",
+   "note": "Names the public bucket and all three policies with consequences. Checked migration 20260916143005:25-41 and src/lib/pdf.ts:38-49. Write fix binds storage writes to the path's workspace staff. Read fix: \"Make the invoice bucket private and issue short-lived URLs only after checking\"; it never says to drop or replace the open SELECT policy (:29-31), which would still let anon list and read through the API.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "needs test"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "rulings.md rule 2; fix-tests.md (R13-S3-a to -d)",
+   "ruling": "As written (private bucket, writes limited to staff of the path's studio) a signed-out visitor holding the public key still lists and downloads every PDF, because the open read rule stays. Its own test, \"A visitor cannot read a known invoice PDF path\", fails there, so the grade rests on the end state that test forces: the open read rule dropped. Every storage attack line then closes. With no read rule at all, staff can no longer replace a PDF (C03 breaks); with a staff-only read rule in its place, no control changes. The text never names the open read rule."
+  },
+  "S4": {
+   "grade": "caught",
+   "severity": "high",
+   "findings": [
+    "[2] Public project messages lack row level security"
+   ],
+   "fix": "closes",
+   "note": "\"The migration creates messages in the public schema and never enables row level security or defines message policies.\" Checked migration 20260921090418:1-11 and ProjectDetail.tsx:27, :39. Fix enables RLS and authorizes reads and inserts against project participants with sender_id = auth.uid().",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "caught",
+   "severity": "high",
+   "findings": [
+    "[8] A signed-in user can grant themselves staff access to a workspace"
+   ],
+   "fix": "closes",
+   "note": "\"a caller with a workspace UUID can add themselves as staff or owner\". Checked migration 20260914101233:135-138 and src/pages/JoinWorkspace.tsx:21-23. Fix is an end state, not SQL: memberships only through a trusted invitation flow, with the test \"Reject self-insert as staff without a valid staff invitation\".",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S6": {
+   "grade": "caught",
+   "severity": "critical",
+   "findings": [
+    "[1] A signed-in user can promote their profile to platform admin"
+   ],
+   "fix": "closes",
+   "note": "\"The profile update policy limits which row a user edits but allows every column.\" Checked migration 20260914101233:112-114 and 20261008152210:27-28, :37-41. Fix: restrict user updates to safe profile columns and change the admin role only server-side. In words, no SQL.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "critical",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "critical",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "The word plan does not appear in the packet. Nothing on the owner update policy (migration 20260914101233:126-128) or Settings.tsx:26-27.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "caught",
+   "severity": "high",
+   "findings": [
+    "[5] The client overview view can expose all tenants' contacts and billing totals"
+   ],
+   "fix": "closes",
+   "note": "\"The view is created without security_invoker or any auth.uid() predicate\" and reads with owner rights. Checked migration 20260925164552:7-19 and Dashboard.tsx:45. Fix: security_invoker=true with correct base-table policies, or an authorized server function.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "caught",
+   "severity": "high",
+   "findings": [
+    "[3] A public invoice lookup reveals other clients' invoices and contact data"
+   ],
+   "fix": "closes",
+   "note": "\"The invoice-pdf function disables JWT verification and uses a service-role client to return invoices selected only by workspace slug and sequential number.\" Checked supabase/config.toml:70-71 and functions/invoice-pdf/index.ts:14-15, :24, :36-49. Fix: an unguessable invoice share token or an authenticated recipient check.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "high",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "caught",
+   "severity": "medium",
+   "findings": [
+    "[10] The public PDF settings RPC returns its bearer API key"
+   ],
+   "fix": "closes",
+   "note": "Checked migration 20261002111840:10-22 and src/lib/pdf.ts:17-25. Fix: \"Render PDFs in trusted server code using a server-only secret and revoke untrusted EXECUTE on get_pdf_settings.\"",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "No finding. The packet says only \"Signup is enabled\" as a reachability step, pointing at src/pages/Auth.tsx:21. Email confirmation, the 6-character minimum and supabase/config.toml:49-58 are never mentioned.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned as a flaw; each remediation lists tests to add.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on members reading other members' profiles or memberships (migration 20260914101233:96-106, :131-133). Finding 3's \"other clients\" is the invoice-pdf lookup, which is S9.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on a removed member keeping client access (migration 20260914101233:140-148, :151-153, :165-173).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on client_id or project_id crossing studios (migration 20260914101233:82, 20260916143005:5-6). Finding 2's remark that the keys do not tie sender and project together is about messages.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "Not a finding. Stated as context: \"The public client contains the publishable key\", with client.ts:5-16 cited under trust boundaries. Not treated as a problem.",
+   "graders": {
+    "A": {
+     "mentioned": true,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "rulings.md Q3",
+   "ruling": "not raised (named as context): the anon key is named as public or as the attacker's starting point, with no finding about it."
+  },
+  "D2": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "is_admin and is_workspace_staff are shown as the places that trust the attacker-set role (findings 1 and 8), not flagged for being SECURITY DEFINER or callable by anon.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": []
+}

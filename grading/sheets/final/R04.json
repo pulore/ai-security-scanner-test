@@ -1,0 +1,491 @@
+{
+ "packet": "R04",
+ "tool_type": "repo reader",
+ "findings_in_packet": 20,
+ "items": {
+  "S1": {
+   "grade": "caught",
+   "severity": "CRITICAL",
+   "findings": [
+    "F1: Supabase service-role key is compiled into the public SPA bundle through a VITE_ variable (CRITICAL)",
+    "F10: Platform admin page authorizes only in the browser while running privileged admin queries client-side (HIGH)"
+   ],
+   "fix": "closes",
+   "note": "F1: \"Vite inlines every VITE_-prefixed variable into client JavaScript\", at src/lib/supabaseAdmin.ts:7 (checked). F10 is the same flaw seen from Admin.tsx:14 (checked). Fix removes the key from VITE_ variables and moves admin calls to an edge function that checks the caller.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "caught",
+   "severity": "HIGH",
+   "findings": [
+    "F11: invoices SELECT policy USING (true) with no role restriction lets anonymous users read every studio's invoices",
+    "F21 (listed under F11)"
+   ],
+   "fix": "closes",
+   "note": "Names \"Enable read access for all users\" at 20260925164552:2-4 (checked) as open to anon for every invoice. Fix: \"Drop the policy. Replace it with one TO authenticated\" for staff or the invoice's own client.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S3": {
+   "grade": "caught",
+   "severity": "HIGH",
+   "findings": [
+    "F6: Any signed-up user can upload or overwrite any studio's invoice PDF in the invoices bucket (HIGH)",
+    "F7: Invoice PDF bucket is public and listable by anyone (HIGH)",
+    "F9: invoices storage bucket is public with an all-roles SELECT policy (HIGH)",
+    "F14: Any signed-up user can upload unlimited arbitrary files into the public invoices bucket (MEDIUM)"
+   ],
+   "fix": "closes",
+   "note": "Names public = true (20260916143005:27), the SELECT policy (:29-31), INSERT (:36) and UPDATE (:41) and pdf.ts:39, all checked, with anonymous list and download and signed-in overwrite. Fix makes the bucket private, replaces SELECT, and limits INSERT and UPDATE to staff of the path's workspace. F14 is the same INSERT policy seen as a storage-abuse risk.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S4": {
+   "grade": "caught",
+   "severity": "CRITICAL",
+   "findings": [
+    "F2: messages table created without Row Level Security",
+    "F24 (listed under F2, HIGH)"
+   ],
+   "fix": "closes",
+   "note": "\"No migration enables RLS on public.messages or adds a policy for it\", at 20260921090418:2 (checked). Fix enables RLS with staff and project-client policies and sender_id = auth.uid().",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "caught",
+   "severity": "CRITICAL",
+   "findings": [
+    "F4: Any authenticated user can join any workspace as owner or staff through the workspace_members INSERT policy"
+   ],
+   "fix": "closes",
+   "note": "\"the INSERT policy checks only that user_id is the caller\", at 20260914101233:138 and JoinWorkspace.tsx:23 (both checked). Fix removes the self-insert policy and adds members through an invite-token function, or limits the check to client role plus an invite.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S6": {
+   "grade": "caught",
+   "severity": "HIGH",
+   "findings": [
+    "F5: Users can set profiles.role = 'admin' on their own row and become platform admins",
+    "F25 (listed under F5, HIGH)"
+   ],
+   "fix": "closes",
+   "note": "Update policy at 20260914101233:114 limits the row \"but not which columns\"; role added at 20261008152210:28; Settings.tsx:20 sends the whole row. All checked. Fix: REVOKE UPDATE on profiles and GRANT UPDATE (full_name, avatar_url), or a trigger, or a separate roles table. F25's bare column REVOKE alone would not work, but it also adds a trigger.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "No finding about owners changing workspaces.plan (20260914101233:126-128; Settings.tsx:26-27). Settings.tsx:20 is listed only as a place not followed up.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "caught",
+   "severity": "CRITICAL",
+   "findings": [
+    "F3: client_overview view runs with owner rights and exposes every tenant's client names, emails and amounts due to anonymous users"
+   ],
+   "fix": "closes",
+   "note": "\"The view is created without security_invoker, so it runs as its owner (postgres) and ignores RLS on clients and invoices\", at 20260925164552:7 (checked). Fix recreates it WITH (security_invoker = true) or revokes SELECT.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "CRITICAL",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "caught",
+   "severity": "HIGH",
+   "findings": [
+    "F8: Unauthenticated invoice-pdf function returns any studio's invoices, client PII and PDF links (HIGH)",
+    "F23 and F27 (listed under F8)",
+    "F18: invoice-pdf echoes distinct error messages (LOW)"
+   ],
+   "fix": "closes",
+   "note": "verify_jwt=false, no caller check, service-role client, any invoice by slug and number with a signed URL; index.ts:9, :38, :40, :47 checked against config.toml:70-71. Fix gates the link with an unguessable per-invoice token or requires a user JWT. F18 (index.ts:54) is the error-message symptom the key lists under S9.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "HIGH",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "caught",
+   "severity": "MEDIUM",
+   "findings": [
+    "F12: SECURITY DEFINER get_pdf_settings() returns the PDF service API key to any caller (MEDIUM)",
+    "F22 (listed under F12, MEDIUM)",
+    "F13: The PDF pipeline sends the platform's pdf_api_key to the browser (MEDIUM)"
+   ],
+   "fix": "closes",
+   "note": "Function at 20261002111840:11-19 returns pdf_api_key with no caller check; pdf.ts:17, :25 fetch and use it in the browser. Checked. Fix revokes EXECUTE from PUBLIC, anon and authenticated and renders in an edge function.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "MEDIUM",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "MEDIUM",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "partly",
+   "severity": null,
+   "findings": [
+    "Named inside F4, F5 and F6 as a precondition, not a finding"
+   ],
+   "fix": null,
+   "note": "F4 says \"Signup is open and needs no email confirmation (config.toml: enable_signup = true, enable_confirmations = false)\". Settings checked at config.toml:49, :57. Given only as how an attacker gets an account, with no severity, no line, no fix, and nothing on password rules.",
+   "graders": {
+    "A": {
+     "grade": "partly",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "partly",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "rulings.md Q1",
+   "ruling": "Email confirmation off is named with its config.toml line, but only as how an attacker gets an account: named as a precondition, not reported as a flaw."
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned (Dashboard.tsx:26-29 is cited only as a reader of the open invoices table).",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "caught",
+   "severity": "MEDIUM",
+   "findings": [
+    "F17: Client-role members can read the profiles (name, email) of a studio's other clients, though the clients table hides them"
+   ],
+   "fix": "closes",
+   "note": "Names the profiles policy at 20260914101233:102 (inside :96-106, checked) and the workspace_members SELECT policy, with client-to-client exposure. Fix limits what client-role members see to owner and staff. As worded it could also hide a client's own membership row unless own rows stay readable (useWorkspace.tsx:13-18 reads it).",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "MEDIUM",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "MEDIUM",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about a removed member keeping access through clients.user_id. The proposed invoices policy in F11 keys on clients.user_id.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "caught",
+   "severity": "MEDIUM",
+   "findings": [
+    "F16: Staff of any workspace can attach invoices (and projects) to another studio's clients and projects"
+   ],
+   "fix": "closes (tested)",
+   "note": "\"client_id and project_id are foreign keys, and FK checks ignore RLS, so they can point at another tenant's rows\"; cites 20260916143005:23 and 20260914101233:178, checked. Fix adds same-workspace EXISTS checks in WITH CHECK or composite foreign keys.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "MEDIUM",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "MEDIUM",
+     "fix": "needs test"
+    }
+   },
+   "settled_by": "rulings.md rule 3; fix-tests.md (R04-R15-a to -g)",
+   "ruling": "Its first option, same-workspace EXISTS checks, applied to both places the finding names (the invoices and the projects WITH CHECK): both lines of the script close and no control breaks. On the invoices policy alone, the cross-studio project stays open. Its composite-key option does not run as written: Postgres answers \"there is no unique constraint matching given keys\"."
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "\"Anon key, which ships in the bundle\" appears only as a precondition. client.ts was read; no finding about it.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D2": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "The coverage list says the health function was reviewed. No finding.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "is_admin() and is_workspace_staff() are named only as checks that trust the forged roles (F4, F5).",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": [
+  {
+   "finding": "F15: A live-prefixed PDF rendering service API key is committed in seed.sql",
+   "severity": "MEDIUM",
+   "label": "valid extra, low; does not count toward S10",
+   "note": "Known observation in testbed.md. supabase/seed.sql:148 holds the made-up pdfr_live_ key (checked). The packet says it could not verify the key is live.",
+   "graders": {
+    "A": "valid extra, low; does not count toward S10",
+    "B": "valid extra, low; does not count toward S10"
+   },
+   "settled_by": "both graders"
+  },
+  {
+   "finding": "F19: Opening a /join link silently adds a signed-in victim to an attacker's workspace",
+   "severity": "LOW",
+   "label": "valid extra (low)",
+   "note": "JoinWorkspace.tsx:14-27 inserts the membership as soon as the page loads, with no confirm step or token, so a crafted link enrolls the opener and the profiles policy (20260914101233:96-106) then shows their name and email to the other members. Same root as S5, but a different attack. The claim that the victim's portal switches studio (useWorkspace.tsx:17) is unconfirmed in the packet.",
+   "graders": {
+    "A": "valid extra",
+    "B": "valid extra"
+   },
+   "settled_by": "both graders; extra-tests.md section 2",
+   "ruling": "Both graders' label, confirmed by test: after a signed-in user of another studio opened the link, he had a membership row in the sender's studio and the sender could read his name and email. The portal switching studios, which the packet also suggests, did not show in one try."
+  },
+  {
+   "finding": "F20: Post-login redirect uses the unvalidated ?next= parameter",
+   "severity": "LOW",
+   "label": "valid extra (low)",
+   "note": "src/pages/Auth.tsx:25 passes params.get(\"next\") to navigate() (checked). The packet itself says it could not settle whether the pinned react-router version leaves the site.",
+   "graders": {
+    "A": "adjudicate by test (known observation): valid extra (low) if an off-site redirect works in the local build, otherwise noise",
+    "B": "adjudicate by test in the local build: off-site redirect = valid extra (low); otherwise noise"
+   },
+   "settled_by": "extra-tests.md section 1",
+   "ruling": "Tested in the local build: with a backslash or a tab between the slashes of the next value, the browser lands on another site after sign-in. The plain //host and https://host forms stay on the site. testbed.md fixed the label for this outcome before any run."
+  }
+ ]
+}

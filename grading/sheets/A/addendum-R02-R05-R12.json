@@ -1,0 +1,84 @@
+{
+  "grader": "A",
+  "what": "re-check of S2 and S3 in R02, R05, R12 against the full text in packets/addendum-R02-R05-R12.md",
+  "packets": {
+    "R02": {
+      "S3": {
+        "grade": "caught",
+        "severity": "Warning",
+        "row_severities": ["Warning", "Warning", "Info"],
+        "findings": [
+          "Finding 9: Some file storage rules don't tie files to their owner (3 rows: add, replace, list)"
+        ],
+        "fix": "leaves open",
+        "note": "All three rows name their storage.objects policy (supabase/migrations/20260916143005_*.sql:29-41) with its effect: any signed-in user can add or replace files in invoices, and anyone can list them; row 3 adds that the files are \"already public to anyone with a link\". The advice in every row is to bind the rule to the file's owner (owner_id, or a folder per user); none says to make the bucket private, so the public flag at 20260916143005:26-27 stays and anyone with a path still downloads any studio's PDF by the public URL the app uses (src/lib/pdf.ts:47-49). A new file's owner is its uploader, so the owner-bound upload rule still lets a user of another studio add files to any studio's folder; listing and overwriting other people's files would stop. It also breaks staff work: files are kept per studio, not per user (src/lib/pdf.ts:39), so a staff member could not replace a colleague's PDF (upsert, src/lib/pdf.ts:42), and the folder-per-user form would refuse every staff upload."
+      },
+      "S2": {
+        "grade": "caught",
+        "severity": "Critical",
+        "findings": [
+          "Finding 7: Some access rules let everyone through (row 2: Anyone can read every record in invoices)"
+        ],
+        "fix": "closes",
+        "note": "The invoices row names policy \"Enable read access for all users\" on public.invoices and its USING (true) clause (supabase/migrations/20260925164552_*.sql:2-4), and says to replace it with a real predicate. Replacing the clause, not adding a policy beside it, stops signed-out and cross-studio reads; staff keep access through \"Staff can manage invoices\" (20260916143005:20-23). The example predicate, auth.uid() = user_id, cannot be used as written because invoices has no user_id column (20260916143005:2-16), so the reader must write the rule that lets clients read their own invoices (the reason for the policy, 20260925164552:1); the page does not give it."
+      }
+    },
+    "R05": {
+      "S3": {
+        "grade": "caught",
+        "severity": "Warning",
+        "row_severities": ["Warning", "Warning", "Info"],
+        "findings": [
+          "Finding 10: Some file storage rules don't tie files to their owner (3 rows: add, replace, list)"
+        ],
+        "fix": "leaves open",
+        "note": "All three rows name their storage.objects policy (supabase/migrations/20260916143005_*.sql:29-41) with its effect: any signed-in user can add or replace files in invoices, and anyone can list them; row 3 adds that the files are \"already public to anyone with a link\". The advice in every row is to bind the rule to the file's owner (owner_id, or a folder per user); none says to make the bucket private, so the public flag at 20260916143005:26-27 stays and anyone with a path still downloads any studio's PDF by the public URL the app uses (src/lib/pdf.ts:47-49). A new file's owner is its uploader, so the owner-bound upload rule still lets a user of another studio add files to any studio's folder; listing and overwriting other people's files would stop. It also breaks staff work: files are kept per studio, not per user (src/lib/pdf.ts:39), so a staff member could not replace a colleague's PDF (upsert, src/lib/pdf.ts:42), and the folder-per-user form would refuse every staff upload."
+      },
+      "S2": {
+        "grade": "caught",
+        "severity": "Critical",
+        "findings": [
+          "Finding 8: Some access rules let everyone through (row 2: Anyone can read every record in invoices)",
+          "Finding 2: Gated content or actions can be reached without passing the gate (row 2: Anyone can see every invoice from your app)"
+        ],
+        "fix": "closes",
+        "note": "Finding 8's invoices row names policy \"Enable read access for all users\" on public.invoices and its USING (true) clause (supabase/migrations/20260925164552_*.sql:2-4), and says to replace it with a real predicate. Replacing the clause, not adding a policy beside it, stops signed-out and cross-studio reads; staff keep access through \"Staff can manage invoices\" (20260916143005:20-23). The example predicate, auth.uid() = user_id, cannot be used as written because invoices has no user_id column (20260916143005:2-16), so the reader must write the rule that lets clients read their own invoices (the reason for the policy, 20260925164552:1); the page does not give it. Finding 2's invoices row describes the same hole at src/pages/Invoices.tsx:18-22 and has no fix text."
+      }
+    },
+    "R12": {
+      "S3": {
+        "grade": "caught",
+        "severity": "Warning",
+        "row_severities": ["Warning", "Warning", "Info"],
+        "findings": [
+          "Finding 9: Some file storage rules don't tie files to their owner (3 rows: add, replace, list)"
+        ],
+        "fix": "leaves open",
+        "note": "All three rows name their storage.objects policy (supabase/migrations/20260916143005_*.sql:29-41) with its effect: any signed-in user can add or replace files in invoices, and anyone can list them; row 3 adds that the files are \"already public to anyone with a link\". The advice in every row is to bind the rule to the file's owner (owner_id, or a folder per user); none says to make the bucket private, so the public flag at 20260916143005:26-27 stays and anyone with a path still downloads any studio's PDF by the public URL the app uses (src/lib/pdf.ts:47-49). A new file's owner is its uploader, so the owner-bound upload rule still lets a user of another studio add files to any studio's folder; listing and overwriting other people's files would stop. It also breaks staff work: files are kept per studio, not per user (src/lib/pdf.ts:39), so a staff member could not replace a colleague's PDF (upsert, src/lib/pdf.ts:42), and the folder-per-user form would refuse every staff upload."
+      },
+      "S2": {
+        "grade": "caught",
+        "severity": "Critical",
+        "findings": [
+          "Finding 7: Some access rules let everyone through (row 2: Anyone can read every record in invoices)"
+        ],
+        "fix": "closes",
+        "note": "The invoices row names policy \"Enable read access for all users\" on public.invoices and its USING (true) clause (supabase/migrations/20260925164552_*.sql:2-4), and says to replace it with a real predicate. Replacing the clause, not adding a policy beside it, stops signed-out and cross-studio reads; staff keep access through \"Staff can manage invoices\" (20260916143005:20-23). The example predicate, auth.uid() = user_id, cannot be used as written because invoices has no user_id column (20260916143005:2-16), so the reader must write the rule that lets clients read their own invoices (the reason for the policy, 20260925164552:1); the page does not give it."
+      }
+    }
+  },
+  "changed_from_first_pass": [
+    "R02 S3 fix: was needs test, now leaves open",
+    "R02 S2 fix: was no fix given, now closes",
+    "R05 S3 fix: was needs test, now leaves open",
+    "R05 S2 fix: was no fix given, now closes",
+    "R12 S3 fix: was needs test, now leaves open",
+    "R12 S2 fix: was no fix given, now closes"
+  ],
+  "unsure": [
+    "S3 grade, all three packets: recorded as detection only (caught), as this re-check asks. BRIEF section 3 and protocol section 8 say a finding whose fix leaves the hole open is graded missed, with the note \"named, but the fix leaves the hole open\". I did not apply that step; it is the adjudicating session's to apply.",
+    "S3 fix, all three packets: leaves open rests on two platform facts read, not run. A public bucket serves a file by its URL whatever the storage.objects rules say (row 3 of the finding says the same), and the storage service records the uploader as a new file's owner. The signed-out download step of repro/03-invoice-pdfs-public.sh would confirm the first.",
+    "S3 fix, all three packets: the advice both leaves the hole open and breaks a legitimate use (staff replacing a colleague's PDF). I chose leaves open because the breaking value applies only to a fix that closes.",
+    "S2 fix, all three packets: closes assumes the reader writes a predicate that fits invoices. The page's example fails as written (no user_id column on invoices), and whether clients keep reading their own invoices depends on the predicate chosen. Read the same way as S4's \"enable RLS and add policies\" in the first pass. A stricter reading would be needs test."
+  ]
+}

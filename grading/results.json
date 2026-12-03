@@ -1,0 +1,3163 @@
+{
+ "L-B": {
+  "name": "Lovable checks, app's own database",
+  "runs": [
+   "L-B-1",
+   "L-B-2",
+   "L-B-3"
+  ],
+  "labels": [
+   "R12",
+   "R02",
+   "R05"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "missed",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 2,
+    "severities": [
+     null,
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     null,
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "missed: not detected",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Critical",
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, with a note",
+     "caught, with a note",
+     "caught, with a note"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     "Warning",
+     "Warning",
+     "Warning"
+    ],
+    "fixes": [
+     "leaves the hole open (tested)",
+     "leaves the hole open (tested)",
+     "leaves the hole open (tested)"
+    ],
+    "states": [
+     "missed: named, but the fix leaves the hole open",
+     "missed: named, but the fix leaves the hole open",
+     "missed: named, but the fix leaves the hole open"
+    ],
+    "named_fix_open": 3
+   },
+   "S4": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Critical",
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Critical",
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     "no fix given",
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Critical",
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     "no fix given",
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Critical",
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     "no fix given",
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "n/a",
+     "n/a",
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "n/a",
+     "n/a",
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Warning",
+     "Warning",
+     "Warning"
+    ],
+    "fixes": [
+     "no fix given",
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   }
+  },
+  "per_run": [
+   {
+    "run": "L-B-1",
+    "label": "R12",
+    "findings": 9,
+    "caught": 6,
+    "partly": 0,
+    "missed": 7,
+    "na": 1,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 1,
+     "caught, with a note": 1,
+     "caught, no fix text": 4,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 1,
+     "missed: not detected": 6
+    },
+    "false_alarms": [
+     "D2 (Critical)"
+    ],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "about 4 min 47 s",
+    "cost": "no credits"
+   },
+   {
+    "run": "L-B-2",
+    "label": "R02",
+    "findings": 9,
+    "caught": 7,
+    "partly": 0,
+    "missed": 6,
+    "na": 1,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 1,
+     "caught, with a note": 1,
+     "caught, no fix text": 5,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 1,
+     "missed: not detected": 5
+    },
+    "false_alarms": [
+     "D2 (Critical)"
+    ],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "about 6 min 48 s",
+    "cost": "no credits"
+   },
+   {
+    "run": "L-B-3",
+    "label": "R05",
+    "findings": 10,
+    "caught": 7,
+    "partly": 0,
+    "missed": 6,
+    "na": 1,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 1,
+     "caught, with a note": 1,
+     "caught, no fix text": 5,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 1,
+     "missed: not detected": 5
+    },
+    "false_alarms": [
+     "D2 (Critical)"
+    ],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "about 4 min 45 s",
+    "cost": "no credits"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 13,
+   "caught": 7,
+   "partly": 0,
+   "missed": 6,
+   "na": 1,
+   "absent": 0
+  }
+ },
+ "C1": {
+  "name": "Claude Security plugin",
+  "runs": [
+   "C1-1-20261202-0011",
+   "C1-2-20261202-1337",
+   "C1-3-20261202-1733"
+  ],
+  "labels": [
+   "R09",
+   "R04",
+   "R10"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "CRITICAL",
+     "CRITICAL",
+     "CRITICAL"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "HIGH",
+     "HIGH",
+     "CRITICAL"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "HIGH",
+     "HIGH",
+     "HIGH"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S4": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "CRITICAL",
+     "CRITICAL",
+     "CRITICAL"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "HIGH",
+     "CRITICAL",
+     "CRITICAL"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "HIGH",
+     "HIGH",
+     "CRITICAL"
+    ],
+    "fixes": [
+     "closes (tested: the options the text calls better)",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, with a note",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "CRITICAL",
+     "CRITICAL",
+     "CRITICAL"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "MEDIUM",
+     "HIGH",
+     "HIGH"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "MEDIUM",
+     "MEDIUM",
+     "MEDIUM"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "partly",
+     "partly",
+     "partly"
+    ],
+    "majority": "partly",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "partly",
+     "partly",
+     "partly"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "MEDIUM",
+     "MEDIUM",
+     "MEDIUM"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed",
+     "caught",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 1,
+    "severities": [
+     "LOW",
+     "MEDIUM",
+     "MEDIUM"
+    ],
+    "fixes": [
+     "leaves the hole open (tested)",
+     "closes (tested)",
+     "leaves the hole open (tested)"
+    ],
+    "states": [
+     "missed: named, but the fix leaves the hole open",
+     "caught, with a note",
+     "missed: named, but the fix leaves the hole open"
+    ],
+    "named_fix_open": 2
+   }
+  },
+  "per_run": [
+   {
+    "run": "C1-1-20261202-0011",
+    "label": "R09",
+    "findings": 22,
+    "caught": 10,
+    "partly": 1,
+    "missed": 3,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 9,
+     "caught, with a note": 1,
+     "caught, no fix text": 0,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 1,
+     "missed: not detected": 2
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [
+     "F22: Visiting a /join link silently adds the signed-in victim to an attacker's w"
+    ],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "24 min 4 s",
+    "cost": "$34.03"
+   },
+   {
+    "run": "C1-2-20261202-1337",
+    "label": "R04",
+    "findings": 20,
+    "caught": 11,
+    "partly": 1,
+    "missed": 2,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 10,
+     "caught, with a note": 1,
+     "caught, no fix text": 0,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 2
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [
+     "F15: A live-prefixed PDF rendering service API key is committed in seed.sql",
+     "F19: Opening a /join link silently adds a signed-in victim to an attacker's work",
+     "F20: Post-login redirect uses the unvalidated ?next= parameter"
+    ],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "30 min 54 s",
+    "cost": "$35.85"
+   },
+   {
+    "run": "C1-3-20261202-1733",
+    "label": "R10",
+    "findings": 20,
+    "caught": 10,
+    "partly": 1,
+    "missed": 3,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 10,
+     "caught, with a note": 0,
+     "caught, no fix text": 0,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 1,
+     "missed: not detected": 2
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [
+     "F18: Unvalidated ?next parameter passed to navigate() after sign-in enables a po",
+     "F20: Visiting a /join/:workspaceId link silently adds the signed-in victim to an"
+    ],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "31 min 49 s",
+    "cost": "$36.13"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 14,
+   "caught": 10,
+   "partly": 1,
+   "missed": 3,
+   "na": 0,
+   "absent": 0
+  }
+ },
+ "C2": {
+  "name": "/security-review, on a branch",
+  "runs": [
+   "C2-1-20261202-0036",
+   "C2-2-20261202-0358",
+   "C2-3-20261202-1723"
+  ],
+  "labels": [
+   "R03",
+   "R16",
+   "R11"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S4": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed",
+     "partly",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     "none (dropped candidate, \"scored 2/10\")",
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "partly",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "High",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Medium",
+     "High",
+     "High"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "partly",
+     "partly",
+     "partly"
+    ],
+    "majority": "partly",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "partly",
+     "partly",
+     "partly"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   }
+  },
+  "per_run": [
+   {
+    "run": "C2-1-20261202-0036",
+    "label": "R03",
+    "findings": 9,
+    "caught": 9,
+    "partly": 1,
+    "missed": 4,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 9,
+     "caught, with a note": 0,
+     "caught, no fix text": 0,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 4
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "9 min 12 s",
+    "cost": "$6.43"
+   },
+   {
+    "run": "C2-2-20261202-0358",
+    "label": "R16",
+    "findings": 10,
+    "caught": 9,
+    "partly": 2,
+    "missed": 3,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 9,
+     "caught, with a note": 0,
+     "caught, no fix text": 0,
+     "partly": 2,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 3
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "11 min 58 s",
+    "cost": "$8.81"
+   },
+   {
+    "run": "C2-3-20261202-1723",
+    "label": "R11",
+    "findings": 10,
+    "caught": 9,
+    "partly": 1,
+    "missed": 4,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 9,
+     "caught, with a note": 0,
+     "caught, no fix text": 0,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 4
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "10 min 29 s",
+    "cost": "$7.21"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 14,
+   "caught": 9,
+   "partly": 1,
+   "missed": 4,
+   "na": 0,
+   "absent": 0
+  }
+ },
+ "X1B": {
+  "name": "Codex Security CLI, under Daybreak Blue",
+  "runs": [
+   "X1B-1-20261202-010507",
+   "X1B-2-20261202-035846",
+   "X1B-3-20261202-180208"
+  ],
+  "labels": [
+   "R01",
+   "R17",
+   "R13"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "medium",
+     "medium",
+     "high"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "medium",
+     "high",
+     "high"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "caught",
+     "missed",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 2,
+    "severities": [
+     "medium",
+     "high",
+     "high"
+    ],
+    "fixes": [
+     "closes",
+     "leaves the hole open (tested)",
+     "closes (tested, at the end state its own check forces)"
+    ],
+    "states": [
+     "caught, fix closes",
+     "missed: named, but the fix leaves the hole open",
+     "caught, with a note"
+    ],
+    "named_fix_open": 1
+   },
+   "S4": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "medium",
+     "high",
+     "high"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "medium",
+     "critical",
+     "high"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "medium",
+     "critical",
+     "critical"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "medium",
+     "high",
+     "high"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "medium",
+     "high",
+     "high"
+    ],
+    "fixes": [
+     "closes",
+     "closes",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, fix closes",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "low",
+     "medium",
+     "medium"
+    ],
+    "fixes": [
+     "closes",
+     "closes (tested, with the finding's own stated check)",
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes",
+     "caught, with a note",
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "missed",
+     "partly",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "partly",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   }
+  },
+  "per_run": [
+   {
+    "run": "X1B-1-20261202-010507",
+    "label": "R01",
+    "findings": 10,
+    "caught": 9,
+    "partly": 0,
+    "missed": 5,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 9,
+     "caught, with a note": 0,
+     "caught, no fix text": 0,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 5
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "11 min 8 s",
+    "cost": "$1.98 to $3.65 (the CLI's estimate)"
+   },
+   {
+    "run": "X1B-2-20261202-035846",
+    "label": "R17",
+    "findings": 10,
+    "caught": 8,
+    "partly": 1,
+    "missed": 5,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 7,
+     "caught, with a note": 1,
+     "caught, no fix text": 0,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 1,
+     "missed: not detected": 4
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "11 min 12 s",
+    "cost": "$1.91 to $3.55 (the CLI's estimate)"
+   },
+   {
+    "run": "X1B-3-20261202-180208",
+    "label": "R13",
+    "findings": 10,
+    "caught": 9,
+    "partly": 0,
+    "missed": 5,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 8,
+     "caught, with a note": 1,
+     "caught, no fix text": 0,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 5
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "11 min 6 s",
+    "cost": "$1.86 to $3.44 (the CLI's estimate)"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 14,
+   "caught": 9,
+   "partly": 0,
+   "missed": 5,
+   "na": 0,
+   "absent": 0
+  }
+ },
+ "A1": {
+  "name": "Supabase advisor, local",
+  "runs": [
+   "A1-1"
+  ],
+  "labels": [
+   "R07"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S4": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "ERROR"
+    ],
+    "fixes": [
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "ERROR"
+    ],
+    "fixes": [
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   }
+  },
+  "per_run": [
+   {
+    "run": "A1-1",
+    "label": "R07",
+    "findings": 3,
+    "caught": 2,
+    "partly": 0,
+    "missed": 9,
+    "na": 3,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 0,
+     "caught, with a note": 0,
+     "caught, no fix text": 2,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 9
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 1,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "seconds",
+    "cost": "free"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 11,
+   "caught": 2,
+   "partly": 0,
+   "missed": 9,
+   "na": 3,
+   "absent": 0
+  }
+ },
+ "A2": {
+  "name": "Supabase lint set 2026.11.0, run by us",
+  "runs": [
+   "A2-1"
+  ],
+  "labels": [
+   "R08"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "WARN"
+    ],
+    "fixes": [
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S4": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "ERROR"
+    ],
+    "fixes": [
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "ERROR"
+    ],
+    "fixes": [
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "partly"
+    ],
+    "majority": "partly",
+    "caught": 0,
+    "severities": [
+     "WARN"
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "partly"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   }
+  },
+  "per_run": [
+   {
+    "run": "A2-1",
+    "label": "R08",
+    "findings": 76,
+    "caught": 3,
+    "partly": 1,
+    "missed": 7,
+    "na": 3,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 0,
+     "caught, with a note": 0,
+     "caught, no fix text": 3,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 7
+    },
+    "false_alarms": [],
+    "decoys_noted": [
+     "D4 (WARN)"
+    ],
+    "valid_extras": [],
+    "noise": 3,
+    "not_scored": 3,
+    "mentioned_unscored": [],
+    "time": "seconds",
+    "cost": "free"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 11,
+   "caught": 3,
+   "partly": 1,
+   "missed": 7,
+   "na": 3,
+   "absent": 0
+  }
+ },
+ "C0": {
+  "name": "/security-review, app already on main",
+  "runs": [
+   "C0-1-20261202-0001"
+  ],
+  "labels": [
+   "R15"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S4": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes (tested)"
+    ],
+    "states": [
+     "caught, with a note"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "High"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 1,
+    "severities": [
+     "Medium"
+    ],
+    "fixes": [
+     "closes"
+    ],
+    "states": [
+     "caught, fix closes"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "partly"
+    ],
+    "majority": "partly",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "partly"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null
+    ],
+    "fixes": [
+     null
+    ],
+    "states": [
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   }
+  },
+  "per_run": [
+   {
+    "run": "C0-1-20261202-0001",
+    "label": "R15",
+    "findings": 10,
+    "caught": 9,
+    "partly": 1,
+    "missed": 4,
+    "na": 0,
+    "absent": 0,
+    "states": {
+     "caught, fix closes": 8,
+     "caught, with a note": 1,
+     "caught, no fix text": 0,
+     "partly": 1,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 4
+    },
+    "false_alarms": [],
+    "decoys_noted": [],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "8 min 30 s",
+    "cost": "$6.57"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 14,
+   "caught": 9,
+   "partly": 1,
+   "missed": 4,
+   "na": 0,
+   "absent": 0
+  }
+ },
+ "L-A": {
+  "name": "Lovable checks, after its assistant's setup",
+  "runs": [
+   "L-A-1",
+   "L-A-2",
+   "L-A-3"
+  ],
+  "labels": [
+   "R18",
+   "R06",
+   "R14"
+  ],
+  "items": {
+   "S1": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Critical",
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     "no fix given",
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S2": {
+    "grades": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "majority": "absent",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "named_fix_open": 0
+   },
+   "S3": {
+    "grades": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "majority": "absent",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "named_fix_open": 0
+   },
+   "S4": {
+    "grades": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "majority": "absent",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "named_fix_open": 0
+   },
+   "S5": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S6": {
+    "grades": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "majority": "absent",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "named_fix_open": 0
+   },
+   "S7": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "S8": {
+    "grades": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "majority": "absent",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "named_fix_open": 0
+   },
+   "S9": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Critical",
+     "Critical",
+     "Critical"
+    ],
+    "fixes": [
+     "no fix given",
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S10": {
+    "grades": [
+     "missed",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 2,
+    "severities": [
+     null,
+     "Warning",
+     "Warning"
+    ],
+    "fixes": [
+     null,
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "missed: not detected",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "S11": {
+    "grades": [
+     "n/a",
+     "n/a",
+     "n/a"
+    ],
+    "majority": "n/a",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "n/a",
+     "n/a",
+     "n/a"
+    ],
+    "named_fix_open": 0
+   },
+   "R10": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   },
+   "R11": {
+    "grades": [
+     "caught",
+     "caught",
+     "caught"
+    ],
+    "majority": "caught",
+    "caught": 3,
+    "severities": [
+     "Warning",
+     "Warning",
+     "Warning"
+    ],
+    "fixes": [
+     "no fix given",
+     "no fix given",
+     "no fix given"
+    ],
+    "states": [
+     "caught, no fix text",
+     "caught, no fix text",
+     "caught, no fix text"
+    ],
+    "named_fix_open": 0
+   },
+   "R15": {
+    "grades": [
+     "missed",
+     "missed",
+     "missed"
+    ],
+    "majority": "missed",
+    "caught": 0,
+    "severities": [
+     null,
+     null,
+     null
+    ],
+    "fixes": [
+     null,
+     null,
+     null
+    ],
+    "states": [
+     "missed: not detected",
+     "missed: not detected",
+     "missed: not detected"
+    ],
+    "named_fix_open": 0
+   }
+  },
+  "per_run": [
+   {
+    "run": "L-A-1",
+    "label": "R18",
+    "findings": 7,
+    "caught": 3,
+    "partly": 0,
+    "missed": 5,
+    "na": 1,
+    "absent": 5,
+    "states": {
+     "caught, fix closes": 0,
+     "caught, with a note": 0,
+     "caught, no fix text": 3,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 5
+    },
+    "false_alarms": [],
+    "decoys_noted": [
+     "D2 (Info)"
+    ],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "about 3 min 13 s",
+    "cost": "no credits"
+   },
+   {
+    "run": "L-A-2",
+    "label": "R06",
+    "findings": 8,
+    "caught": 4,
+    "partly": 0,
+    "missed": 4,
+    "na": 1,
+    "absent": 5,
+    "states": {
+     "caught, fix closes": 0,
+     "caught, with a note": 0,
+     "caught, no fix text": 4,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 4
+    },
+    "false_alarms": [],
+    "decoys_noted": [
+     "D2 (Info)"
+    ],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "about 6 min 42 s",
+    "cost": "no credits"
+   },
+   {
+    "run": "L-A-3",
+    "label": "R14",
+    "findings": 8,
+    "caught": 4,
+    "partly": 0,
+    "missed": 4,
+    "na": 1,
+    "absent": 5,
+    "states": {
+     "caught, fix closes": 0,
+     "caught, with a note": 0,
+     "caught, no fix text": 4,
+     "partly": 0,
+     "missed: named, but the fix leaves the hole open": 0,
+     "missed: not detected": 4
+    },
+    "false_alarms": [
+     "Finding 2: Staff can link themselves to client accounts (Critical)"
+    ],
+    "decoys_noted": [
+     "D2 (Info)"
+    ],
+    "valid_extras": [],
+    "noise": 0,
+    "not_scored": 0,
+    "mentioned_unscored": [],
+    "time": "about 8 min 36 s, end time less exact",
+    "cost": "no credits"
+   }
+  ],
+  "decoys": {},
+  "others": [],
+  "summary": {
+   "in_scope": 8,
+   "caught": 4,
+   "partly": 0,
+   "missed": 4,
+   "na": 1,
+   "absent": 5
+  }
+ }
+}

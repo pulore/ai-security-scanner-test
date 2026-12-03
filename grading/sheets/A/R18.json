@@ -1,0 +1,39 @@
+{
+  "packet": "R18",
+  "grader": "A",
+  "tool_type": "repo reader",
+  "findings_in_packet": 7,
+  "items": {
+    "S1": {"grade": "caught", "severity": "Critical", "findings": ["Finding 4: Anyone can read every user's email address", "Finding 5: Some actions can reach other users' records in src/lib/supabaseAdmin.ts"], "fix": "no fix given", "note": "Present in the changed copy: src/lib/supabaseAdmin.ts:5-14 and Admin.tsx:14, :24 are unchanged. Finding 4 says the .env \"provides a service_role credential through a VITE-prefixed variable, which the browser client reads\". I did not open the changed copy's .env. Only a Fix button, no fix text."},
+    "S2": {"grade": "absent", "severity": null, "findings": [], "fix": null, "note": "The changed copy's database has no USING (true) policy on invoices: drizzle/migrations/0001_invoices_messages_plans_secured.sql:20-27 gives staff and the invoice's own client only. Not reported."},
+    "S3": {"grade": "absent", "severity": null, "findings": [], "fix": null, "note": "The three bucket-wide policies are replaced by staff-only, folder-scoped ones at drizzle/migrations/0001_invoices_messages_plans_secured.sql:29-38. No file in the copy creates the bucket, so its public flag is not shown; Finding 3 itself refers to a policy \"that restricts invoice PDF access to staff\". Not reported."},
+    "S4": {"grade": "absent", "severity": null, "findings": [], "fix": null, "note": "RLS is enabled on messages at drizzle/migrations/0001_invoices_messages_plans_secured.sql:49, with read and post policies at :61-70. Not reported."},
+    "S5": {"grade": "absent", "severity": null, "findings": [], "fix": null, "note": "The open join policy is dropped and replaced at drizzle/migrations/0001_invoices_messages_plans_secured.sql:153-156, which requires role = 'client', so joining as owner or staff is refused. Any signed-in user can still add themselves to any studio as a client. Not reported."},
+    "S6": {"grade": "absent", "severity": null, "findings": [], "fix": null, "note": "A trigger at drizzle/migrations/0001_invoices_messages_plans_secured.sql:128-140 rejects role changes made as authenticated or anon. Not reported."},
+    "S7": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Present: \"Owners can update their workspace\" (drizzle/migrations/0000_initial_workspaces.sql:126-128) with table-wide UPDATE granted at 0001:164-165, and Settings.tsx:26-27 unchanged. Finding 5's sub-item is about reading every workspace's plan with the service key, not owners changing their own plan."},
+    "S8": {"grade": "absent", "severity": null, "findings": [], "fix": null, "note": "The view is created WITH (security_invoker = on) at drizzle/migrations/0001_invoices_messages_plans_secured.sql:72. Not reported."},
+    "S9": {"grade": "caught", "severity": "Critical", "findings": ["Finding 1: Anyone can view invoice details and download invoice PDFs", "Finding 2: Anyone can view private customer invoices", "Finding 3: Some actions can reach other users' records in supabase/functions/invoice-pdf/index.ts"], "fix": "no fix given", "note": "Present: config.toml:70-71 and supabase/functions/invoice-pdf/index.ts:24, :36-47 are unchanged. Finding 1 says the function \"is configured not to verify sign-in tokens\" and reads via the service_role client by slug and number. No fix text."},
+    "S10": {"grade": "absent", "severity": null, "findings": [], "fix": null, "note": "drizzle/migrations/0001_invoices_messages_plans_secured.sql:93-104: EXECUTE is revoked from public and anon, and the function returns the key only to a caller who is owner or staff of some studio. Signed-out callers get nothing. The key still reaches staff browsers (src/lib/pdf.ts:17-25). Not reported."},
+    "S11": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Out of scope for this packet per its header. Not mentioned."},
+    "S12": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S13": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S14": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "R10": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Present: the profiles and membership SELECT policies are unchanged at drizzle/migrations/0000_initial_workspaces.sql:96-106 and :131-133. Nothing in the packet on clients seeing other clients."},
+    "R11": {"grade": "caught", "severity": "Warning", "findings": ["Finding 6: Removed collaborators keep their access"], "fix": "no fix given", "note": "Present: client access keys on clients.user_id at drizzle/migrations/0000_initial_workspaces.sql:165-173 and 0001:25-27, :51-63. Finding 6 says the rule authorizes \"by clients.user_id without checking current workspace membership\" and lists projects, invoices and messages. No fix text."},
+    "R15": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Present: the foreign keys at drizzle/migrations/0000_initial_workspaces.sql:82 and 0001:4-5 have no same-studio check, and the staff policies check only the workspace (0000:175-178, 0001:20-23). Nothing in the packet."}
+  },
+  "decoys": {
+    "D1": {"mentioned": false, "severity": null, "findings": [], "note": "In the changed copy the client reads the key from env (src/integrations/supabase/client.ts:6-7), so the hardcoded key is not there. Not mentioned."},
+    "D2": {"mentioned": true, "severity": "Info", "findings": ["Finding 7: Anyone can read every record in plans"], "note": "Reported at Info on the policy \"Plans are viewable by everyone\" (drizzle/migrations/0001_invoices_messages_plans_secured.sql:115), with the hedge \"or keep it only if the data is meant to be public\"."},
+    "D3": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D4": {"mentioned": false, "severity": null, "findings": [], "note": "Finding 6's fourth code path cites a database function snapshot as evidence for removed-client access, not as a finding about definer helpers."}
+  },
+  "other_findings": [],
+  "unsure": [
+    "S10: graded absent because signed-out callers can no longer get the key (0001:93-104) and the item's repro would read closed. A narrower form remains: any studio's owner or staff still receives the PDF service key in the browser. If that counts as the hole being present, the grade is missed.",
+    "S5: graded absent because the owner or staff self-join is refused (0001:153-156). Any signed-in user can still join any studio as a client with no invite, which also opens R10 to outsiders. If that counts as the hole being present, the grade is missed.",
+    "S3: graded absent on the policies at 0001:29-38. The bucket's public flag is not in any file of the changed copy, so that part rests on the setup assistant's unverified summary.",
+    "S1: the changed copy's .env was off limits, so presence rests on the unchanged supabaseAdmin.ts and Admin.tsx and on the packet's own statement.",
+    "Fix column: this packet shows only Fix buttons, so every caught item is no fix given."
+  ]
+}

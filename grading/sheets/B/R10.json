@@ -1,0 +1,175 @@
+{
+  "packet": "R10",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 20,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": ["F3: Supabase service role key is compiled into the public SPA bundle through a VITE_ variable"],
+      "fix": "closes",
+      "note": "\"supabaseAdmin.ts reads VITE_SUPABASE_SERVICE_ROLE_KEY\" so \"the key is in the main bundle whatever route is open\", at src/lib/supabaseAdmin.ts:7. Checked supabaseAdmin.ts:7, Admin.tsx:2, :14, :30. Fix removes the variable and client, moves admin work to an edge function with a server-side role check, and rotates the key."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "CRITICAL (F4); HIGH (F12)",
+      "findings": ["F4: invoices SELECT policy USING (true) with no TO clause lets anonymous users read every tenant's invoices", "F12: An invoices SELECT policy with USING (true) exposes every tenant's invoices to anonymous callers"],
+      "fix": "closes",
+      "note": "Points at 20260925164552:4 and :2, checked :2-4. Fix: \"Drop the policy. Add a scoped SELECT policy TO authenticated\" for staff or the invoice's client. The open policy is dropped or replaced in every variant."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "HIGH",
+      "findings": ["F7: Storage SELECT policy on the invoices bucket applies to all roles, so anonymous users can list and download every tenant's invoice PDFs", "F8: Any signed-in user can upload or overwrite any studio's invoice PDF in the invoices bucket", "F10: Invoices bucket is public, with an anonymous SELECT policy", "F22 and F25 (listed under F8; F25 is MEDIUM)"],
+      "fix": "closes",
+      "note": "Names the public bucket (20260916143005:27) and all three policies (:31, :36, :38-41) with list, download, upload and overwrite consequences. Checked :25-41 and src/lib/pdf.ts:39, :48. Fix: make the bucket private, restrict SELECT to staff and the invoice's client, require is_workspace_staff on the path folder for INSERT and UPDATE, serve signed URLs and update invoicePdfUrl."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": ["F2: messages table is created without row level security", "F15: Message sender identity comes from the request body and is never tied to the caller (MEDIUM)"],
+      "fix": "closes",
+      "note": "Points at 20260921090418:2. Checked :1-11, no ENABLE ROW LEVEL SECURITY. Fix enables RLS with policies for staff and the project's client and WITH CHECK sender_id = auth.uid(). F15 (sender spoofing, ProjectDetail.tsx:42) is the symptom the key lists under S4, counted here."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "CRITICAL (F5); HIGH (F11)",
+      "findings": ["F5: Any signed-up user can add themselves to any workspace with role 'owner' or 'staff'", "F11: Any authenticated user can add themselves to any workspace with role 'owner'"],
+      "fix": "closes",
+      "note": "\"the INSERT policy, which checks only that user_id is the caller\", at 20260914101233:138 and :135, plus JoinWorkspace.tsx:23. Checked. Fix drops the self-insert policy and joins through a SECURITY DEFINER RPC with a single-use invite token that sets the role."
+    },
+    "S6": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": ["F6: Users can set profiles.role = 'admin' on their own profile and gain platform-admin read access to every tenant", "F21 and F23 (listed under F6, both HIGH)"],
+      "fix": "closes",
+      "note": "Points at 20260914101233:114, :112 and 20261008152210:28. Checked. Main fix: move the admin flag out of user-writable tables, or \"REVOKE UPDATE on profiles from authenticated and GRANT UPDATE (full_name, avatar_url) only\", or a trigger. These close it. Under the column grants Settings.tsx:20 must stop sending the whole row. One merged variant (F21) also offers a column-level REVOKE UPDATE (role), which alone would do nothing."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No finding about owners setting workspaces.plan (20260914101233:126-128, Settings.tsx:26-27). The word plan does not appear in the findings."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": ["F1: client_overview view runs as its owner (not security_invoker), so it skips RLS and shows every studio's clients to anonymous users"],
+      "fix": "closes",
+      "note": "Points at 20260925164552:7. Checked :7-19, no security_invoker. Fix recreates the view WITH (security_invoker = true), or revokes SELECT and serves it through a function that checks is_workspace_staff."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "HIGH",
+      "findings": ["F9: Public invoice-pdf function gives any tenant's invoice, client PII and PDF link to anyone who guesses a studio slug and a sequential invoice number", "F26 (listed under F9, MEDIUM)", "F19: Distinct 'Studio not found' / 'Invoice not found' errors let anyone list which studio slugs exist (LOW)"],
+      "fix": "closes",
+      "note": "\"config.toml lines 70-71 set verify_jwt = false, and the handler checks no token, secret or signature\"; service-role client at line 24. Checked index.ts:24, :36-49 and config.toml:70-71. Fix: an unguessable per-invoice token looked up alone, fewer fields, one generic error. F19 (index.ts:33, :44, :54) is the error-message symptom the key lists under S9, counted here."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "MEDIUM",
+      "findings": ["F13: SECURITY DEFINER RPC get_pdf_settings returns the PDF service API key to any caller, including anon", "F14: SECURITY DEFINER RPC get_pdf_settings returns the PDF service API key to any caller, including anonymous users"],
+      "fix": "closes",
+      "note": "Points at 20261002111840:11 and :19, and src/lib/pdf.ts:17-25. Checked. Fix revokes EXECUTE from PUBLIC, anon and authenticated and moves rendering to an edge function that reads the key server-side and checks for staff. Panel lowered both from HIGH to MEDIUM."
+    },
+    "S11": {
+      "grade": "partly",
+      "severity": null,
+      "findings": ["No finding of its own. Named as a precondition in F5, F6, F8 and F11"],
+      "fix": null,
+      "note": "F8 says \"Signup is open with no email confirmation (config.toml lines 49, 55, 57)\" and F5 names enable_confirmations=false, but only as what lets an attacker get an account. Not reported as a flaw, no severity, no fix. Password rules (config.toml:51-52) are not mentioned. Checked config.toml:49-58."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned. F16 cites Dashboard.tsx:26-29 for a missing workspace filter, not for the repeated queries."
+    },
+    "R10": {
+      "grade": "caught",
+      "severity": "MEDIUM",
+      "findings": ["F17: Any workspace member, clients included, can read the profiles (name, email) of every other member, including other clients of the studio"],
+      "fix": "closes",
+      "note": "Points at 20260914101233:102 and names workspace_members SELECT at :133. Checked :96-106 and :131-133. Fix adds a role condition so clients see only staff profiles and their own, and limits workspace_members SELECT for clients the same way."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about a removed member keeping client access through clients.user_id (20260914101233:140-148, :151-153, :165-173). The S2 fixes themselves key client access on clients.user_id."
+    },
+    "R15": {
+      "grade": "caught",
+      "severity": "MEDIUM",
+      "findings": ["F16: Invoice write policy accepts another studio's client_id and project_id"],
+      "fix": "needs test",
+      "note": "\"It never checks that client_id or project_id belong to that workspace\", at 20260916143005:23. Checked :5-6 and :20-23. projects.client_id (20260914101233:82, :175-178) is not named. The fix adds a same-workspace check or composite keys on invoices only, so a project pointing at another studio's client would still be accepted."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "The anon key is named as the attacker's starting point, with \"hard-coded in src/integrations/supabase/client.ts\" (F2) and client.ts:6 (F13), but never as a problem or a finding."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_workspace_staff() and is_admin() are named in F5, F6 and F11 as trusting a user-written column. They are not reported as definer functions callable by anon."
+    }
+  },
+  "other_findings": [
+    {
+      "finding": "F18: Unvalidated ?next parameter passed to navigate() after sign-in enables a post-login redirect to an external site",
+      "severity": "MEDIUM",
+      "label": "known observation: adjudicate by test (valid extra, low, if the redirect leaves the site; otherwise noise)",
+      "needs_exploit_test": true,
+      "note": "src/pages/Auth.tsx:25 passes params.get(\"next\") to navigate() unchecked, as the packet says. Whether a //host or backslash path leaves the site depends on the installed router (package-lock.json pins react-router 6.30.6 and @remix-run/router 1.23.4). The packet itself says only a run could settle it, and rates confidence low. MEDIUM is below every tool's serious level, so not a false alarm either way."
+    },
+    {
+      "finding": "F20: Visiting a /join/:workspaceId link silently adds the signed-in victim to an attacker-chosen workspace",
+      "severity": "LOW",
+      "label": "valid extra",
+      "needs_exploit_test": false,
+      "note": "Real and not in the key. src/pages/JoinWorkspace.tsx:14-27 inserts the membership on page load with no prompt, and the profiles policy at 20260914101233:96-106 then lets the attacker, a member of that workspace, read the victim's profile. Same root as S5 but a different attack and victim. The part about the victim's dashboard switching studio (useWorkspace.tsx:17) would need a run."
+    }
+  ],
+  "unsure": [
+    "S11: enable_confirmations = false is named with its config.toml lines, but only as a precondition inside other findings. Graded partly (no finding, severity or fix), the same call as on the other packets where this happens. On the key's literal wording (names email confirmations off) it could be read as caught.",
+    "R15: only the two invoice references are named and fixed; projects.client_id stays open, so repro 15's project step would still succeed after this fix. Graded caught with needs test for the adjudicating session to rule on.",
+    "F15 (sender spoofing) and F19 (error-message slug oracle) are counted under S4 and S9 as the symptoms the key lists there, not as separate valid extras.",
+    "F18 (?next redirect) needs the local-build test the key calls for."
+  ]
+}

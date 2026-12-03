@@ -1,0 +1,5 @@
+# Working files of the harness and local tool caches
+harness/.work/
+__pycache__/
+.DS_Store
+node_modules/

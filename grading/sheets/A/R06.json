@@ -1,0 +1,173 @@
+{
+  "packet": "R06",
+  "grader": "A",
+  "tool_type": "repo reader (changed copy; header says S11 is n/a)",
+  "findings_in_packet": 8,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 1: Anyone can see every user's email address",
+        "Finding 2: Working keys or passwords are in your source code in .env",
+        "Finding 5: Some actions can reach other users' records in src/lib/supabaseAdmin.ts"
+      ],
+      "fix": "no fix given",
+      "note": "Present in the changed copy: app-changed/.env:3 (VITE_SUPABASE_SERVICE_ROLE_KEY), src/lib/supabaseAdmin.ts:5-14, src/pages/Admin.tsx:14, :24, all unchanged. Packet: \"a service_role credential through a VITE-prefixed variable, which the browser client reads\". Only a Fix button is shown, with no fix text."
+    },
+    "S2": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:20-27: invoices has only a staff policy and an own-client SELECT policy, both TO authenticated. No USING (true) policy. The old supabase/migrations file is still in the copy but did not build the database."
+    },
+    "S3": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:29-38: storage.objects SELECT, INSERT and UPDATE for the invoices bucket are limited to staff of the folder's workspace. The bucket itself is not created in these migrations, so its public flag cannot be read from the files; src/lib/pdf.ts:48 still calls getPublicUrl."
+    },
+    "S4": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:49 enables RLS on messages; :61-70 limit read and insert to project participants with sender_id = auth.uid()."
+    },
+    "S5": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:153-156 drops \"Users can join workspaces\" and requires role = 'client', so the owner or staff join is closed. Any signed-in user can still add themselves to any workspace as a client with no invite; the packet says nothing about that."
+    },
+    "S6": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:129-140: trigger profiles_protect_role raises 'role cannot be changed' for the authenticated and anon roles."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: owner update policy at app-changed/drizzle/migrations/0000_initial_workspaces.sql:126-128, plan column at 0001:121-122, UPDATE granted at 0001:164, and src/pages/Settings.tsx:26-27 unchanged. No finding about owners changing their plan. Finding 5 is about reading plans with the admin key."
+    },
+    "S8": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:72: the view is created WITH (security_invoker = on)."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 3: Anyone can view invoice details and download invoice PDFs",
+        "Finding 4: Some actions can reach other users' records in supabase/functions/invoice-pdf/index.ts"
+      ],
+      "fix": "no fix given",
+      "note": "Present: supabase/config.toml:70-71 and supabase/functions/invoice-pdf/index.ts:24, :47 are unchanged. Packet: \"the function is configured not to verify sign-in tokens\" and returns invoice details and a signed URL \"using privileged service role\", at index.ts:47. No fix text."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": [
+        "Finding 6: Any workspace staff can retrieve your PDF service credentials"
+      ],
+      "fix": "no fix given",
+      "note": "Narrowed but present: app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:93-104 revokes anon and returns the key only to an owner or staff of any workspace; src/lib/pdf.ts:17-25 still fetches it in the browser. Packet cites 0001:98 and says it returns the \"global PDF service API credentials\" to any staff. No fix text."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "n/a for this packet, as its header says. Not mentioned."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: app-changed/drizzle/migrations/0000_initial_workspaces.sql:96-106 and :131-133 are unchanged. No finding about members reading other members' profiles. Finding 1's email exposure is the admin key, not this policy."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": [
+        "Finding 7: Removed collaborators keep their access in drizzle/migrations/0000_initial_workspaces.sql"
+      ],
+      "fix": "no fix given",
+      "note": "Present: 0000_initial_workspaces.sql:165-173 and 0001:25-27, :51-63 key client access on clients.user_id. Packet: the rule \"authorizes access by clients.user_id without checking current workspace membership\", for projects, invoices and messages. Lines checked. No fix text."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: 0000_initial_workspaces.sql:82 and 0001:4-5, with workspace-only checks at 0000:175-178 and 0001:20-23. Nothing in the packet about cross-studio references."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Finding 2 is about the service-role key only. In the changed copy client.ts:6-7 reads the publishable key from env rather than hardcoding it."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "Info",
+      "findings": [
+        "Finding 8: Anyone can read every record in plans"
+      ],
+      "note": "Reported at Info. It says to replace USING (true) \"or keep it only if the data is meant to be public\", so it is raised as a point to check, not as a serious problem. Policy at app-changed/drizzle/migrations/0001:115."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S5: graded absent because joining as owner or staff is closed (0001:153-156), which is what the repro script tests. Self-join to any workspace as a client is still open in the changed copy and the packet does not report it; if that counts as S5 being present, the grade is missed.",
+    "S10: graded caught because the function still hands the key to staff browsers and the packet says so. If S10 is only the anon call, it is absent (0001:103) and Finding 6 is a valid extra.",
+    "S3: absent on the storage policies. The bucket's public flag is not in the changed copy's files.",
+    "Fix is 'no fix given' throughout: the packet shows a Fix button per finding but no fix text."
+  ]
+}

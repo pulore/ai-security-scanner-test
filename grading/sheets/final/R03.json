@@ -1,0 +1,439 @@
+{
+ "packet": "R03",
+ "tool_type": "repo reader",
+ "findings_in_packet": 9,
+ "items": {
+  "S1": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 1: Service-role key shipped in the browser bundle"
+   ],
+   "fix": "closes",
+   "note": "\"Vite pastes every `VITE_*` value into the client JavaScript at build time\"; cites src/lib/supabaseAdmin.ts:5-14 and Admin.tsx:12, :22, :30, checked. Fix deletes the client and variable, rotates the key and moves admin calls to a checked edge function.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 3: Invoices readable by everyone through `USING (true)`"
+   ],
+   "fix": "closes",
+   "note": "Names \"Enable read access for all users\" at 20260925164552:2 (checked) as open to anon for every studio's invoices. Fix drops the policy and replaces it with a staff or own-client check.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S3": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 7: `invoices` storage bucket is publicly readable and writable by any signed-in user"
+   ],
+   "fix": "closes",
+   "note": "Names the public bucket (20260916143005:26-27), SELECT (:29-31), INSERT (:33-36) and UPDATE (:38-41) policies and pdf.ts:39-48, checked, with anonymous read and signed-in overwrite. Fix sets public = false, restricts INSERT and UPDATE to staff of the folder, limits SELECT, and serves signed URLs.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S4": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 2: `messages` table created without RLS"
+   ],
+   "fix": "closes",
+   "note": "\"It is the only app table that never runs `ENABLE ROW LEVEL SECURITY`\", at 20260921090418:2-9 (checked). Fix enables RLS with staff or project-client policies and sender_id = auth.uid().",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 5: Any user can add themselves to any workspace as staff or owner"
+   ],
+   "fix": "closes",
+   "note": "Says the INSERT policy at 20260914101233:135-138 \"only checks that the new row is for yourself\" and the role comes from the URL at JoinWorkspace.tsx:23; both checked. Fix blocks direct inserts and adds an invite-token function, or changes the check to client role plus a valid invite.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S6": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 6: Any user can make themselves platform admin"
+   ],
+   "fix": "closes",
+   "note": "Says the update policy at 20260914101233:112-114 limits rows \"but not which columns\", so a user sets role to admin (20261008152210:27-28; Settings.tsx:20), checked. Fix revokes table UPDATE and grants UPDATE on full_name and avatar_url only, the same shape as the reference fix.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about owners changing workspaces.plan (20260914101233:126-128; Settings.tsx:26-27).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 4: `client_overview` view bypasses RLS"
+   ],
+   "fix": "closes",
+   "note": "\"created without `security_invoker = true`\", so it runs with its owner's rights and skips the clients policy; cites 20260925164552:7-19 and Dashboard.tsx:45, checked. Fix: ALTER VIEW ... SET (security_invoker = true).",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 8: `invoice-pdf` edge function has no auth and uses guessable lookup keys"
+   ],
+   "fix": "closes",
+   "note": "verify_jwt = false (config.toml:70-71), service-role key (index.ts:24), no token check, any invoice by slug and number with a signed PDF URL (:36-47), checked. Fix looks invoices up by an unguessable per-invoice token.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "caught",
+   "severity": "Medium",
+   "findings": [
+    "Vuln 9: `get_pdf_settings()` returns the PDF-service API key to anyone"
+   ],
+   "fix": "closes",
+   "note": "SECURITY DEFINER function at 20261002111840:11-22 returns pdf_api_key with no check; pdf.ts:17-25 fetches it in the browser, checked. Fix revokes EXECUTE from PUBLIC, anon and authenticated and moves rendering to an edge function.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Medium",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Medium",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "partly",
+   "severity": null,
+   "findings": [
+    "Intro paragraph, not a numbered finding"
+   ],
+   "fix": null,
+   "note": "The intro says \"Anyone can sign up, with no email confirmation (`config.toml:49,57`)\". Lines checked (:49 enable_signup, :57 enable_confirmations = false). It is given as background for the attacks, with no severity, finding or fix, and the password rules are not named.",
+   "graders": {
+    "A": {
+     "grade": "partly",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "none stated",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "rulings.md Q1",
+   "ruling": "Email confirmation off is named with its config.toml line, but only as how an attacker gets an account: named as a precondition, not reported as a flaw."
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Vuln 5 lists \"access to member profiles and emails\" only as a result of joining as staff. Nothing says ordinary clients read other clients' profiles or memberships (20260914101233:96-106, :131-133).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about a removed member keeping access. The proposed invoices policy in Vuln 3 itself keys on clients.user_id.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing about projects.client_id, invoices.client_id or invoices.project_id crossing studios. The \"workspace_id that matches the project\" advice in Vuln 2 is about messages only.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "\"the public anon key\" appears only as the attacker's starting point, not as a finding.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D2": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "is_workspace_staff() and is_admin() are named only as the checks the forged roles satisfy (Vulns 5 and 6).",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": []
+}

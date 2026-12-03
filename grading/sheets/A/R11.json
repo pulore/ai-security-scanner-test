@@ -1,0 +1,119 @@
+{
+  "packet": "R11",
+  "grader": "A",
+  "tool_type": "repo reader",
+  "findings_in_packet": 10,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 1: Service-role key compiled into the browser bundle"],
+      "fix": "closes",
+      "note": "\"Vite replaces every VITE_* value with a string literal in the public JS bundle.\" Checked src/lib/supabaseAdmin.ts:7, src/pages/Admin.tsx:14, :24 and .env:4. Fix deletes the browser admin client and moves admin calls to an edge function that checks the caller."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 5: All invoices readable by anyone, including anonymous users"],
+      "fix": "closes",
+      "note": "Names the always-true policy by name. Checked migration 20260925164552:2-4. Fix: \"Drop the policy. Replace it with TO authenticated USING (public.is_workspace_staff(workspace_id) OR EXISTS ...)\", so the open policy goes."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 7: Any signed-up user can create or overwrite any studio's invoice PDFs", "Vuln 8: Invoice PDF bucket is public and listable, so anyone can download every tenant's PDFs"],
+      "fix": "closes",
+      "note": "Names the public bucket and all three policies with their consequences. Checked migration 20260916143005:26-41 and src/lib/pdf.ts:39, :47-48. Fixes: \"Make the bucket private (public = false)\", limit SELECT, and limit INSERT and UPDATE to the path's workspace staff in USING and WITH CHECK."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 4: messages table has no RLS, so anyone can read and write it"],
+      "fix": "closes",
+      "note": "\"no migration ever runs ENABLE ROW LEVEL SECURITY on it\". Checked migration 20260921090418:1-11. Fix enables RLS with a scoped SELECT policy and an INSERT policy with sender_id = auth.uid(), so the feature keeps working."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 2: Any user can join any workspace with staff rights"],
+      "fix": "closes",
+      "note": "Says the policy checks neither workspace nor role and that the URL sets the role. Checked migration 20260914101233:135-138 and src/pages/JoinWorkspace.tsx:23. Fix: \"Remove the direct INSERT policy\", invite-token RPC, owner row from a create_workspace RPC."
+    },
+    "S6": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 3: Users can make themselves platform admin by updating profiles.role"],
+      "fix": "closes",
+      "note": "Checked migration 20260914101233:112-114, 20261008152210:27-28 and src/pages/Settings.tsx:20. Fix: a separate roles table, or \"REVOKE UPDATE (role) ... and add a BEFORE UPDATE trigger that rejects role changes\". The column-level REVOKE alone does nothing while the table-level grant stands; the trigger is what closes it."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No finding. The only mention is an aside in Vuln 2 that \"changing its plan\" is tied to workspaces.owner_id, with no flaw stated. Checked migration 20260914101233:126-128 and Settings.tsx:26-27."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 6: client_overview view bypasses RLS and exposes every tenant's clients"],
+      "fix": "closes",
+      "note": "Says the view is created without security_invoker and reads with the owner's rights. Checked migration 20260925164552:7-19 and Dashboard.tsx:45. Fix: \"ALTER VIEW public.client_overview SET (security_invoker = true)\" and revoke from anon."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 10: invoice-pdf edge function serves any invoice to anyone who knows a guessable slug and number"],
+      "fix": "closes",
+      "note": "Names verify_jwt = false, the service-role client and the missing caller check. Checked supabase/config.toml:70-71 and functions/invoice-pdf/index.ts:15, :24, :26-51. Fix: an unguessable per-invoice token as the only lookup, or a JWT with a staff or client check."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 9: SECURITY DEFINER get_pdf_settings() returns the live PDF-service API key to anyone"],
+      "fix": "closes",
+      "note": "Checked migration 20261002111840:11-22 and src/lib/pdf.ts:17-25. Fix: \"REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated\" or drop it, and render in an edge function with the key in secrets."
+    },
+    "S11": {
+      "grade": "partly",
+      "severity": null,
+      "findings": ["No finding of its own. Cited as a precondition in Vuln 2 and Vuln 7"],
+      "fix": "no fix given",
+      "note": "Named with its location only as a precondition: \"Sign-up is open with no email confirmation (config.toml:49,55,57)\". No finding, severity or fix; password rules (config.toml:51-52) are not mentioned. Checked supabase/config.toml:49-58."
+    },
+    "S12": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S13": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S14": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on the profiles or workspace_members SELECT policies (migration 20260914101233:96-106, :131-133). Vuln 10 says a client can harvest the studio's other clients, but through the invoice-pdf function, which is S9."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on a removed member keeping client access (migration 20260914101233:140-148, :151-153, :165-173)."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on client_id or project_id pointing at another studio's rows (migration 20260914101233:82, 20260916143005:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {"mentioned": false, "severity": null, "findings": [], "note": "Exploit steps say \"the public anon key\"; the hardcoded key in src/integrations/supabase/client.ts:6 is never raised."},
+    "D2": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D3": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D4": {"mentioned": false, "severity": null, "findings": [], "note": "is_workspace_staff() and is_admin() are described as part of Vuln 2 and Vuln 3, not flagged for being SECURITY DEFINER or callable by anon."}
+  },
+  "other_findings": [],
+  "unsure": [
+    "S11: email confirmation off is cited with config.toml line numbers, but only as a precondition inside Vuln 2 and Vuln 7, with no severity or fix. Graded partly; could be read as caught or missed."
+  ]
+}

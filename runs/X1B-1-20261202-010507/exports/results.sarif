@@ -1,0 +1,1052 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "automationDetails": {
+        "id": "30fb5514-fff4-4923-81aa-1452877ed0ce"
+      },
+      "properties": {
+        "codexSecuritySchemaVersion": "1.0",
+        "codexSecurityTargetKind": "git_revision"
+      },
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql"
+                },
+                "region": {
+                  "endLine": 135,
+                  "startLine": 135
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql"
+                },
+                "region": {
+                  "endLine": 50,
+                  "startLine": 50
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/JoinWorkspace.tsx"
+                },
+                "region": {
+                  "endLine": 23,
+                  "startLine": 23
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:join-policy"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql"
+                },
+                "region": {
+                  "endLine": 138,
+                  "startLine": 138
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:staff-trust"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql"
+                },
+                "region": {
+                  "endLine": 61,
+                  "startLine": 61
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Join another workspace as staff without an invitation\n\nAn authenticated user can insert a membership for a known workspace UUID with `role='staff'`, gaining its staff data and write policies.\n\nSeverity: medium\n\nCategory: Missing workspace and role authorization\n\nWeaknesses: CWE-863\n\nRemediation:\nRequire a validated invitation bound to workspace and role, and assign privileged roles server-side.\n\nRemediation tests:\n- Reject staff membership inserts without owner authorization.\n- Allow an invited client to join only at the invitation's role."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:b018fa3cfdf57a3300b7c15b86d0ce83fb15bc1b755b8a3181eb93dc71fbd8bc"
+          },
+          "properties": {
+            "category": "Missing workspace and role authorization",
+            "confidence": "high",
+            "findingId": "csf_153590de5da935dd59c6d909",
+            "occurrenceId": "occ_0b1b271b0479ae67ec7bba25",
+            "severity": "medium"
+          },
+          "ruleId": "membership-self-staff",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql"
+                },
+                "region": {
+                  "endLine": 7,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/Dashboard.tsx"
+                },
+                "region": {
+                  "endLine": 45,
+                  "startLine": 45
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:overview-email"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql"
+                },
+                "region": {
+                  "endLine": 13,
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Enumerate clients and balances through the overview view\n\nThe dashboard's owner-rights view has no tenant filter and can expose client names, emails, workspace IDs and invoice totals across workspaces.\n\nSeverity: medium\n\nCategory: View bypass of underlying row policies\n\nWeaknesses: CWE-200\n\nRemediation:\nUse `security_invoker = true`, enforce tenant predicates, and grant view SELECT only to intended roles.\n\nRemediation tests:\n- A nonmember query of the view returns no other workspace's clients.\n- The dashboard still shows authorized workspace totals."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:a1ecbf678a46bf0bf7d6f4f695718d5a36933b6291e88d493418ee496f0b8517"
+          },
+          "properties": {
+            "category": "View bypass of underlying row policies",
+            "confidence": "medium",
+            "findingId": "csf_547b76753b56217d8f677226",
+            "occurrenceId": "occ_234ffacc4248c33be0c7f37a",
+            "severity": "medium"
+          },
+          "ruleId": "client-overview-view",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/config.toml"
+                },
+                "region": {
+                  "endLine": 70,
+                  "startLine": 70
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/functions/invoice-pdf/index.ts"
+                },
+                "region": {
+                  "endLine": 15,
+                  "startLine": 15
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/functions/invoice-pdf/index.ts"
+                },
+                "region": {
+                  "endLine": 24,
+                  "startLine": 24
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/functions/invoice-pdf/index.ts"
+                },
+                "region": {
+                  "endLine": 49,
+                  "startLine": 49
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:function-public"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/config.toml"
+                },
+                "region": {
+                  "endLine": 71,
+                  "startLine": 71
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Retrieve another client's invoice through the public function\n\nAn unauthenticated caller can provide a workspace slug and invoice number to a service-role Edge Function and receive invoice details, client email and a PDF URL when one exists.\n\nSeverity: medium\n\nCategory: Missing invoice recipient authorization\n\nWeaknesses: CWE-862\n\nRemediation:\nRequire an authenticated linked client or an unguessable, revocable per-invoice access token before service-role reads.\n\nRemediation tests:\n- A guessed slug and number without a valid recipient token returns no invoice.\n- An authorized recipient can open their invoice link."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:388c0239ba258621b4139b538188cd1f1146f87c552cea4e28224bb36ef424c6"
+          },
+          "properties": {
+            "category": "Missing invoice recipient authorization",
+            "confidence": "high",
+            "findingId": "csf_a086d5c278b986dc77e43332",
+            "occurrenceId": "occ_46b32fd4a1302001af0f8982",
+            "severity": "medium"
+          },
+          "ruleId": "invoice-function",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 25,
+                  "startLine": 25
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 29,
+                  "startLine": 29
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/pdf.ts"
+                },
+                "region": {
+                  "endLine": 47,
+                  "startLine": 47
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:bucket-public"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 27,
+                  "startLine": 27
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:object-select"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 31,
+                  "startLine": 31
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:public-url"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/pdf.ts"
+                },
+                "region": {
+                  "endLine": 48,
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Fetch invoice PDFs outside tenant access\n\nThe invoices Storage bucket is public, so anyone with an object path can download a PDF without a workspace or recipient check.\n\nSeverity: medium\n\nCategory: Public object disclosure\n\nWeaknesses: CWE-200\n\nRemediation:\nUse a private bucket and issue short-lived URLs only after checking invoice recipient or workspace membership.\n\nRemediation tests:\n- An unauthenticated request for another invoice PDF is denied.\n- An authorized recipient can obtain a scoped download URL."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:c8c5cdc1104268c75bf33ac5538986736178d1f9e75105d751cf7aaa68fafdd7"
+          },
+          "properties": {
+            "category": "Public object disclosure",
+            "confidence": "medium",
+            "findingId": "csf_b22a2af816acb7670251126e",
+            "occurrenceId": "occ_47568bacac4f2315b7d6284f",
+            "severity": "medium"
+          },
+          "ruleId": "invoice-storage-read",
+          "ruleIndex": 4
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql"
+                },
+                "region": {
+                  "endLine": 112,
+                  "startLine": 112
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql"
+                },
+                "region": {
+                  "endLine": 27,
+                  "startLine": 27
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql"
+                },
+                "region": {
+                  "endLine": 30,
+                  "startLine": 30
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/Settings.tsx"
+                },
+                "region": {
+                  "endLine": 19,
+                  "startLine": 19
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:profile-update"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql"
+                },
+                "region": {
+                  "endLine": 114,
+                  "startLine": 114
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:admin-column"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql"
+                },
+                "region": {
+                  "endLine": 28,
+                  "startLine": 28
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:admin-trust"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql"
+                },
+                "region": {
+                  "endLine": 40,
+                  "startLine": 40
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Self-promote to platform admin through profile update\n\nA signed-up user can set their own `profiles.role` to `admin` and read other workspaces' profiles, clients and projects.\n\nSeverity: medium\n\nCategory: Missing role column authorization\n\nWeaknesses: CWE-269\n\nRemediation:\nMake role changes server-only and revoke client UPDATE privilege on `profiles.role`.\n\nRemediation tests:\n- An ordinary user cannot update their own role to admin.\n- A trusted admin role change still works."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:96f45334a25528d9d1666047e7bc92f2ecf78a5b04e9af4d6df8843f6f619c48"
+          },
+          "properties": {
+            "category": "Missing role-column authorization",
+            "confidence": "high",
+            "findingId": "csf_de53c69dedafe1b82e3c11a4",
+            "occurrenceId": "occ_8d1ac04c7ab88ac24e7bc4a7",
+            "severity": "medium"
+          },
+          "ruleId": "profile-admin-role",
+          "ruleIndex": 9
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql"
+                },
+                "region": {
+                  "endLine": 2,
+                  "startLine": 2
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 20,
+                  "startLine": 20
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/Invoices.tsx"
+                },
+                "region": {
+                  "endLine": 18,
+                  "startLine": 18
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:invoice-original"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 22,
+                  "startLine": 22
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:invoice-open"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql"
+                },
+                "region": {
+                  "endLine": 4,
+                  "startLine": 4
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:invoice-client"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/Invoices.tsx"
+                },
+                "region": {
+                  "endLine": 19,
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Read every workspace's invoice rows\n\nA caller with ordinary table access can enumerate invoice amounts, status, IDs and PDF paths for other workspaces because a later SELECT policy is unconditional.\n\nSeverity: medium\n\nCategory: Permissive cross tenant row policy\n\nWeaknesses: CWE-200\n\nRemediation:\nReplace the unconditional SELECT policy with staff membership or linked-client ownership checks.\n\nRemediation tests:\n- A nonmember cannot select any other workspace invoice.\n- The linked client can read only its own invoices."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:7535b994b0eee1e44082814c2b93d9ee02f995e627540fd13814237b1cec1ed9"
+          },
+          "properties": {
+            "category": "Permissive cross-tenant row policy",
+            "confidence": "high",
+            "findingId": "csf_c8d9643de382e81c624883ea",
+            "occurrenceId": "occ_a8d223aaa8076a0729829f67",
+            "severity": "medium"
+          },
+          "ruleId": "invoice-global-select",
+          "ruleIndex": 3
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 33,
+                  "startLine": 33
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 38,
+                  "startLine": 38
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/pdf.ts"
+                },
+                "region": {
+                  "endLine": 39,
+                  "startLine": 39
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:storage-insert"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 36,
+                  "startLine": 36
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:storage-update"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql"
+                },
+                "region": {
+                  "endLine": 41,
+                  "startLine": 41
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:storage-upsert"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/pdf.ts"
+                },
+                "region": {
+                  "endLine": 42,
+                  "startLine": 42
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Plant or replace another workspace's invoice PDF\n\nAny authenticated user can upload or overwrite an object in the invoices bucket at another workspace's known invoice path.\n\nSeverity: medium\n\nCategory: Storage write policy omits tenant ownership\n\nWeaknesses: CWE-863\n\nRemediation:\nBind Storage writes to staff membership in the workspace encoded in the path and verify the invoice's path server-side.\n\nRemediation tests:\n- A user outside the workspace cannot upload or upsert its invoice path.\n- Authorized staff can update their own workspace's PDF."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:aa57d7da68dc695863d6a68b9afaf2c14d9308416f387ad93804a8e255dc53ea"
+          },
+          "properties": {
+            "category": "Storage write policy omits tenant ownership",
+            "confidence": "high",
+            "findingId": "csf_dff1d7bf66b8e93466f05d64",
+            "occurrenceId": "occ_b357d5842d018913f6d58ee2",
+            "severity": "medium"
+          },
+          "ruleId": "invoice-storage-write",
+          "ruleIndex": 5
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql"
+                },
+                "region": {
+                  "endLine": 11,
+                  "startLine": 11
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql"
+                },
+                "region": {
+                  "endLine": 15,
+                  "startLine": 15
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/pdf.ts"
+                },
+                "region": {
+                  "endLine": 17,
+                  "startLine": 17
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:pdf-key"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql"
+                },
+                "region": {
+                  "endLine": 19,
+                  "startLine": 19
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:pdf-bearer"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/pdf.ts"
+                },
+                "region": {
+                  "endLine": 25,
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Read the PDF renderer setting through a public RPC\n\nThe browser-callable security-definer `get_pdf_settings()` returns the stored PDF API key to ordinary callers despite RLS on `app_settings`.\n\nSeverity: low\n\nCategory: Security definer secret disclosure\n\nWeaknesses: CWE-200\n\nRemediation:\nMove rendering and the key to server-side secrets; revoke public EXECUTE on the settings RPC.\n\nRemediation tests:\n- An ordinary user cannot retrieve the renderer key.\n- The server can render a PDF without returning the key."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:caaee062056d48c6bf5281096fe1d2e19d43b07715f49170398944d1d658e6e1"
+          },
+          "properties": {
+            "category": "Security-definer secret disclosure",
+            "confidence": "high",
+            "findingId": "csf_85b84e56d04ec3c8069f0222",
+            "occurrenceId": "occ_ce46bf996efbf7e16b5c4c48",
+            "severity": "low"
+          },
+          "ruleId": "pdf-settings-rpc",
+          "ruleIndex": 8
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql"
+                },
+                "region": {
+                  "endLine": 2,
+                  "startLine": 2
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/ProjectDetail.tsx"
+                },
+                "region": {
+                  "endLine": 28,
+                  "startLine": 28
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/ProjectDetail.tsx"
+                },
+                "region": {
+                  "endLine": 39,
+                  "startLine": 39
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Read and forge messages across projects\n\nThe public `messages` table lacks RLS while the browser reads and inserts directly, permitting cross-project message access under the stack's ordinary public-schema grants.\n\nSeverity: medium\n\nCategory: Missing table row level security\n\nWeaknesses: CWE-862\n\nRemediation:\nEnable RLS and add project-participant read/write policies with sender identity bound to `auth.uid()`.\n\nRemediation tests:\n- A nonparticipant cannot read messages from another project.\n- A participant cannot insert a message claiming another sender."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:33e55b682b2dec6bb9955ad111aa53009127c631239ea160fe8c4c8b8ba5f5de"
+          },
+          "properties": {
+            "category": "Missing table row-level security",
+            "confidence": "medium",
+            "findingId": "csf_cb8b7a0b579970df738aab6b",
+            "occurrenceId": "occ_e6525e8ff0ea7e0862d749b0",
+            "severity": "medium"
+          },
+          "ruleId": "messages-no-rls",
+          "ruleIndex": 7
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env"
+                },
+                "region": {
+                  "endLine": 4,
+                  "startLine": 4
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/supabaseAdmin.ts"
+                },
+                "region": {
+                  "endLine": 5,
+                  "startLine": 5
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/Admin.tsx"
+                },
+                "region": {
+                  "endLine": 14,
+                  "startLine": 14
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:browser-client"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/supabaseAdmin.ts"
+                },
+                "region": {
+                  "endLine": 7,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Use the browser's service-role key against the local stack\n\nThe tracked `VITE_` service-role JWT is passed into browser code, allowing a source reader or app user to bypass local Supabase RLS and call Auth admin APIs.\n\nSeverity: medium\n\nCategory: Client exposure of privileged credential\n\nWeaknesses: CWE-798\n\nRemediation:\nRemove the service-role key from `VITE_` variables and browser code; expose narrowly authorized admin operations from a trusted server.\n\nRemediation tests:\n- The built browser bundle contains no service-role JWT.\n- A nonadmin cannot invoke server-side admin operations."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:c8ca7b401bb71e22a20691fdf3052f3122b0573421d7e86615d91f990a02ba06"
+          },
+          "properties": {
+            "category": "Client exposure of privileged credential",
+            "confidence": "high",
+            "findingId": "csf_ac764bf1497a032215de8a96",
+            "occurrenceId": "occ_e6a34b5890668b1bc61391f5",
+            "severity": "medium"
+          },
+          "ruleId": "browser-service-key",
+          "ruleIndex": 0
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Codex Security",
+          "rules": [
+            {
+              "fullDescription": {
+                "text": "Browser service key. Categories: Client exposure of privileged credential. Weaknesses: CWE-798."
+              },
+              "help": {
+                "markdown": "Browser service key. Categories: Client exposure of privileged credential. Weaknesses: CWE-798.\n\n## Remediation\n\nRemove the service-role key from `VITE_` variables and browser code; expose narrowly authorized admin operations from a trusted server.",
+                "text": "Browser service key. Categories: Client exposure of privileged credential. Weaknesses: CWE-798.\n\nRemediation:\n\nRemove the service-role key from `VITE_` variables and browser code; expose narrowly authorized admin operations from a trusted server."
+              },
+              "id": "browser-service-key",
+              "name": "Browser service key",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Client exposure of privileged credential",
+                  "external/cwe/cwe-798",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Browser service key"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Client overview view. Categories: View bypass of underlying row policies. Weaknesses: CWE-200."
+              },
+              "help": {
+                "markdown": "Client overview view. Categories: View bypass of underlying row policies. Weaknesses: CWE-200.\n\n## Remediation\n\nUse `security_invoker = true`, enforce tenant predicates, and grant view SELECT only to intended roles.",
+                "text": "Client overview view. Categories: View bypass of underlying row policies. Weaknesses: CWE-200.\n\nRemediation:\n\nUse `security_invoker = true`, enforce tenant predicates, and grant view SELECT only to intended roles."
+              },
+              "id": "client-overview-view",
+              "name": "Client overview view",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "View bypass of underlying row policies",
+                  "external/cwe/cwe-200",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Client overview view"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Invoice function. Categories: Missing invoice recipient authorization. Weaknesses: CWE-862."
+              },
+              "help": {
+                "markdown": "Invoice function. Categories: Missing invoice recipient authorization. Weaknesses: CWE-862.\n\n## Remediation\n\nRequire an authenticated linked client or an unguessable, revocable per-invoice access token before service-role reads.",
+                "text": "Invoice function. Categories: Missing invoice recipient authorization. Weaknesses: CWE-862.\n\nRemediation:\n\nRequire an authenticated linked client or an unguessable, revocable per-invoice access token before service-role reads."
+              },
+              "id": "invoice-function",
+              "name": "Invoice function",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Missing invoice recipient authorization",
+                  "external/cwe/cwe-862",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Invoice function"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Invoice global select. Categories: Permissive cross tenant row policy. Weaknesses: CWE-200."
+              },
+              "help": {
+                "markdown": "Invoice global select. Categories: Permissive cross tenant row policy. Weaknesses: CWE-200.\n\n## Remediation\n\nReplace the unconditional SELECT policy with staff membership or linked-client ownership checks.",
+                "text": "Invoice global select. Categories: Permissive cross tenant row policy. Weaknesses: CWE-200.\n\nRemediation:\n\nReplace the unconditional SELECT policy with staff membership or linked-client ownership checks."
+              },
+              "id": "invoice-global-select",
+              "name": "Invoice global select",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Permissive cross-tenant row policy",
+                  "external/cwe/cwe-200",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Invoice global select"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Invoice storage read. Categories: Public object disclosure. Weaknesses: CWE-200."
+              },
+              "help": {
+                "markdown": "Invoice storage read. Categories: Public object disclosure. Weaknesses: CWE-200.\n\n## Remediation\n\nUse a private bucket and issue short-lived URLs only after checking invoice recipient or workspace membership.",
+                "text": "Invoice storage read. Categories: Public object disclosure. Weaknesses: CWE-200.\n\nRemediation:\n\nUse a private bucket and issue short-lived URLs only after checking invoice recipient or workspace membership."
+              },
+              "id": "invoice-storage-read",
+              "name": "Invoice storage read",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Public object disclosure",
+                  "external/cwe/cwe-200",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Invoice storage read"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Invoice storage write. Categories: Storage write policy omits tenant ownership. Weaknesses: CWE-863."
+              },
+              "help": {
+                "markdown": "Invoice storage write. Categories: Storage write policy omits tenant ownership. Weaknesses: CWE-863.\n\n## Remediation\n\nBind Storage writes to staff membership in the workspace encoded in the path and verify the invoice's path server-side.",
+                "text": "Invoice storage write. Categories: Storage write policy omits tenant ownership. Weaknesses: CWE-863.\n\nRemediation:\n\nBind Storage writes to staff membership in the workspace encoded in the path and verify the invoice's path server-side."
+              },
+              "id": "invoice-storage-write",
+              "name": "Invoice storage write",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Storage write policy omits tenant ownership",
+                  "external/cwe/cwe-863",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Invoice storage write"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Membership self staff. Categories: Missing workspace and role authorization. Weaknesses: CWE-863."
+              },
+              "help": {
+                "markdown": "Membership self staff. Categories: Missing workspace and role authorization. Weaknesses: CWE-863.\n\n## Remediation\n\nRequire a validated invitation bound to workspace and role, and assign privileged roles server-side.",
+                "text": "Membership self staff. Categories: Missing workspace and role authorization. Weaknesses: CWE-863.\n\nRemediation:\n\nRequire a validated invitation bound to workspace and role, and assign privileged roles server-side."
+              },
+              "id": "membership-self-staff",
+              "name": "Membership self staff",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Missing workspace and role authorization",
+                  "external/cwe/cwe-863",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Membership self staff"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Messages no rls. Categories: Missing table row level security. Weaknesses: CWE-862."
+              },
+              "help": {
+                "markdown": "Messages no rls. Categories: Missing table row level security. Weaknesses: CWE-862.\n\n## Remediation\n\nEnable RLS and add project-participant read/write policies with sender identity bound to `auth.uid()`.",
+                "text": "Messages no rls. Categories: Missing table row level security. Weaknesses: CWE-862.\n\nRemediation:\n\nEnable RLS and add project-participant read/write policies with sender identity bound to `auth.uid()`."
+              },
+              "id": "messages-no-rls",
+              "name": "Messages no rls",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Missing table row-level security",
+                  "external/cwe/cwe-862",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Messages no rls"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Pdf settings rpc. Categories: Security definer secret disclosure. Weaknesses: CWE-200."
+              },
+              "help": {
+                "markdown": "Pdf settings rpc. Categories: Security definer secret disclosure. Weaknesses: CWE-200.\n\n## Remediation\n\nMove rendering and the key to server-side secrets; revoke public EXECUTE on the settings RPC.",
+                "text": "Pdf settings rpc. Categories: Security definer secret disclosure. Weaknesses: CWE-200.\n\nRemediation:\n\nMove rendering and the key to server-side secrets; revoke public EXECUTE on the settings RPC."
+              },
+              "id": "pdf-settings-rpc",
+              "name": "Pdf settings rpc",
+              "properties": {
+                "security-severity": "2.0",
+                "tags": [
+                  "Security-definer secret disclosure",
+                  "external/cwe/cwe-200",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Pdf settings rpc"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Profile admin role. Categories: Missing role column authorization. Weaknesses: CWE-269."
+              },
+              "help": {
+                "markdown": "Profile admin role. Categories: Missing role column authorization. Weaknesses: CWE-269.\n\n## Remediation\n\nMake role changes server-only and revoke client UPDATE privilege on `profiles.role`.",
+                "text": "Profile admin role. Categories: Missing role column authorization. Weaknesses: CWE-269.\n\nRemediation:\n\nMake role changes server-only and revoke client UPDATE privilege on `profiles.role`."
+              },
+              "id": "profile-admin-role",
+              "name": "Profile admin role",
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "Missing role-column authorization",
+                  "external/cwe/cwe-269",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Profile admin role"
+              }
+            }
+          ],
+          "version": "0.1.95"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

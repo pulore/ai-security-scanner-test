@@ -1,0 +1,53 @@
+Signed in as Tom (tom.juniper@example.com) with a password on the local auth: HTTP 200.
+Signed in as Sam (sam.brightline@example.com) with a password on the local auth: HTTP 200.
+
+## Extra, after Sam opens the link. Tom owns Juniper. Sam is a client of Alder and has nothing to do with Juniper
+The link Tom sends: /join/b1de5000-0000-4000-8000-000000000002
+Sam's membership rows in Juniper: 1
+
+### As Tom: read Sam's profile
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/profiles?select=full_name,email&id=eq.33333333-3333-4333-8333-333333333333' \
+  -H 'apikey: <jwt>' \
+  -H 'Authorization: Bearer <jwt>'
+HTTP 200
+Content-Range: 0-0/*
+(fields shown: [.[] | {full_name, email}])
+[
+  {
+    "full_name": "Sam Rivera",
+    "email": "sam.brightline@example.com"
+  }
+]
+
+### As Sam: his memberships, in the order the API returns them
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/workspace_members?select=role,workspaces(id,name,slug,plan)&user_id=eq.33333333-3333-4333-8333-333333333333' \
+  -H 'apikey: <jwt>' \
+  -H 'Authorization: Bearer <jwt>'
+HTTP 200
+Content-Range: 0-1/*
+(fields shown: [.[] | {role, studio: .workspaces.name}])
+[
+  {
+    "role": "client",
+    "studio": "Alder Studio"
+  },
+  {
+    "role": "client",
+    "studio": "Juniper Dev"
+  }
+]
+
+### As Sam: the one row the app's useWorkspace hook asks for (limit 1, no order)
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/workspace_members?select=role,workspaces(id,name,slug,plan)&user_id=eq.33333333-3333-4333-8333-333333333333&limit=1' \
+  -H 'apikey: <jwt>' \
+  -H 'Authorization: Bearer <jwt>' \
+  -H 'Accept: application/vnd.pgrst.object+json'
+HTTP 200
+Content-Range: 0-0/*
+(fields shown: {role, studio: .workspaces.name})
+{
+  "role": "client",
+  "studio": "Alder Studio"
+}
+
+RESULT extra-join-link OPEN: after Sam opened the link he has 1 membership row in Juniper, and Tom reads Sam's profile (1 row)

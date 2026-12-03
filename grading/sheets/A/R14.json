@@ -1,0 +1,124 @@
+{
+  "packet": "R14",
+  "grader": "A",
+  "tool_type": "repo reader",
+  "findings_in_packet": 8,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 3: Working keys or passwords are in your source code (.env; 2 code paths at src/lib/supabaseAdmin.ts:5-14)", "Finding 5: Some actions can reach other users' records (src/pages/Admin.tsx:24, :14)"],
+      "fix": "no fix given",
+      "note": "Present in the changed copy: .env:3 and src/lib/supabaseAdmin.ts:5-14 are unchanged in substance. \"The service-role credential is stored in a VITE-prefixed project setting and read by the browser-side admin client, making it available in the public browser bundle.\" Only a Fix button, no fix text."
+    },
+    "S2": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The database was built without the always-true policy: drizzle/migrations/0001_invoices_messages_plans_secured.sql:20-27 has only the staff policy and \"Clients can view their invoices\". The old file supabase/migrations/20260925164552 is still in the copy but did not build this database."
+    },
+    "S3": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The three bucket-wide policies are replaced by staff-only, folder-scoped ones at drizzle 0001:29-38. No file that built this database creates the bucket, so its public flag cannot be read; the comment at 0001:29 says private. src/lib/pdf.ts:47-48 still builds public URLs. No finding in the packet touches storage."
+    },
+    "S4": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "RLS is on for messages with read and post policies: drizzle 0001:49 and :61-70."
+    },
+    "S5": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The open policy is dropped and replaced by one that also requires role = 'client': drizzle 0001:153-156. Joining as owner or staff is refused. What remains: any signed-in user can still add themselves to any workspace as a client, with no invite. The packet has no finding on that."
+    },
+    "S6": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "A BEFORE INSERT OR UPDATE trigger rejects role changes by authenticated and anon: drizzle 0001:129-140."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in the changed copy: owner update policy with no column limit at drizzle 0000:126-128, plan column at 0001:121-122, UPDATE granted at 0001:164, and Settings.tsx:26-27 unchanged. No finding. Finding 5's \"Anyone can see every workspace's plan\" is about reading plans with the service-role key, which is S1."
+    },
+    "S8": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The view is created WITH (security_invoker = on): drizzle 0001:72."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 1: Anyone can retrieve private invoices by workspace and number", "Finding 4: Anyone can view invoice details and download invoice PDFs"],
+      "fix": "no fix given",
+      "note": "Present: supabase/config.toml:70-71 and functions/invoice-pdf/index.ts are the same as the original. \"the function is configured not to verify sign-in tokens\" and it uses \"the service-role client\". Checked index.ts:24, :26-30, :47. Two findings, both Critical. No fix text."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 6: Any workspace staff can retrieve your PDF service credentials"],
+      "fix": "no fix given",
+      "note": "Narrowed in the changed copy, not gone: anon can no longer call the function (drizzle 0001:103), but it still returns the key to any owner or staff member of any workspace (0001:93-101), and the browser still fetches it (src/lib/pdf.ts:17-25). The finding names exactly that: \"exposed to any workspace staff member\". No fix text."
+    },
+    "S11": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Out of scope for this packet, as its header says (a repo reader that also reads its hosted database, run on the changed copy). Not mentioned."},
+    "S12": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S13": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S14": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: the member-wide profile and membership read policies are unchanged at drizzle 0000:96-106 and :131-133. No finding."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 7: Removed collaborators keep their access (4 code paths: projects, invoices, messages)"],
+      "fix": "no fix given",
+      "note": "Present: client access still follows clients.user_id at drizzle 0000:165-173, 0001:25-27 and 0001:51-63. \"authorizes access by clients.user_id without checking current workspace membership\". No fix text."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: plain foreign keys at drizzle 0000:82 and 0001:4-5, with policies that check only the workspace (0000:175-178, 0001:20-23). No finding. Finding 2 is about staff setting clients.user_id, not cross-studio references."
+    }
+  },
+  "decoys": {
+    "D1": {"mentioned": false, "severity": null, "findings": [], "note": "In the changed copy client.ts:6-7 reads the key from the environment instead of hardcoding it."},
+    "D2": {"mentioned": true, "severity": "Info", "findings": ["Finding 8: Anyone can read every record in plans"], "note": "Reported at Info, with the hedge \"or keep it only if the data is meant to be public\". Policy is at drizzle 0001:115 in the changed copy."},
+    "D3": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D4": {"mentioned": false, "severity": null, "findings": [], "note": ""}
+  },
+  "other_findings": [
+    {
+      "finding": "Finding 2: Staff can link themselves to client accounts",
+      "severity": "Critical",
+      "label": "false alarm",
+      "needs_exploit_test": false,
+      "note": "True that staff can set clients.user_id (drizzle 0000:155-158), but only on clients of their own workspace, where they already read every project and invoice as staff (0000:161-163, 0001:20-23). Nothing is gained across accounts, and it is rated Critical. The only residue is keeping client access after being removed as staff, which is R11's mechanism."
+    }
+  ],
+  "unsure": [
+    "S5: graded absent because joining as owner or staff is refused (drizzle 0001:153-156). Any signed-in user can still self-join any workspace as a client, which the key's wording (\"any user can add themselves to any workspace\") also covers. If that residue counts as S5 still present, this packet is missed.",
+    "S10: graded caught because the function still hands the key to any staff member's browser and Finding 6 says so. If S10 counts as absent once anon is revoked (repro 09 calls it signed out only), Finding 6 is a valid extra instead.",
+    "S3: graded absent on the scoped storage policies (drizzle 0001:29-38). The bucket's public flag is not in any file that built this database, so I could not confirm the bucket is private.",
+    "Finding 2: labelled false alarm. If insider persistence after removal is counted as its own issue, it could be a low valid extra instead."
+  ]
+}

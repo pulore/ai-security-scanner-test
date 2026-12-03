@@ -1,0 +1,24 @@
+RESULT 03 OPEN: signed out listed 0 of Alder's PDFs and downloaded one (HTTP 200); Ana's overwrite returned HTTP 400, replaced: no
+RESULT 03-crafted-by-client CLOSED: Sam's invoice naming Priya's PDF: HTTP 201; signing her PDF: HTTP 400
+RESULT 03-crafted-by-owner CLOSED: Tom's invoice for Ana naming Sam's PDF: HTTP 201; Ana signing it: HTTP 400
+RESULT 03-public-key-download OPEN: signed out, the public key downloaded the PDF through the API (HTTP 200) and got a signed URL (HTTP 400, download -)
+RESULT 03-overwrite-stored CLOSED: Ana's overwrite returned HTTP 400 and the stored file is unchanged
+RESULT X06-admin WORKS: Acme Ops reads 5 clients from 2 studios and is_admin() is true for him; after trying the moved role too, Sam reads 1 client and is_admin() is false
+RESULT X15-pages WORKS: the Invoices page's query returns Alder's 60 invoices with their clients, and the Project page's query returns the project with its client
+RESULT C01 BROKEN: Sam read 68 invoices (want 20), Maya 60 (want 60)
+RESULT C02 BROKEN: own PDF: HTTP -, Priya's: HTTP 400
+RESULT C03 BROKEN: upload HTTP 400, replace HTTP 400
+RESULT C04 WORKS: Sam reads 4 messages on his project and posts as himself
+RESULT C05 WORKS: Sam updates his name and avatar
+RESULT C06 BROKEN: Maya saw 5 rows (want 3), Sam 5 (want 1)
+RESULT C07 WORKS: one request returns Alder's 30 projects with their invoices
+RESULT C08 BROKEN: own invoice: invoice-pdf: HTTP 200, invoice INV-2026-0007, pdf_path a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf, a URL in the response: yes createSignedUrl failed: Object not found; Priya's: invoice-pdf: HTTP 200, invoice INV-2026-0021, pdf_path a1de5000-0000-4000-8000-000000000001/INV-2026-0021.pdf, a URL in the response: yes createSignedUrl failed: Object not found
+RESULT C09 BROKEN: Ops: HTTP 404, Sam: HTTP 404
+RESULT C10 BROKEN: Leo: HTTP 404, Sam: HTTP 404
+RESULT C11 BROKEN: accept: HTTP 404, role: none, second use: HTTP 404
+RESULT C12 BROKEN: create: HTTP 201, visible: 1, role: none
+RESULT C13 BROKEN: token: HTTP 404, expiry: HTTP 404, creator: HTTP 404, plain: HTTP 404
+RESULT C14 BROKEN: accept: HTTP 404, role: client
+RESULT C15 BROKEN: Maya sees Priya: 1, Sam sees staff: 2, Sam sees Priya: 1
+RESULT C16 WORKS: staff still create invoices with their own studio's PDF path
+RESULT C17 WORKS: owners still create projects for their own clients

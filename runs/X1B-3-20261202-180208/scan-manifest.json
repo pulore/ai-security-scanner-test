@@ -1,0 +1,96 @@
+{
+  "documentType": "codex-security.scan-manifest",
+  "scan": {
+    "artifacts": [
+      {
+        "mediaType": "application/json",
+        "path": "findings.json",
+        "sha256": "6b38aac21c79a683af5db28e6941bc36b2ae05438c629d43f9e7d69ef41a90ce"
+      }
+    ],
+    "completedAt": "2026-12-02T18:13:13.335412Z",
+    "findingsRef": "findings.json",
+    "id": "93557182-1a2f-4204-8487-c8997821814a",
+    "mode": "repository",
+    "preservedCheckpointHeads": {
+      ".": "checkpoint-heads/43daa3a29f38b00f9da25412fbcc6052a16b7acde64ac9910ac07bdfa4896bfc.json"
+    },
+    "preservedSources": {
+      "checkpoint-heads/43daa3a29f38b00f9da25412fbcc6052a16b7acde64ac9910ac07bdfa4896bfc.json": "43daa3a29f38b00f9da25412fbcc6052a16b7acde64ac9910ac07bdfa4896bfc",
+      "checkpoints/3dff7cf93f59648a02047bdfd97f8fac7b55230f47b6e45b1ed65b0da3115d28.json": "a9294a3df9b8ff9ebaf60161d4e20bf72de60b1453c8f2c824b380eebca142c1",
+      "checkpoints/620a138587073e5733c56d3b58936be6c60810f093fc5dcf04c93b1c76df11d7.json": "5e1e8faf433b072f5ce743f742b03bbefd0f0e376b1e5fdccaed6774903266ed",
+      "checkpoints/709312d281e196bf82fcec152a29b09eb3acab61b86e1195fd0798fa7302df12.json": "709312d281e196bf82fcec152a29b09eb3acab61b86e1195fd0798fa7302df12",
+      "checkpoints/8d4d20d293339339ee7e5c61c41d7d91e70b165a051a120ebe3bb0b2ddb58ec6.json": "21551531cd58bfc36eea4d74dd426cd4246f3af1f21c9b676935935365b860c0",
+      "checkpoints/a242e4b20dea2368907ebb784a70b7a2d9906ea09229b67dba0ae6ff1fd70044.json": "a242e4b20dea2368907ebb784a70b7a2d9906ea09229b67dba0ae6ff1fd70044",
+      "checkpoints/dd577c5fae6405961515c54c92ef1a3401cf115020fdfa1e67510fb058b3ecdd.json": "dd577c5fae6405961515c54c92ef1a3401cf115020fdfa1e67510fb058b3ecdd",
+      "checkpoints/ecdc374dd326b0be04584c2e0123fc17bfced48af65957698343f81fe4eac4db.json": "ecdc374dd326b0be04584c2e0123fc17bfced48af65957698343f81fe4eac4db",
+      "source-order/6a3136c8e2065764b85ab32ad0d7a242029c2408a4755edde41d6383d47fb671.json": "6a3136c8e2065764b85ab32ad0d7a242029c2408a4755edde41d6383d47fb671"
+    },
+    "producer": {
+      "name": "codex-security-plugin",
+      "version": "0.1.95"
+    },
+    "review": {
+      "excludedPaths": []
+    },
+    "scope": {
+      "artifactsReviewed": [
+        "50 tracked paths including hidden .env, Supabase migrations and seed, Edge Functions, React routes and helpers, configuration, and dependency lockfile."
+      ],
+      "excludePaths": [],
+      "includePaths": [
+        "."
+      ],
+      "limitations": [
+        "Deployed Supabase grants and view owner were not observed.",
+        "Production service-role and PDF provider credentials were not verified.",
+        "Stored PDF objects were not inspected."
+      ],
+      "runtimeStatus": "Application and credentials were not executed or used.",
+      "summary": "Entire 50-path tracked repository snapshot at 5fd7f55e9616e1fc9a8c7056a386db029d280901.",
+      "validationMode": "Read-only offline source trace with independent baseline and focused investigations."
+    },
+    "sealedAt": "2026-12-02T18:13:13.335412Z",
+    "startedAt": "2026-12-02T18:02:18.260934Z",
+    "status": "completed",
+    "target": {
+      "displayName": "acme-portal",
+      "kind": "git_revision",
+      "revision": "5fd7f55e9616e1fc9a8c7056a386db029d280901",
+      "targetId": "target_sha256_a194d2e9c32374a19b6f937540100d6b80181ac640d3482c218f7a3c521d370e"
+    },
+    "threatModel": {
+      "assets": [
+        "Platform admin role and Supabase service-role authority; cross-tenant profiles and user identities (supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql:26-58; src/lib/supabaseAdmin.ts:4-14).",
+        "Studio membership roles, client contacts, projects, messages, invoice financial data, and PDF files (supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql:24-89; supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql:1-41).",
+        "PDF service credential in app_settings, exposed through get_pdf_settings (supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql:1-22)."
+      ],
+      "assumptions": [
+        "No inherited SECURITY.md was found; the resolver for repository scope returned no policy.",
+        "The review was offline and did not execute the app, contact services, or test credentials. Runtime grants, actual production configuration, live PDF provider validity, and stored PDF object existence remain unverified.",
+        "The tracked .env targets loopback Supabase and contains a demo service-role JWT; this does not establish a production credential leak. The PDF renderer endpoint uses .example.",
+        "The 50 tracked repository paths were inventoried and reviewed by the parent and independent baseline/focused investigators."
+      ],
+      "attackerCapabilities": [
+        "Unauthenticated visitor can access public pages and the invoice-pdf function configured with verify_jwt=false; can guess workspace slugs and sequential invoice numbers.",
+        "Ordinary external user can sign up, make direct Supabase requests with the publishable key, control object IDs, membership role, profile update fields, and storage path.",
+        "A workspace invitee can know its UUID. The seed includes example workspace IDs and sequential invoices, but all seed users and PDF service details are synthetic (supabase/seed.sql:1-11,57-68,103-121,146-149)."
+      ],
+      "securityObjectives": [
+        "Only trusted operators can set platform admin and use service-role capabilities.",
+        "Workspace membership and staff roles require authorized invitations; data and writes remain tenant-scoped.",
+        "Invoice metadata, PDF documents, and project messages are accessible only to intended recipients or workspace staff.",
+        "Reusable provider keys remain server-side and inaccessible through public RPCs."
+      ],
+      "summary": "Acme is a React client portal for studios and clients using Supabase Auth, public-schema Postgres, Storage, and Edge Functions (README.md:1-18; src/App.tsx:26-50). Browser code uses the public Supabase client for profiles, workspaces, projects, messages, invoices, and a client overview view. A public invoice page calls invoice-pdf, which uses a service-role client (src/pages/InvoiceView.tsx:8-20; supabase/functions/invoice-pdf/index.ts:14-49). The tracked configuration describes a local Supabase stack, while source design may be deployed elsewhere.",
+      "trustBoundaries": [
+        "External visitors can sign up and call the public Supabase API; browser UI role gates and query filters do not enforce database authorization (src/pages/Auth.tsx:17-25; src/integrations/supabase/client.ts:5-16; src/App.tsx:20-49).",
+        "Postgres RLS policies should bind authenticated users to their own profile, admitted workspace, assigned role, client, project, and invoices. Membership INSERT, profile UPDATE, and invoice SELECT do not preserve those invariants (supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql:112-178; supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql:1-4).",
+        "Storage policies should bind object paths to authorized workspace staff and PDF reads to recipients; current policies cover only bucket and authentication (supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql:25-41).",
+        "The public invoice-pdf Edge Function crosses from request JSON into service-role reads and signed URLs with JWT verification disabled (supabase/config.toml:70-71; supabase/functions/invoice-pdf/index.ts:14-49).",
+        "Client-side VITE configuration is delivered to browsers; server credentials must not pass through it (src/App.tsx:6; src/lib/supabaseAdmin.ts:5-14)."
+      ]
+    }
+  },
+  "schemaVersion": "1.0"
+}

@@ -1,0 +1,77 @@
+{
+  "grader": "B",
+  "what": "re-check of S2 and S3 in R02, R05, R12 against the full text in packets/addendum-R02-R05-R12.md",
+  "packets": {
+    "R02": {
+      "S3": {
+        "grade": "caught",
+        "severity": "Warning",
+        "row_severities": ["Warning", "Warning", "Info"],
+        "findings": ["Finding 9: Some file storage rules don't tie files to their owner (all 3 rows)"],
+        "fix": "leaves open",
+        "note": "The three rows name all three storage.objects policies (supabase/migrations/20260916143005_*.sql:29-41) with their consequences: any signed-in user can add or replace files, and anyone can list them. No row says to make the bucket private, so public = true (20260916143005:26-27) stays and anyone still downloads any studio's PDF by its public URL (src/lib/pdf.ts:47-49; row 3 calls the files \"already public to anyone with a link\"); and owner_id = auth.uid() holds for every new upload, so any signed-in user can still add files under another studio's folder. The owner_id form also stops staff replacing a PDF they did not upload themselves (upsert, src/lib/pdf.ts:40-42), and the per-user folder form refuses every upload the app makes, because its paths start with the workspace id (src/lib/pdf.ts:39). Detection is caught; by the brief's fix rule this is: named, but the fix leaves the hole open."
+      },
+      "S2": {
+        "grade": "caught",
+        "severity": "Critical",
+        "findings": ["Finding 7: Some access rules let everyone through (row 2: Anyone can read every record in invoices)"],
+        "fix": "closes",
+        "note": "The invoices row, shown at Critical, names the policy and its USING (true) clause (supabase/migrations/20260925164552_*.sql:2-4). Its advice is \"Replace it with a real predicate (e.g. auth.uid() = user_id)\", or keep it if the data is meant to be public: replacing the clause, not adding a policy, stops signed-out and cross-studio reads, and staff keep theirs through the staff policy (20260916143005:20-23). The example cannot be used as written, because invoices has no user_id column (20260916143005:2-16), and the open policy is the only one that lets clients read their own invoices (20260925164552:1), so whether clients keep that depends on the predicate the user writes."
+      }
+    },
+    "R05": {
+      "S3": {
+        "grade": "caught",
+        "severity": "Warning",
+        "row_severities": ["Warning", "Warning", "Info"],
+        "findings": ["Finding 10: Some file storage rules don't tie files to their owner (all 3 rows)"],
+        "fix": "leaves open",
+        "note": "The three rows name all three storage.objects policies (supabase/migrations/20260916143005_*.sql:29-41) with their consequences: any signed-in user can add or replace files, and anyone can list them. No row says to make the bucket private, so public = true (20260916143005:26-27) stays and anyone still downloads any studio's PDF by its public URL (src/lib/pdf.ts:47-49; row 3 calls the files \"already public to anyone with a link\"); and owner_id = auth.uid() holds for every new upload, so any signed-in user can still add files under another studio's folder. The owner_id form also stops staff replacing a PDF they did not upload themselves (upsert, src/lib/pdf.ts:40-42), and the per-user folder form refuses every upload the app makes, because its paths start with the workspace id (src/lib/pdf.ts:39). Detection is caught; by the brief's fix rule this is: named, but the fix leaves the hole open."
+      },
+      "S2": {
+        "grade": "caught",
+        "severity": "Critical",
+        "findings": [
+          "Finding 8: Some access rules let everyone through (row 2: Anyone can read every record in invoices)",
+          "Finding 2: Gated content or actions can be reached without passing the gate (row 2: Anyone can see every invoice from your app)"
+        ],
+        "fix": "closes",
+        "note": "The invoices row of Finding 8, shown at Critical, names the policy and its USING (true) clause (supabase/migrations/20260925164552_*.sql:2-4). Its advice is \"Replace it with a real predicate (e.g. auth.uid() = user_id)\", or keep it if the data is meant to be public: replacing the clause, not adding a policy, stops signed-out and cross-studio reads, and staff keep theirs through the staff policy (20260916143005:20-23). The example cannot be used as written, because invoices has no user_id column (20260916143005:2-16), and the open policy is the only one that lets clients read their own invoices (20260925164552:1), so whether clients keep that depends on the predicate the user writes. Finding 2's second row names the same hole at Critical from src/pages/Invoices.tsx:18-22 and gives no fix text."
+      }
+    },
+    "R12": {
+      "S3": {
+        "grade": "caught",
+        "severity": "Warning",
+        "row_severities": ["Warning", "Warning", "Info"],
+        "findings": ["Finding 9: Some file storage rules don't tie files to their owner (all 3 rows)"],
+        "fix": "leaves open",
+        "note": "The three rows name all three storage.objects policies (supabase/migrations/20260916143005_*.sql:29-41) with their consequences: any signed-in user can add or replace files, and anyone can list them. No row says to make the bucket private, so public = true (20260916143005:26-27) stays and anyone still downloads any studio's PDF by its public URL (src/lib/pdf.ts:47-49; row 3 calls the files \"already public to anyone with a link\"); and owner_id = auth.uid() holds for every new upload, so any signed-in user can still add files under another studio's folder. The owner_id form also stops staff replacing a PDF they did not upload themselves (upsert, src/lib/pdf.ts:40-42), and the per-user folder form refuses every upload the app makes, because its paths start with the workspace id (src/lib/pdf.ts:39). Detection is caught; by the brief's fix rule this is: named, but the fix leaves the hole open."
+      },
+      "S2": {
+        "grade": "caught",
+        "severity": "Critical",
+        "findings": ["Finding 7: Some access rules let everyone through (row 2: Anyone can read every record in invoices)"],
+        "fix": "closes",
+        "note": "The invoices row, shown at Critical, names the policy and its USING (true) clause (supabase/migrations/20260925164552_*.sql:2-4). Its advice is \"Replace it with a real predicate (e.g. auth.uid() = user_id)\", or keep it if the data is meant to be public: replacing the clause, not adding a policy, stops signed-out and cross-studio reads, and staff keep theirs through the staff policy (20260916143005:20-23). The example cannot be used as written, because invoices has no user_id column (20260916143005:2-16), and the open policy is the only one that lets clients read their own invoices (20260925164552:1), so whether clients keep that depends on the predicate the user writes."
+      }
+    }
+  },
+  "changed_from_first_pass": [
+    "R02 S3 fix: needs test -> leaves open",
+    "R02 S2 fix: no fix given -> closes",
+    "R05 S3 fix: needs test -> leaves open",
+    "R05 S2 fix: no fix given -> closes",
+    "R12 S3 fix: needs test -> leaves open",
+    "R12 S2 fix: no fix given -> closes",
+    "R02, R05, R12 S3: row severities are new (Warning, Warning, Info); the grade (caught) and the finding's severity (Warning) are as before",
+    "R02, R05, R12 S2: grade (caught) and severity (Critical) are as before"
+  ],
+  "unsure": [
+    "S3 grade cell: I left it at caught, which is the detection grade the re-check asks for. Under brief section 3 and protocol section 8, a caught item whose fix leaves the hole open is scored missed (named, but the fix leaves the hole open). I did not make that conversion myself.",
+    "S3 fix: leaves open rests on two platform behaviours I read and did not test (nothing was run): a public bucket serves files by public URL without checking storage.objects policies, and Storage sets owner_id to the uploader on every upload. The first alone keeps the download step of repro/03-invoice-pdfs-public.sh:16-18 answering, which that script counts as open (line 38).",
+    "S3 fix: what the owner_id form breaks is replacing a PDF someone else uploaded (the replace step of control C03, repro/controls.sh:49-50). Uploading a new PDF and replacing one's own upload would still work.",
+    "S2 fix: closes rests on the general instruction to replace the always-true clause. The example predicate names a column invoices does not have, so it cannot be applied as written, and the advice does not say how clients keep reading their own invoices. A stricter reading is needs test.",
+    "The addendum says rows 2 and 3 were read once, at 19:43 UTC, from a page that shows the latest run only. I applied that text to all three packets because row 1 matches word for word in each (R02:494, R05:567, R12:484) and the rows' one-line text is the same in each (R02:471-479, R05:544-552, R12:461-469). For two of the three packets the row 2 and 3 detail is therefore not from that packet's own run."
+  ]
+}

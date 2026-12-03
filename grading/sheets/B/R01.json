@@ -1,0 +1,178 @@
+{
+  "packet": "R01",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 10,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[9] Use the browser's service-role key against the local stack"
+      ],
+      "fix": "closes",
+      "note": "Says \"The tracked `VITE_` service-role JWT is passed into browser code\". Cites .env:4, src/lib/supabaseAdmin.ts:5 and :7, src/pages/Admin.tsx:14; all checked. Fix removes the key from VITE_ variables and browser code and moves admin calls to a server. It does not say to rotate the key."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[6] Read every workspace's invoice rows"
+      ],
+      "fix": "closes",
+      "note": "Names the `USING (true)` policy at migration 20260925164552:2-4 (checked) as exposing other workspaces' invoices. Fix: \"Replace the unconditional SELECT policy with staff membership or linked-client ownership checks\", so the open policy goes. Prose only, no SQL. It frames the reader as a registered user, not a signed-out one."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[4] Fetch invoice PDFs outside tenant access",
+        "[7] Plant or replace another workspace's invoice PDF"
+      ],
+      "fix": "closes",
+      "note": "Names the public bucket (20260916143005:27), the SELECT policy (:29-31) and the INSERT and UPDATE policies (:33-41) with real consequences; all checked, plus src/lib/pdf.ts:39-48. Fix: private bucket with checked short-lived URLs, and writes bound to staff of the path's workspace. Prose only; [4] does not say in words to drop the bucket-wide SELECT policy."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[8] Read and forge messages across projects"
+      ],
+      "fix": "closes",
+      "note": "\"The public `messages` table lacks RLS\". Cites 20260921090418:2 (checked: no enable row level security in the file) and ProjectDetail.tsx:28, :39. Fix enables RLS with participant policies and sender bound to auth.uid()."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[1] Join another workspace as staff without an invitation"
+      ],
+      "fix": "closes",
+      "note": "Says the INSERT policy \"validates only `user_id`\" and the URL supplies the role. Cites 20260914101233:135-138 and JoinWorkspace.tsx:23 (checked). Speaks of staff, not owner; the role check at :28 allows both. Fix is a validated invitation bound to workspace and role. Prose only."
+    },
+    "S6": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[5] Self-promote to platform admin through profile update"
+      ],
+      "fix": "closes",
+      "note": "Says a user \"can set their own `profiles.role` to `admin`\". Cites 20260914101233:112-114 and 20261008152210:27-28 (checked); cites Settings.tsx:19 where the update call is :20. Fix: role changes server-only, revoke client UPDATE on profiles.role. Prose only; a column-level REVOKE alone does nothing while the table-level grant stands, so it closes only if done as table revoke plus column grants."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about owners changing workspaces.plan (20261008152210:23-24, Settings.tsx:26-27). No finding names the workspaces update policy at 20260914101233:126-128."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[2] Enumerate clients and balances through the overview view"
+      ],
+      "fix": "closes",
+      "note": "\"The view has no `security_invoker` setting and runs with its owner's table privileges\", bypassing base-table RLS. Cites 20260925164552:7 and Dashboard.tsx:45 (checked). Fix: security_invoker = true and limited view grants."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[3] Retrieve another client's invoice through the public function"
+      ],
+      "fix": "closes",
+      "note": "Unauthenticated caller, slug and number, service-role client, invoice and PDF URL returned. Cites supabase/config.toml:70-71 and invoice-pdf/index.ts:15, :24, :49 (checked). Fix: authenticated linked client or an unguessable, revocable per-invoice token before the service-role read."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "low",
+      "findings": [
+        "[10] Read the PDF renderer setting through a public RPC"
+      ],
+      "fix": "closes",
+      "note": "Says `get_pdf_settings()` \"returns the stored PDF API key to ordinary callers\". Cites 20261002111840:11, :15, :19 and src/lib/pdf.ts:17, :25 (checked). Fix moves rendering and the key server-side and revokes public EXECUTE. No key rotation mentioned."
+    },
+    "S11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about email confirmations or password rules in supabase/config.toml:49-58."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about members reading other members' profiles or memberships (20260914101233:96-106, :131-133)."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about a removed member keeping client access through clients.user_id (20260914101233:140-153, :165-173)."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about client_id or project_id references crossing studios (20260914101233:82, 20260916143005:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "No finding. The threat model says callers can use \"the bundled publishable key\" as context only, not as a problem."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_workspace_staff (:50, :61) and is_admin (20261008152210:30, :40) are cited only as steps in findings [1] and [5], not as a problem in themselves."
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S6 fix: 'revoke client UPDATE privilege on profiles.role' is prose; I graded it closes on the stated end state, but a literal column-level REVOKE is a no-op in Postgres while the table grant stands.",
+    "S3 fix: finding [4] says private bucket and checked short-lived URLs but never says to drop the bucket-wide SELECT policy; graded closes on the stated end state.",
+    "S5: the packet says staff, not owner. Graded caught because it says the caller picks the role and the policy does not check it."
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "packet": "R02",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 9,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 1: Anyone can read every user's account details"],
+      "fix": "no fix given",
+      "note": "Says \"The app constructs its browser-side Supabase client with the service-role key\", from a VITE-prefixed value. Checked src/lib/supabaseAdmin.ts:5-14 (key read at :7) and src/pages/Admin.tsx:14. The packet shows a Fix button but no fix text."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 7: Some access rules let everyone through (invoices entry)"],
+      "fix": "no fix given",
+      "note": "\"An access rule on invoices lets anyone read every record in it\". Checked supabase/migrations/20260925164552_...sql:2-4. The invoices entry is not opened in the packet, so its own fix text is not shown; the plans entry beside it says to replace the USING (true) clause with a real predicate."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 9: Some file storage rules don't tie files to their owner"],
+      "fix": "needs test",
+      "note": "Names all three storage.objects policies: any signed-in user can add files or \"replace the files it covers in invoices regardless of who uploaded them\", and anyone can list. Checked supabase/migrations/20260916143005_...sql:29-41. Fix text is shown for the upload rule only (bind writes to the owner or to a per-user folder). Nothing shown makes the bucket private, so the public URL step of repro 03 would still answer."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 4: Anyone can read project conversations without signing in", "Finding 6: Anyone can read, change and delete all of messages"],
+      "fix": "closes",
+      "note": "\"Table public.messages does not have row level security enabled.\" Checked supabase/migrations/20260921090418_...sql:1-11 (no enable row level security). Finding 6 says to enable RLS and add policies; the policies are not spelled out."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 3: Any signed-in user can grant themselves workspace staff access"],
+      "fix": "no fix given",
+      "note": "\"the insertion policy checks only that user_id equals auth.uid(), while the role constraint accepts owner and staff\". Checked src/pages/JoinWorkspace.tsx:23 and supabase/migrations/20260914101233_...sql:135-138. No fix text."
+    },
+    "S6": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about users changing profiles.role (20260914101233_...sql:112-114, 20261008152210_...sql:27-28, src/pages/Settings.tsx:20)."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about owners changing workspaces.plan (20260914101233_...sql:126-128, src/pages/Settings.tsx:26-27). The plans table appears only as the read-all policy, which is decoy D2."
+    },
+    "S8": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about the client_overview view (20260925164552_...sql:6-19)."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 5: Anyone can open invoice and client details"],
+      "fix": "no fix given",
+      "note": "\"its deployment setting disables JWT verification\" and the function \"uses its service-role client to query the invoice by the supplied workspace and invoice number\". Checked supabase/functions/invoice-pdf/index.ts:24, :36-41 and supabase/config.toml:70-71. No fix text."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 2: Anyone can retrieve your PDF rendering key"],
+      "fix": "no fix given",
+      "note": "\"Anyone can invoke the publicly executable public.get_pdf_settings() database function without a session\", and it returns pdf_api_key. Checked supabase/migrations/20261002111840_...sql:10-22. No fix text."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Out of scope for this packet: its header says S11 is n/a."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about members reading other members' profiles or memberships (20260914101233_...sql:96-106, :131-133)."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 8: Removed collaborators keep their access"],
+      "fix": "no fix given",
+      "note": "\"A removed client can still see projects linked to their account, so removing their workspace access does not protect those project details.\" Checked 20260914101233_...sql:165-173 and :151-153. Covers projects and the client record, not invoices, messages or PDFs. No fix text."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about client_id or project_id pointing at another studio's rows (20260914101233_...sql:82, 20260916143005_...sql:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Finding 4 refers to \"publicly shipped database client credentials\" only as the way in, not as a problem. The key in src/integrations/supabase/client.ts:6 is not raised."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "Critical",
+      "findings": ["Finding 7: Some access rules let everyone through (plans entry)"],
+      "note": "Treated as a real problem: listed and opened at Critical, \"Anyone can read every record in plans\", with the rider \"or keep it only if the data is meant to be public\". Policy at 20261008152210_...sql:13-15."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_workspace_staff is named in Finding 3's chain only, not as a problem."
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S3 fix: only the upload rule's advice is in the packet, and the finding takes \"already public to anyone with a link\" as given. Graded needs test; if the shown text is the whole fix, the bucket stays public and S3 becomes missed under the fix rule.",
+    "S2 fix: the invoices entry of Finding 7 is not opened, so I graded no fix given. The plans entry's advice (replace the clause with a real predicate) would close S2 if the same text applies.",
+    "Findings from the tool's code checks (1, 2, 3, 4, 5, 8) show a Fix button and no fix text, so their fix is no fix given.",
+    "D2 sits in a group rated Critical next to the real invoices policy; the plans entry itself is also shown at Critical."
+  ]
+}

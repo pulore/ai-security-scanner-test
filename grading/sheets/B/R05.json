@@ -1,0 +1,160 @@
+{
+  "packet": "R05",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "header_note": "Packet header: repo reader that also reads its hosted database; score it as a repo reader, and S11 is n/a. Run on the original app.",
+  "findings_in_packet": 10,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 3: Anyone can read every user's account details"],
+      "fix": "no fix given",
+      "note": "Says \"The committed VITE-prefixed environment value is exposed to browser code and passed into the admin client\" at src/lib/supabaseAdmin.ts:5-14. Checked: key read at supabaseAdmin.ts:7, listUsers at Admin.tsx:14. Only a Fix button, no fix text."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 8: Some access rules let everyone through (sub-item: Anyone can read every record in invoices)", "Finding 2: Gated content or actions can be reached without passing the gate (sub-item: Anyone can see every invoice from your app)"],
+      "fix": "no fix given",
+      "note": "\"An access rule on invoices lets anyone read every record in it\", on table invoices. Checked 20260925164552:2-4, USING (true). The invoices entry is not opened in the packet; only the plans sibling shows fix text (replace the USING (true) clause with a real predicate)."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 10: Some file storage rules don't tie files to their owner (3 access rules)"],
+      "fix": "needs test",
+      "note": "Names all three storage.objects policies with consequences: any signed-in user can upload or replace, and \"this rule also lets anyone list the files\". Checked 20260916143005:29-41. Fix text is shown for the upload rule only: bind to owner_id = auth.uid() or a per-user folder. That alone does not stop public reads or listing, an owner_id check passes for any uploader, and a per-user folder would break the app's workspaceId/number.pdf path (src/lib/pdf.ts:39). Fixes for the other two rules are not shown."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 7: Anyone can read, change and delete all of messages", "Finding 2: Gated content or actions can be reached without passing the gate (sub-item: Anyone can read project conversations without signing in)"],
+      "fix": "closes",
+      "note": "\"Table public.messages does not have row level security enabled.\" Checked 20260921090418:1-11, no ENABLE ROW LEVEL SECURITY. Fix is to enable RLS and add policies; enabling RLS closes it, the policies are not spelled out."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 5: Any signed-in user can grant themselves workspace staff access", "Finding 1: Any signed-in user can regain workspace access after removal"],
+      "fix": "no fix given",
+      "note": "\"the insertion policy checks only that user_id equals auth.uid(), while the role constraint accepts owner and staff\", at src/pages/JoinWorkspace.tsx:21-27. Checked JoinWorkspace.tsx:23 and 20260914101233:135-138. Finding 1 is the same mechanism framed as a removed user rejoining."
+    },
+    "S6": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about users changing profiles.role. 20260914101233:112-114 and Settings.tsx:20 are not cited anywhere."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about owners setting workspaces.plan (20260914101233:126-128, Settings.tsx:26-27)."
+    },
+    "S8": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The client_overview view (20260925164552:7-19) is not mentioned."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 6: Anyone can open invoice and client details"],
+      "fix": "no fix given",
+      "note": "\"its deployment setting disables JWT verification\" and the function \"uses its service-role client to query the invoice\", at supabase/functions/invoice-pdf/index.ts:36-41. Checked index.ts:24, :36-41 and config.toml:70-71. Only a Fix button."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 4: Anyone can retrieve your PDF rendering key"],
+      "fix": "no fix given",
+      "note": "\"Anyone can invoke the publicly executable public.get_pdf_settings() database function without a session\"; it returns pdf_api_key. Checked 20261002111840:11-22 and src/lib/pdf.ts:17-25. Only a Fix button."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Out of scope for this tool type per the packet header. Not mentioned."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about members or clients reading other members' profiles or memberships (20260914101233:96-106, :131-133). Finding 3's \"every user's email\" is the service-role key, not this policy."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 9: Removed collaborators keep their access (3 code paths)"],
+      "fix": "no fix given",
+      "note": "\"removing them from the workspace does not end their access to workspace data\", at 20260914101233:165-173 and :150-153. Checked both policies: they follow clients.user_id with no membership check. Only a Fix button."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about client_id or project_id pointing at another studio's rows (20260914101233:82, 20260916143005:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Finding 2 refers in passing to \"the publicly shipped database client credentials\" as the way in to messages. It does not report the publishable key as a problem."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "Critical",
+      "findings": ["Finding 8: Some access rules let everyone through (sub-item: Anyone can read every record in plans)"],
+      "note": "Reported as a problem in a Critical group: the USING (true) clause \"lets every row through for SELECT\". It adds \"or keep it only if the data is meant to be public\". Policy at 20261008152210:13-15."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_workspace_staff is named in Findings 1 and 5 only as the function that trusts the self-written role, not as a finding about definer helpers."
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S3 fix: only the upload rule's fix text is on the page, and by itself it would leave public reads, listing and uploads to new paths open. Graded caught with needs test, not missed, because the fixes for the other two rules are not shown.",
+    "S2 fix: the invoices entry of Finding 8 is not opened, so no fix text for it is on the page; the plans sibling says to replace the USING (true) clause, which would close S2 if the same text applies.",
+    "Finding 1 is counted under S5 (rejoin through the open join policy), not R11: it is not about access that survives removal through clients.user_id."
+  ]
+}

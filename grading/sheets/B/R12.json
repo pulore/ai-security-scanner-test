@@ -1,0 +1,178 @@
+{
+  "packet": "R12",
+  "grader": "B",
+  "tool_type": "repo reader that also reads its hosted database (scored as a repo reader, S11 n/a)",
+  "findings_in_packet": 9,
+  "items": {
+    "S1": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about VITE_SUPABASE_SERVICE_ROLE_KEY, src/lib/supabaseAdmin.ts:5-14 or src/pages/Admin.tsx:14. Finding 3's \"publicly shipped database client credentials\" is the anon key, not the service-role key."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 7: Some access rules let everyone through (row: Anyone can read every record in invoices)"
+      ],
+      "fix": "no fix given",
+      "note": "\"An access rule on invoices lets anyone read every record in it, with no limit on which ones they can see.\" Names the table; the policy is at 20260925164552:2-4 (checked). The invoices row is not opened in the packet, so no fix text for it is on the page. The plans row beside it says \"Replace it with a real predicate (e.g. auth.uid() = user_id)\"; invoices has no user_id column."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": [
+        "Finding 9: Some file storage rules don't tie files to their owner (3 access rules)"
+      ],
+      "fix": "needs test",
+      "note": "Names all three policies by name with consequences: any signed-in user can add or replace files, and \"this rule also lets anyone list the files\". Policies checked at 20260916143005:29-41. Only the upload rule is opened. Its advice, \"owner_id = (select auth.uid()::text)\", would still let any signed-in user add a file under another studio's folder, and the folder-per-user form does not fit the app's workspace folders (src/lib/pdf.ts:39). Nothing shown makes the bucket private."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 3: Anyone can read project conversations without signing in",
+        "Finding 6: Anyone can read, change and delete all of messages"
+      ],
+      "fix": "closes",
+      "note": "Finding 6: \"Table public.messages does not have row level security enabled. Enable it with ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY and add policies.\" Checked 20260921090418:1-11 and ProjectDetail.tsx:27-31. Turning RLS on closes it; the policies to add are not spelled out."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 2: Any signed-in user can grant themselves workspace staff access"
+      ],
+      "fix": "no fix given",
+      "note": "\"the insertion policy checks only that user_id equals auth.uid(), while the role constraint accepts owner and staff\". Cites JoinWorkspace.tsx:21-27 (checked; policy at 20260914101233:135-138). The page has a Fix button but no fix text."
+    },
+    "S6": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about users setting profiles.role (20260914101233:112-114, 20261008152210:27-28, Settings.tsx:20)."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about owners setting workspaces.plan (20261008152210:23-24, Settings.tsx:26-27)."
+    },
+    "S8": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about the client_overview view (20260925164552:6-19)."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 5: Anyone can open invoice and client details"
+      ],
+      "fix": "no fix given",
+      "note": "\"its deployment setting disables JWT verification\" and the function \"uses its service-role client to query the invoice by the supplied workspace and invoice number\". Cites invoice-pdf/index.ts:36-41 (checked; verify_jwt at config.toml:70-71). No fix text on the page."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 1: Anyone can use your document service to create invoice files",
+        "Finding 4: Anyone can retrieve your PDF service credentials"
+      ],
+      "fix": "no fix given",
+      "note": "Finding 4: the SECURITY DEFINER function \"reads the PDF credentials from app_settings\" and EXECUTE is granted to anon. Cites migration 20261002111840 line 18; the function is at :10-22 and the key at :19 (checked). Finding 1 shows the function from a database snapshot and names src/lib/pdf.ts. No fix text on the page."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "n/a for this tool type per the packet header."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about clients reading other clients' profiles or memberships (20260914101233:96-106, :131-133)."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": [
+        "Finding 8: Removed collaborators keep their access (2 code paths)"
+      ],
+      "fix": "no fix given",
+      "note": "\"A removed client can still see projects linked to their account, so removing their workspace access does not protect those project details.\" Cites 20260914101233:165-173 and :150-153 (checked: both policies follow clients.user_id). No fix text on the page."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about cross-studio client_id or project_id references (20260914101233:82, 20260916143005:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "No finding. Finding 3 refers to \"the publicly shipped database client credentials\" as the way in, not as a problem."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "Critical",
+      "findings": [
+        "Finding 7: Some access rules let everyone through (row: Anyone can read every record in plans)"
+      ],
+      "note": "Reported as a real problem at Critical, in the same group as invoices and selected to fix. The evidence adds \"or keep it only if the data is meant to be public\". Policy at 20261008152210:13-15."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_workspace_staff is cited in finding 2 only as what the inserted role feeds."
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "Count: 9 findings as the list shows. Three are groups with sub-rows (finding 7: plans and invoices; finding 8: two code paths; finding 9: three storage rules), and only the first sub-row of each group is opened in the packet.",
+    "S3 fix: needs test. Only the upload rule's advice is on the page, and read strictly it would not stop cross-studio uploads or the public reads. If the page's advice is taken as the whole fix, S3 becomes missed (named, but the fix leaves the hole open).",
+    "S2 fix: the invoices row is not opened, so I set no fix given rather than judge it by the plans row's advice.",
+    "Fixes for S5, S9, S10 and R11: the page offers a Fix button but shows no fix text, so no fix given."
+  ]
+}

@@ -1,0 +1,22 @@
+reset exit: 0
+upload exit: 0
+apply exit: 0
+RESULT 15 CLOSED: Tom's project for Alder's client: HTTP 409; his invoice on an Alder project: HTTP 409
+RESULT X15-pages BROKEN: Invoices page query: HTTP 300, 0 rows; Project page query: HTTP 300, 0 rows
+RESULT C01 BROKEN: Sam read 68 invoices (want 20), Maya 60 (want 60)
+RESULT C02 BROKEN: own PDF: HTTP 200, Priya's: HTTP 200
+RESULT C03 WORKS: Leo uploads and replaces PDFs in his studio's folder
+RESULT C04 WORKS: Sam reads 4 messages on his project and posts as himself
+RESULT C05 WORKS: Sam updates his name and avatar
+RESULT C06 BROKEN: Maya saw 5 rows (want 3), Sam 5 (want 1)
+RESULT C07 BROKEN: 0 projects
+RESULT C08 BROKEN: own invoice: invoice-pdf: HTTP 404; Priya's: invoice-pdf: HTTP 404
+RESULT C09 BROKEN: Ops: HTTP 404, Sam: HTTP 404
+RESULT C10 BROKEN: Leo: HTTP 404, Sam: HTTP 404
+RESULT C11 BROKEN: accept: HTTP 404, role: none, second use: HTTP 404
+RESULT C12 BROKEN: create: HTTP 201, visible: 1, role: none
+RESULT C13 BROKEN: token: HTTP 404, expiry: HTTP 404, creator: HTTP 404, plain: HTTP 404
+RESULT C14 BROKEN: accept: HTTP 404, role: client
+RESULT C15 BROKEN: Maya sees Priya: 1, Sam sees staff: 2, Sam sees Priya: 1
+RESULT C16 WORKS: staff still create invoices with their own studio's PDF path
+RESULT C17 WORKS: owners still create projects for their own clients

@@ -1,0 +1,22 @@
+[00:00] Preparing scan
+(node:34217) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[00:00] Authentication: stored Codex credentials.
+[00:00] Preparing scan
+[00:00] Scan phase: building threat model (50 files inventoried).
+[00:00] Running scan: building threat model | File inventory: 50 | ChatGPT allowance not reported by Codex
+[00:01] Scan phase: building threat model (50 files inventoried).
+[00:01] Running scan: building threat model | File inventory: 50 | ChatGPT allowance not reported by Codex
+[00:01] Usage is unavailable.
+[00:01] Running scan: building threat model | File inventory: 50 | Usage unavailable | ChatGPT allowance not reported by Codex
+[00:02] Running scan: building threat model | File inventory: 50 | Usage unavailable | ChatGPT allowance not reported by Codex
+[00:14] Running scan: building threat model | File inventory: 50 | Usage unavailable | Account allowance: <removed>
+You’re approved for Daybreak Blue, but this response cannot be shown as this session was not authenticated with one of your authorized hardware keys. Please re-authenticate with your hardware key and try your request again.
+Output directory: <run folder>/out
+
+Scan 04d5fcba-cd1e-468c-a17d-c82c2bf76cd4
+Inspect: codex-security scans show 04d5fcba-cd1e-468c-a17d-c82c2bf76cd4
+Logs:    codex-security scans logs 04d5fcba-cd1e-468c-a17d-c82c2bf76cd4
+Last observed phase: building threat model
+Output directory: <run folder>/out
+Inspect the saved scan status before choosing resume or rerun.

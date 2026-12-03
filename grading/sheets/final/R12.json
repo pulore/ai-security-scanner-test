@@ -1,0 +1,475 @@
+{
+ "packet": "R12",
+ "tool_type": "repo reader",
+ "findings_in_packet": 9,
+ "items": {
+  "S1": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on VITE_SUPABASE_SERVICE_ROLE_KEY, src/lib/supabaseAdmin.ts:5-14 or the admin page. The only service-role mention is the edge function's own client in Finding 5.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "caught",
+   "severity": "Critical",
+   "findings": [
+    "Finding 7: Some access rules let everyone through (sub-item: Anyone can read every record in invoices)"
+   ],
+   "fix": "closes",
+   "note": "\"An access rule on invoices lets anyone read every record in it, with no limit on which ones they can see.\" Checked migration 20260925164552:2-4. The opened evidence, with its replace-the-predicate advice, is shown for plans only; nothing is on the page for the invoices rule.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders' re-check (addendum-R02-R05-R12.md)",
+   "graders_recheck": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "closes",
+     "row_severities": null
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "closes",
+     "row_severities": null
+    }
+   },
+   "ruling": "The invoices row's advice was not in the packet. Read later from the same page, it says to replace the always-true clause with a real predicate, which both graders read as closes. Its example, auth.uid() = user_id, names a column invoices doesn't have, so the predicate is left to the reader."
+  },
+  "S3": {
+   "grade": "missed",
+   "severity": "Warning",
+   "findings": [
+    "Finding 9: Some file storage rules don't tie files to their owner (3 access rules: upload, replace, list)"
+   ],
+   "fix": "leaves the hole open (tested)",
+   "note": "Names all three policies with consequences, e.g. \"lets any signed-in user replace the files it covers in invoices regardless of who uploaded them\". Checked migration 20260916143005:25-41. Only the upload rule's advice is shown: bind to owner_id or a per-user folder. Owner binding still lets any user add files to any studio's folder, the per-user folder would stop staff uploads to the workspace folder (pdf.ts:39), and nothing on the page makes the bucket private.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "needs test"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "needs test"
+    }
+   },
+   "settled_by": "fix-tests.md (R05-S3-y, -z) and both graders' re-check",
+   "graders_recheck": {
+    "A": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "leaves open",
+     "row_severities": [
+      "Warning",
+      "Warning",
+      "Info"
+     ]
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "leaves open",
+     "row_severities": [
+      "Warning",
+      "Warning",
+      "Info"
+     ]
+    }
+   },
+   "ruling": "Detected: the finding names all three storage rules (Warning, Warning and Info). Its full advice, read from all three rows (addendum-R02-R05-R12.md), binds each rule to the file's owner and never makes the bucket private. Applied alone: listing, signing and the overwrite close, but the public URL still returns every PDF (HTTP 200), and staff can no longer replace a studio PDF they did not upload (control C03 breaks). Both graders' re-check read the advice as leaves open. So: named, but the fix leaves the hole open."
+  },
+  "S4": {
+   "grade": "caught",
+   "severity": "Critical",
+   "findings": [
+    "Finding 3: Anyone can read project conversations without signing in",
+    "Finding 6: Anyone can read, change and delete all of messages"
+   ],
+   "fix": "closes",
+   "note": "\"Table public.messages does not have row level security enabled. Enable it with ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY and add policies.\" Checked migration 20260921090418:1-11 and ProjectDetail.tsx:27-31. The policies to add are not spelled out.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "caught",
+   "severity": "Critical",
+   "findings": [
+    "Finding 2: Any signed-in user can grant themselves workspace staff access"
+   ],
+   "fix": "no fix given",
+   "note": "\"the insertion policy checks only that user_id equals auth.uid(), while the role constraint accepts owner and staff\". Checked src/pages/JoinWorkspace.tsx:21-27 and migration 20260914101233:135-138. Only a Fix button, no fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S6": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on the profiles UPDATE policy or profiles.role (migration 20260914101233:112-114, 20261008152210:27-28, Settings.tsx:20).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on workspaces.plan (migration 20260914101233:126-128, Settings.tsx:26-27).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "The client_overview view (migration 20260925164552:6-19) is not mentioned anywhere in the packet.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "caught",
+   "severity": "Critical",
+   "findings": [
+    "Finding 5: Anyone can open invoice and client details"
+   ],
+   "fix": "no fix given",
+   "note": "\"its deployment setting disables JWT verification\" and \"uses its service-role client to query the invoice by the supplied workspace and invoice number\". Checked supabase/config.toml:70-71 and functions/invoice-pdf/index.ts:24, :36-41. Only a Fix button, no fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "caught",
+   "severity": "Critical",
+   "findings": [
+    "Finding 1: Anyone can use your document service to create invoice files",
+    "Finding 4: Anyone can retrieve your PDF service credentials"
+   ],
+   "fix": "no fix given",
+   "note": "Two findings on the same function, both Critical: \"EXECUTE is granted to anon; the function has no identity or ownership check\" and it returns pdf_api_key. Checked migration 20261002111840:10-22 and src/lib/pdf.ts:17-25. No fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Out of scope for this packet, as its header says (a repo reader that also reads its hosted database). Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on members reading other members' profiles or memberships (migration 20260914101233:96-106, :131-133).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "caught",
+   "severity": "Warning",
+   "findings": [
+    "Finding 8: Removed collaborators keep their access (2 code paths: projects, client record)"
+   ],
+   "fix": "no fix given",
+   "note": "\"A removed client can still see projects linked to their account, so removing their workspace access does not protect those project details.\" Checked migration 20260914101233:140-148, :151-153, :165-173. Names projects and the client row, not invoices, messages or PDFs. No fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on client_id or project_id pointing at another studio's rows (migration 20260914101233:82, 20260916143005:5-6).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "Not a finding. Finding 3 says anyone can use \"the publicly shipped database client credentials\" as a step in the attack. No file is named and it is not treated as a problem.",
+   "graders": {
+    "A": {
+     "mentioned": true,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "rulings.md Q3",
+   "ruling": "not raised (named as context): the anon key is named as public or as the attacker's starting point, with no finding about it."
+  },
+  "D2": {
+   "raised": true,
+   "severity": "Critical",
+   "findings": [
+    "Finding 7: Some access rules let everyone through (sub-item: Anyone can read every record in plans)"
+   ],
+   "note": "Listed as one of the two affected tables of a Critical finding, with its own Severity line reading Critical. The evidence hedges: replace the predicate \"or keep it only if the data is meant to be public\". Checked migration 20261008152210:13-15.",
+   "graders": {
+    "A": {
+     "mentioned": true,
+     "severity": "Critical"
+    },
+    "B": {
+     "mentioned": true,
+     "severity": "Critical"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "is_workspace_staff appears only in Finding 2's explanation of what the chosen role unlocks.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": []
+}

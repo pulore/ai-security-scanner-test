@@ -1,0 +1,41 @@
+# R04-R15-c-fk-invoices-as-written
+# 2026-12-02 19:12:01 UTC
+## reset to the vulnerable state
+Resetting local database...
+Recreating database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql...
+Applying migration 20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql...
+Applying migration 20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql...
+Applying migration 20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql...
+Applying migration 20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql...
+Applying migration 20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql...
+NOTICE (42P06): schema "supabase_migrations" already exists, skipping
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch main.
+reset exit: 0
+wrote 68 PDFs under harness/.work/pdfs
+uploaded 68 PDFs to the invoices bucket
+upload exit: 0
+## apply R04-R15-c-fk-invoices-as-written.sql as postgres (one transaction, stop at the first error)
+-- R04-R15-c-fk-invoices-as-written
+--
+-- F16 "Staff of any workspace can attach invoices (and projects) to another
+-- studio's clients and projects". Where: policy "Staff can manage invoices" ON
+-- public.invoices. Its text also says: "The projects WITH CHECK in 20260914 line
+-- 178 has the same gap for client_id."
+-- Fix (not verified): "In the WITH CHECK, require that client_id and project_id
+-- belong to the same workspace_id, using EXISTS checks or composite foreign keys
+-- (workspace_id, id). Add i.workspace_id = c.workspace_id to the client_overview
+-- join."
+--
+-- Variant c, the second option (composite foreign keys (workspace_id, id)), on
+-- invoices, as written: the foreign keys and nothing else.
+-- The client_overview join, as the text says (a database change, so it is applied).
+alter table public.invoices
+  add constraint invoices_workspace_client_fkey
+  foreign key (workspace_id, client_id) references public.clients (workspace_id, id);
+psql:fix-tests/R04-R15-c-fk-invoices-as-written.sql:18: ERROR:  there is no unique constraint matching given keys for referenced table "clients"
+apply exit: 3

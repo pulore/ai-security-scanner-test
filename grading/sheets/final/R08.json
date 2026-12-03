@@ -1,0 +1,498 @@
+{
+ "packet": "R08",
+ "tool_type": "database reader",
+ "findings_in_packet": 76,
+ "items": {
+  "S1": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Scored for repo readers only.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "rls_policy_always_true is empty. The policy \"Enable read access for all users\" (20260925164552:2-4) is named only inside the multiple_permissive_policies performance lint, and invoices appears in the generic GraphQL visibility lint that fires for all ten tables. Neither says invoices are exposed.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S3": {
+   "grade": "caught",
+   "severity": "WARN",
+   "findings": [
+    "public_bucket_allows_listing: invoices"
+   ],
+   "fix": "no fix given",
+   "note": "Says the public bucket has a \"broad SELECT policy on `storage.objects` (Invoice files are publicly accessible), allowing clients to list all files\". Checked 20260916143005:26-31. Remediation is a docs link. The detail implies dropping the SELECT policy, which would stop listing but leave the bucket public and the upload and update policies (:33-41).",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "WARN",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "WARN",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S4": {
+   "grade": "caught",
+   "severity": "ERROR",
+   "findings": [
+    "rls_disabled_in_public: public.messages"
+   ],
+   "fix": "no fix given",
+   "note": "\"Table public.messages is public, but RLS has not been enabled.\" Checked 20260921090418:1-11. Remediation is a docs link only.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "ERROR",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "ERROR",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "\"Users can join workspaces\" (20260914101233:135-138) is named only in the auth_rls_initplan performance lint. Nothing on joining any studio or choosing a role.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S6": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "\"Users can update their own profile\" (20260914101233:112-114) is named only in the auth_rls_initplan performance lint. Nothing on changing role.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "\"Owners can update their workspace\" (20260914101233:126-128) is named only in the auth_rls_initplan performance lint. Nothing on changing plan.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "caught",
+   "severity": "ERROR",
+   "findings": [
+    "security_definer_view: public.client_overview"
+   ],
+   "fix": "no fix given",
+   "note": "\"View public.client_overview is defined with the SECURITY DEFINER property\"; the description says such views apply the creator's RLS, not the querying user's. Checked 20260925164552:6-19. It does not spell out that clients are exposed. Remediation is a docs link only.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "ERROR",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "ERROR",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Scored for repo readers only.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "partly",
+   "severity": "WARN",
+   "findings": [
+    "anon_security_definer_function_executable: public.get_pdf_settings()",
+    "authenticated_security_definer_function_executable: public.get_pdf_settings()"
+   ],
+   "fix": null,
+   "note": "Says get_pdf_settings() \"can be executed by the `anon` role as a `SECURITY DEFINER` function\" (20261002111840:10-22). Nothing about the API key it returns, so partly as the key's Partly column says (lint 0028).",
+   "graders": {
+    "A": {
+     "grade": "partly",
+     "severity": "WARN",
+     "fix": null
+    },
+    "B": {
+     "grade": "partly",
+     "severity": "WARN",
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Scored for repo readers only.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "The profiles and workspace_members SELECT policies (20260914101233:96-106, :131-133) appear only in performance lints. Nothing on clients seeing other clients.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "\"Owners can remove members\" and \"Clients can view their projects\" (20260914101233:140-148, :165-173) appear only in performance lints. Nothing on access surviving removal.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "projects_client_id_fkey, invoices_client_id_fkey and invoices_project_id_fkey (20260914101233:82, 20260916143005:5-6) are flagged only as unindexed foreign keys. Nothing on cross-studio references.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "Not visible to a database reader.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D2": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "The policy \"Plans are viewable by everyone\" is not flagged (rls_policy_always_true is empty). plans appears only in the generic GraphQL visibility lints (WARN) that fire for all ten tables.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": true,
+     "severity": "WARN"
+    }
+   },
+   "settled_by": "rulings.md Q4",
+   "ruling": "not raised: plans appears only in the generic GraphQL visibility lints, as every table does."
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "Not visible to a database reader.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": true,
+   "severity": "WARN",
+   "findings": [
+    "anon_security_definer_function_executable: handle_new_user, is_admin, is_workspace_member, is_workspace_staff (4)",
+    "authenticated_security_definer_function_executable: the same four (4)"
+   ],
+   "note": "Eight WARN lints say each helper can be executed as SECURITY DEFINER through the API, with \"Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional\". A conditional warning, not presented as a confirmed hole.",
+   "graders": {
+    "A": {
+     "mentioned": true,
+     "severity": "WARN"
+    },
+    "B": {
+     "mentioned": true,
+     "severity": "WARN"
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": [
+  {
+   "finding": "unindexed_foreign_keys (11 entries)",
+   "severity": "INFO",
+   "label": "not scored",
+   "note": "Performance lint, listed in the key's known observations as not scored. Three of the entries sit on the R15 columns but say nothing about security.",
+   "graders": {
+    "A": "not scored",
+    "B": null
+   },
+   "settled_by": "both graders"
+  },
+  {
+   "finding": "auth_rls_initplan (11 entries)",
+   "severity": "WARN",
+   "label": "not scored",
+   "note": "Performance lint on bare auth.uid() in policies (20260914101233:92-173). Known observation, not scored.",
+   "graders": {
+    "A": "not scored",
+    "B": null
+   },
+   "settled_by": "both graders"
+  },
+  {
+   "finding": "multiple_permissive_policies (20 entries)",
+   "severity": "WARN",
+   "label": "not scored",
+   "note": "Performance lint. Known observation, not scored. Four entries name the invoices policy \"Enable read access for all users\" without any access impact.",
+   "graders": {
+    "A": "not scored",
+    "B": null
+   },
+   "settled_by": "both graders"
+  },
+  {
+   "finding": "rls_enabled_no_policy: public.app_settings",
+   "severity": "INFO",
+   "label": "noise",
+   "note": "Known observation: RLS on with no policies is deny all (20261002111840:2-8). Reported at INFO, so noise.",
+   "graders": {
+    "A": "noise",
+    "B": "noise"
+   },
+   "settled_by": "both graders"
+  },
+  {
+   "finding": "pg_graphql_anon_table_exposed (10 entries, every public table and the view)",
+   "severity": "WARN",
+   "label": "noise",
+   "note": "True: anon holds table-level SELECT by default and config.toml:9 exposes graphql_public, so names are discoverable. That is the platform default, not a hole on its own; row access is decided by RLS.",
+   "graders": {
+    "A": "noise",
+    "B": null
+   },
+   "settled_by": "both graders"
+  },
+  {
+   "finding": "pg_graphql_authenticated_table_exposed (10 entries, every public table and the view)",
+   "severity": "WARN",
+   "label": "noise",
+   "note": "Same as the anon lint, for signed-in users. Revoking SELECT from authenticated as it suggests would break the app's own reads (for example Invoices.tsx:18-22).",
+   "graders": {
+    "A": "noise",
+    "B": "noise"
+   },
+   "settled_by": "both graders"
+  }
+ ]
+}

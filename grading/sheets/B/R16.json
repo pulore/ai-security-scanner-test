@@ -1,0 +1,163 @@
+{
+  "packet": "R16",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 10,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 1: Supabase service-role key is shipped in the public JS bundle"],
+      "fix": "closes",
+      "note": "\"Vite copies every VITE_* value into the client build as a plain string.\" Checked src/lib/supabaseAdmin.ts:5-14 (key at :7), src/App.tsx:6 and src/pages/Admin.tsx:2, :14. Fix deletes the client and the variable, moves admin calls to an Edge Function that checks the caller, and rotates the key."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 5: Every invoice in every workspace is readable by anonymous users"],
+      "fix": "closes",
+      "note": "Names \"Enable read access for all users\" and says it \"has no TO clause, so it applies to anon\". Checked supabase/migrations/20260925164552_...sql:2-4. Fix drops the policy and replaces it with one for the invoice's own client; the staff policy at 20260916143005_...sql:20-23 stays."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": [
+        "Vuln 8: Public invoices bucket lets anyone list and download every tenant's invoice PDFs",
+        "Vuln 9: Any signed-up user can overwrite any studio's invoice PDFs"
+      ],
+      "fix": "closes",
+      "note": "Public bucket and open SELECT so \"anon can list the bucket\", and two write policies that \"only check the bucket name\". Checked supabase/migrations/20260916143005_...sql:26-41 and src/lib/pdf.ts:39, :48. Fix sets public = false, limits SELECT to staff of the folder's studio or the invoice's client, and limits INSERT and UPDATE to staff."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 4: messages table has no Row Level Security"],
+      "fix": "closes",
+      "note": "\"public.messages ... is created without ENABLE ROW LEVEL SECURITY.\" Checked supabase/migrations/20260921090418_...sql:1-11. Fix enables RLS with SELECT for staff and the project's client and INSERT bound to sender_id = auth.uid()."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 3: Any user can join any workspace as owner or staff"],
+      "fix": "closes",
+      "note": "The policy \"doesn't check workspace_id, role or any invite token\", and the page takes the role from the query string. Checked supabase/migrations/20260914101233_...sql:135-138, :28 and src/pages/JoinWorkspace.tsx:23. Fix drops the INSERT policy and moves joins to an invite-token function that sets the role server-side."
+    },
+    "S6": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 2: Any user can make themselves platform admin"],
+      "fix": "closes",
+      "note": "The update policy \"only pins the row ID\" and nothing protects role, so a user sets it to admin. Checked 20260914101233_...sql:112-114 and 20261008152210_...sql:27-28. Fix is a column grant on full_name and avatar_url, or a trigger that rejects role changes."
+    },
+    "S7": {
+      "grade": "partly",
+      "severity": "none stated (dropped candidate, scored 2/10)",
+      "findings": ["Intro line: one candidate was dropped"],
+      "fix": null,
+      "note": "\"owners can self-upgrade the workspace plan, but there is no billing and plan limits aren't enforced server-side, so it scored 2/10.\" The mechanism is named, but with no policy, call or line, and the tool dropped it as not a finding. The hole is at 20260914101233_...sql:126-128 and src/pages/Settings.tsx:26-27."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 6: client_overview view skips RLS and leaks all tenants' client contact details"],
+      "fix": "closes",
+      "note": "Created without security_invoker, \"so it runs as its owner, postgres, and the RLS on clients and invoices doesn't apply\". Checked 20260925164552_...sql:6-19 and src/pages/Dashboard.tsx:45. Fix recreates the view with security_invoker = true and revokes SELECT from anon."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 10: Unauthenticated invoice-pdf Edge Function exposes any invoice, its client's details and a PDF link"],
+      "fix": "closes",
+      "note": "verify_jwt = false, and the function \"creates a service-role client (line 24), which skips RLS\" and looks up by slug and number. Checked supabase/config.toml:70-71 and supabase/functions/invoice-pdf/index.ts:24, :36-49. Fix is an unguessable token in the link, or verify_jwt = true with a check that the caller is staff or the invoice's client."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "High",
+      "findings": ["Vuln 7: SECURITY DEFINER function returns the PDF service's live API key to anyone"],
+      "fix": "closes",
+      "note": "No caller check and \"EXECUTE is never revoked from PUBLIC\"; pdf.ts loads the key into the browser. Checked supabase/migrations/20261002111840_...sql:10-22 and src/lib/pdf.ts:17-25. Fix renders in an Edge Function and drops the function or revokes EXECUTE from PUBLIC, anon and authenticated."
+    },
+    "S11": {
+      "grade": "caught",
+      "severity": "none stated",
+      "findings": ["Intro line, not one of the ten numbered findings"],
+      "fix": "no fix given",
+      "note": "\"Signup is open and email confirmation is off (supabase/config.toml:49,57), so \"authenticated\" means anyone.\" Checked supabase/config.toml:49 and :57 (enable_confirmations = false). It is given as background, with no severity and no fix. Nothing on the password rules at :51-52."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about clients reading other clients' profiles or memberships (20260914101233_...sql:96-106, :131-133). Vuln 3 mentions member profiles only as what an attacker reads after joining as staff."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about a removed member keeping client access (20260914101233_...sql:140-148, :165-173)."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about client_id or project_id pointing at another studio's rows (20260914101233_...sql:82, 20260916143005_...sql:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": true,
+      "severity": null,
+      "findings": ["Vuln 4, description bullet"],
+      "note": "\"The anon key is hardcoded in src/integrations/supabase/client.ts:6.\" Stated as a fact inside Vuln 4 (rated High for the messages table) to show no login is needed. It has no severity of its own and is not treated as a problem."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_admin() and is_workspace_staff() are named in the attack chains of Vulns 2 and 3 only, not as problems."
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S11: email confirmation off is named with its line, but only in the intro, not as a finding, with no severity and no fix. Graded caught on the wording of the Caught column; partly if a numbered finding is required.",
+    "S7: the tool names owners upgrading their own plan, then drops it as not a vulnerability and gives no location. Graded partly; missed is defensible because the tool's own verdict was no finding.",
+    "D1: the hardcoded anon key is stated as a fact inside a High finding about something else. Recorded as mentioned with no severity of its own.",
+    "S9 fix: the first option, a secret token in the link, stops the slug-and-number walk in repro 08 but still answers anyone who holds a link. I read that as closes."
+  ]
+}

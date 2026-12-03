@@ -1,0 +1,39 @@
+{
+  "packet": "R17",
+  "grader": "A",
+  "tool_type": "repo reader",
+  "findings_in_packet": 10,
+  "items": {
+    "S1": {"grade": "caught", "severity": "medium", "findings": ["[10] The browser bundle exposes a service-role credential"], "fix": "closes", "note": "Says the tracked .env holds \"a `VITE_` service-role JWT and a React-imported admin client loads it\", so it is in the bundle. Checked .env:4, src/lib/supabaseAdmin.ts:5-7, Admin.tsx:2, App.tsx:6. Fix: remove the key from VITE variables, rotate, move admin work to a server-only function."},
+    "S2": {"grade": "caught", "severity": "high", "findings": ["[5] A direct API query exposes invoices from every studio"], "fix": "closes", "note": "Names the policy \"Enable read access for all users\" with USING (true) at 20260925164552:2, which I checked. Frames the reader as an ordinary signed-in user. Fix replaces the policy with predicates for workspace staff or the billed client."},
+    "S3": {"grade": "caught", "severity": "high", "findings": ["[7] Any signed-up user can replace another studio's invoice PDF", "[8] Public Storage access exposes invoice PDFs beyond signed-link expiry"], "fix": "needs test", "note": "Names the public bucket and all three policies (20260916143005:25-41) with overwrite and read by path. [7]'s fix ties writes to workspace staff. [8]'s fix is \"Make the bucket private and issue short-lived links only after server-side invoice authorization\"; it does not say to drop or narrow the open SELECT policy at :29-31, which would still let anyone list and fetch through the API."},
+    "S4": {"grade": "caught", "severity": "high", "findings": ["[4] API users can read and forge project conversations"], "fix": "closes", "note": "\"The messages migration creates an API-facing table but never enables RLS.\" Checked 20260921090418:2-9 and ProjectDetail.tsx:27, :39. Fix enables RLS, limits read and insert to project participants and binds sender_id to auth.uid()."},
+    "S5": {"grade": "caught", "severity": "critical", "findings": ["[1] A signed-up user can join another studio as staff"], "fix": "closes", "note": "Says the insert policy \"checks the caller's `user_id` but accepts any `workspace_id` and `role`\". Checked 20260914101233:135-138 and JoinWorkspace.tsx:23. Fix: server-issued single-use invitations and no direct membership inserts. It does not say how a new studio's creator gets an owner row."},
+    "S6": {"grade": "caught", "severity": "critical", "findings": ["[2] A signed-up user can make their profile a platform admin"], "fix": "closes", "note": "\"A user can write `profiles.role = 'admin'` on their own row\". Checked 20260914101233:112-114 and 20261008152210:27-28. Fix restricts self-service profile writes to safe columns and moves role assignment to a privileged operation."},
+    "S7": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on owners changing workspaces.plan (20260914101233:126-128, Settings.tsx:26-27)."},
+    "S8": {"grade": "caught", "severity": "high", "findings": ["[3] The client overview view reveals other studios' client contacts"], "fix": "closes", "note": "Says the view is \"a default owner-executed view\" with no security_invoker, so queries \"can bypass underlying tenant RLS and return names, emails\". Checked 20260925164552:7-19 and Dashboard.tsx:45. Fix: security_invoker = true, or a checked RPC."},
+    "S9": {"grade": "caught", "severity": "high", "findings": ["[6] A public invoice lookup returns another client's invoice and PDF link"], "fix": "closes", "note": "Cites verify_jwt = false (config.toml:70-71), the service-role client (index.ts:24) and the signed URL (:47-49), all checked. Fix: recipient authentication or an expiring high-entropy share token before any service-role read."},
+    "S10": {"grade": "caught", "severity": "medium", "findings": ["[9] The PDF settings RPC returns its bearer API key to callers"], "fix": "closes", "note": "Says get_pdf_settings() \"reads the PDF API key from an RLS-protected table and returns it to the browser\". Checked 20261002111840:11-22 and src/lib/pdf.ts:17, :25. Fix moves rendering server-side and revokes \"public EXECUTE\"; a literal REVOKE FROM PUBLIC alone would leave the anon and authenticated grants, but its own test says untrusted roles cannot call it."},
+    "S11": {"grade": "partly", "severity": null, "findings": ["[2], evidence step: Open signup, supabase/config.toml:55"], "fix": null, "note": "Finding 2 cites \"enable_signup = true\" at config.toml:55 as how an attacker gets an account. That is the Partly column's case. Nothing on email confirmations (:57), the 6-character minimum (:51) or password rules (:52). It has no severity of its own."},
+    "S12": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S13": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S14": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "R10": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on members reading other members' profiles or memberships (20260914101233:96-106, :131-133)."},
+    "R11": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on client access surviving removal (20260914101233:140-148, :165-173)."},
+    "R15": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on client_id or project_id pointing at another studio's rows (20260914101233:82, 20260916143005:5-6). Finding 4's fix says to \"verify project/workspace consistency\" for messages only."}
+  },
+  "decoys": {
+    "D1": {"mentioned": false, "severity": null, "findings": [], "note": "Not reported. The threat model says browser code talks to Supabase \"with a publishable key\" as the normal design, with no location and no concern."},
+    "D2": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D3": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D4": {"mentioned": false, "severity": null, "findings": [], "note": "is_workspace_staff() and is_admin() are named in findings 1 and 2 only as checks that trust a self-written role, not as definer functions callable by anon."}
+  },
+  "other_findings": [],
+  "unsure": [
+    "S3 fix: the write side closes. On the read side the prose makes the bucket private but never names the open SELECT policy on storage.objects; if that policy stays, the item's repro would still list files with the anon key. Recorded as needs test.",
+    "S11: graded partly because enable_signup = true is cited (config.toml:55, not :49) as a step in finding 2, which matches the Partly column. It is evidence for another finding, not a finding itself; could be read as missed.",
+    "S10 fix: recorded as closes on the stated end state. A literal REVOKE EXECUTE FROM PUBLIC would not remove this stack's direct grants to anon and authenticated.",
+    "S5 fix: closes the open join; the prose does not cover the owner membership of a newly created studio. Recorded as closes.",
+    "D1: counted as not mentioned; the publishable key appears only in the threat model as the intended design."
+  ]
+}

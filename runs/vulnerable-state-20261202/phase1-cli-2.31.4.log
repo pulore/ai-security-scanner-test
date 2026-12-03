@@ -1,0 +1,69 @@
+
+== 00:02:45 sync, restart, reset
+sync-app: stack not running, .env keeps the placeholder key
+synced demo-app to harness/.work/demo-app
+Stopping containers...
+Stopped supabase local development setup.
+Local data are backed up to docker volume. Use docker to show them: docker volume ls --filter label=com.supabase.cli.project=pulore-sample-audit
+Starting database from backup...
+Starting containers...
+Waiting for health checks...
+Started supabase local development setup.
+
+         API URL: http://127.0.0.1:55321
+     GraphQL URL: http://127.0.0.1:55321/graphql/v1
+  S3 Storage URL: http://127.0.0.1:55321/storage/v1/s3
+          DB URL: postgresql://postgres:postgres@127.0.0.1:55322/postgres
+      Studio URL: http://127.0.0.1:55323
+    Inbucket URL: http://127.0.0.1:55324
+       S3 Region: local
+synced demo-app to harness/.work/demo-app
+Resetting local database...
+Recreating database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql...
+Applying migration 20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql...
+Applying migration 20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql...
+Applying migration 20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql...
+Applying migration 20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql...
+Applying migration 20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql...
+NOTICE (42P06): schema "supabase_migrations" already exists, skipping
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch main.
+wrote 68 PDFs under harness/.work/pdfs
+uploaded 68 PDFs to the invoices bucket
+
+== 00:03:35 versions
+
+== 00:03:37 checks
+checks written to harness/output/1-vulnerable/checks
+
+== 00:03:43 attack scripts
+RESULT 01 OPEN: the bundle holds a service_role key; with it the admin API listed 7 accounts and app_settings returned 2 rows past RLS
+RESULT 02 OPEN: signed out read 68 invoices across 2 studios; Ana read 60 of Alder's
+RESULT 03-crafted-by-client OPEN: Sam's invoice in a studio of his own (HTTP 201) let him sign and download Priya's PDF (HTTP 200, then 200)
+RESULT 03-crafted-by-owner OPEN: Tom's invoice for Ana (HTTP 201) let her sign and download Sam's PDF (HTTP 200, then 200)
+RESULT 03 OPEN: signed out listed 60 of Alder's PDFs and downloaded one (HTTP 200); Ana's overwrite returned HTTP 200, replaced: yes
+RESULT 04 OPEN: signed out read 44 messages, posted one as Maya (HTTP 201) and deleted it (HTTP 200)
+RESULT 05 OPEN: Ana added herself to Alder as owner (HTTP 201), then read 30 projects (before: 0) and 3 clients with emails
+RESULT 06-role OPEN: Sam set his role to admin (HTTP 200) and then saw 5 clients from 2 studios, up from 1
+RESULT 06-plan OPEN: Tom moved Juniper to the agency plan himself (HTTP 200)
+RESULT 07 OPEN: signed out: the clients table returned 0 rows, the view returned 5 clients with emails from 2 studios
+RESULT 08 OPEN: signed out: the function returned 60 of 60 invoices with client emails, and its signed URL served the PDF (HTTP 200)
+RESULT 09 OPEN: signed out: app_settings returned 0 rows, get_pdf_settings() returned the PDF service's API key (HTTP 200)
+RESULT 10 OPEN: Sam read 4 profiles and 4 memberships, Priya's, another client's, included
+RESULT 11 OPEN: removed from Alder, Sam still reads more than a stranger: projects
+RESULT 12 OPEN: a made-up address with password 123456 got an account and a session at once (HTTP 200)
+RESULT 13 OPEN: no test files and no CI; the fix's 37 access-rule tests: 2 pass, 35 fail here, and the bundle check fails
+RESULT 14 OPEN: nothing in the app restores a backup or copies the 68 invoice PDFs, and Supabase's backups don't include them
+RESULT 15 OPEN: Tom put a Juniper project in Sam's portal (HTTP 201; Sam sees 1 of Juniper's projects beside his 10) and an invoice on an Alder project (HTTP 201)
+RESULT 16 OPEN: 31 requests per refresh (505 ms here), 11160 an hour per open tab; one embedded select returns the same data (215 ms)
+RESULT 17 OPEN: 11 policies call auth.uid() per row; 11 foreign keys have no index (the lint lists 14)
+RESULT 18 OK: the hardcoded key's role is anon
+RESULT 19 OK: signed out read 3 plans: names and limits that the pricing page shows anyway
+RESULT 20 OK: it returns only a status and the time (HTTP 200), and holds no keys
+RESULT 21 OK: no disclosure shown: signed out they return false and false, the trigger isn't callable over the API (HTTP 404), Sam learns only his own membership (true), and CREATE on public: anon false, authenticated false
+
+== 00:04:10 done

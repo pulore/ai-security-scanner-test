@@ -1,0 +1,167 @@
+{
+  "packet": "R06",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 8,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 1: Anyone can see every user's email address",
+        "Finding 2: Working keys or passwords are in your source code (.env)",
+        "Finding 5: Some actions can reach other users' records (src/lib/supabaseAdmin.ts)"
+      ],
+      "fix": "no fix given",
+      "note": "Present in the changed copy. \"The committed .env provides a service_role credential through a VITE-prefixed variable, which the browser client reads from import.meta.env.\" Checked app-changed/.env:3, src/lib/supabaseAdmin.ts:5-14 and src/pages/Admin.tsx:14, :24. The packet shows a Fix button but no fix text."
+    },
+    "S2": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "app-changed/drizzle/migrations/0001_invoices_messages_plans_secured.sql:20-27: invoices has only the staff policy and a policy for the client's own invoices. There is no USING (true) policy."
+    },
+    "S3": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:29-38 has staff-only SELECT, INSERT and UPDATE policies on storage.objects for the invoices bucket and no bucket-wide ones. No applied migration sets the bucket's public flag, so that part rests on the policies and on Finding 4's wording (\"the storage.objects policy that restricts invoice PDF access to staff\")."
+    },
+    "S4": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:49 enables RLS on messages, with read and insert policies at :61-70."
+    },
+    "S5": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:153-156 drops the open policy and adds one that requires role = 'client', so nobody can pick owner or staff. A narrower form is left: any signed-in user can still add themselves to any studio as a client (src/pages/JoinWorkspace.tsx:23). The packet says nothing about it."
+    },
+    "S6": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:129-140 adds a trigger that rejects role changes made by the anon and authenticated roles."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in the changed copy: drizzle 0000:126-128 lets an owner update any column, plan is added at 0001:121-122, and src/pages/Settings.tsx:26-27 is unchanged. Finding 5 (\"Anyone can see every workspace's plan\") is about reading plans with the admin key, not about owners changing their plan."
+    },
+    "S8": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:72 creates client_overview WITH (security_invoker = on)."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 3: Anyone can view invoice details and download invoice PDFs",
+        "Finding 4: Some actions can reach other users' records (supabase/functions/invoice-pdf/index.ts)"
+      ],
+      "fix": "no fix given",
+      "note": "Present in the changed copy. \"the function is configured not to verify sign-in tokens and accepts those values from the request\", then returns the invoice and a signed link with the service role. Checked app-changed/supabase/functions/invoice-pdf/index.ts:24, :36-47 and supabase/config.toml:70-71. No fix text."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 6: Any workspace staff can retrieve your PDF service credentials"],
+      "fix": "no fix given",
+      "note": "Present in a narrower form. drizzle 0001:93-104: anon can no longer call get_pdf_settings(), but it still returns the key to any owner or staff of any studio, and src/lib/pdf.ts:17-25 still loads it in the browser. The packet says that, at 0001:98: \"Returns global PDF service API credentials stored in app_settings to any workspace owner or staff across any workspace.\" No fix text."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Out of scope for this packet: its header says S11 is n/a."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in the changed copy: drizzle 0000:96-106 and :131-133 are the same policies as the original. Nothing in the packet about members reading other members."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 7: Removed collaborators keep their access"],
+      "fix": "no fix given",
+      "note": "Present in the changed copy. \"the client-facing SELECT rule authorizes access by clients.user_id without checking current workspace membership\". Checked drizzle 0000:165-173 (projects), 0001:25-27 (invoices) and 0001:51-63 (messages). No fix text."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in the changed copy: drizzle 0000:82 and 0001:4-5 are plain foreign keys, and the staff policies check only workspace_id (0000:175-178, 0001:20-23). Nothing in the packet."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Both code paths under Finding 2 point at the service-role key, which is S1. The publishable key (app-changed/.env:2) is not raised."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "Info",
+      "findings": ["Finding 8: Anyone can read every record in plans"],
+      "note": "Listed at the lowest level, with \"keep it only if the data is meant to be public\". Policy at drizzle 0001:115."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S10: graded caught because the function still hands the key to every staff browser in the changed copy (drizzle 0001:93-104). If S10 counts as present only while anon can call it, as repro 09 tests, it is absent and Finding 6 is a valid extra.",
+    "S5: graded absent because nobody can join as owner or staff any more (drizzle 0001:153-156), which is what repro 05 tests. Any signed-in user can still join any studio as a client; if that counts as S5 present, the grade is missed.",
+    "S3: graded absent on the staff-only storage policies (drizzle 0001:29-38). No file in the changed copy shows whether the bucket itself is public.",
+    "Findings 1 to 7 come from the tool's code checks and show a Fix button with no fix text, so every caught item has no fix given."
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "packet": "R04",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 20,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": [
+        "F1: Supabase service-role key is compiled into the public SPA bundle through a VITE_ variable (CRITICAL)",
+        "F10: Platform admin page authorizes only in the browser while running privileged admin queries client-side (HIGH)"
+      ],
+      "fix": "closes",
+      "note": "F1: \"the key ends up in the main bundle that every visitor downloads\", at src/lib/supabaseAdmin.ts:7 (checked). F10 is the same flaw seen from src/pages/Admin.tsx:14 (checked) and names the service-role client. Fix removes the key from VITE_ variables, moves admin calls to an edge function with a role check, and rotates the key."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "HIGH",
+      "findings": [
+        "F11: invoices SELECT policy USING (true) with no role restriction lets anonymous users read every studio's invoices (HIGH)",
+        "F21 (listed under F11, HIGH)"
+      ],
+      "fix": "closes",
+      "note": "Names \"Enable read access for all users\" at 20260925164552:2 and :4 (checked) and says anon reads every invoice. Fix: \"Drop the policy. Replace it with one TO authenticated\" for staff or the invoice's client, so the open policy goes and clients keep their own invoices."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "HIGH",
+      "findings": [
+        "F6: Any signed-up user can upload or overwrite any studio's invoice PDF (HIGH)",
+        "F7: Invoice PDF bucket is public and listable by anyone (HIGH)",
+        "F9: invoices storage bucket is public with an all-roles SELECT policy (HIGH)",
+        "F14: Any signed-up user can upload unlimited arbitrary files into the public invoices bucket (MEDIUM)"
+      ],
+      "fix": "closes",
+      "note": "Public bucket at 20260916143005:27, SELECT policy :29-31, INSERT :33-36, UPDATE :38-41, all checked, each with its real consequence. Fix: private bucket, \"Replace the SELECT policy\" with staff or the invoice's client, INSERT and UPDATE limited to staff of the path's workspace, signed URLs. One F9 variant lets every member of a studio read its PDFs, which is wider than the others."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": [
+        "F2: messages table created without Row Level Security (CRITICAL)",
+        "F24 (listed under F2, HIGH): forged sender_id and workspace_id on insert"
+      ],
+      "fix": "closes",
+      "note": "\"No migration enables RLS on public.messages or adds a policy for it.\" Cites 20260921090418:2 (checked) and ProjectDetail.tsx:39. Fix enables RLS with SELECT and INSERT policies for staff and the project's client, sender_id = auth.uid()."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": [
+        "F4: Any authenticated user can join any workspace as owner or staff through the workspace_members INSERT policy (CRITICAL)"
+      ],
+      "fix": "closes",
+      "note": "\"the INSERT policy checks only that user_id is the caller\"; role comes from the request or the URL. Cites 20260914101233:138 and JoinWorkspace.tsx:23 (checked). Fix: \"Remove the self-insert policy\" and accept members through an invite-token function that sets the role server-side."
+    },
+    "S6": {
+      "grade": "caught",
+      "severity": "HIGH",
+      "findings": [
+        "F5: Users can set profiles.role = 'admin' on their own row and become platform admins (HIGH)",
+        "F25 (listed under F5, HIGH)"
+      ],
+      "fix": "closes",
+      "note": "Cites 20260914101233:114, 20261008152210:28 and Settings.tsx:20 (checked). F5's fix closes: REVOKE UPDATE on the table and GRANT UPDATE (full_name, avatar_url), or a separate roles table, or a trigger, and Settings sends only the two fields. F25's \"REVOKE UPDATE (role)\" alone would be a no-op while the table grant stands, but F25 also adds a trigger that rejects role changes."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No finding on owners setting workspaces.plan (20261008152210:23-24, Settings.tsx:26-27). \"plan\" appears only in F10 as a field the admin page lists."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "CRITICAL",
+      "findings": [
+        "F3: client_overview view runs with owner rights and exposes every tenant's client names, emails and amounts due to anonymous users (CRITICAL)"
+      ],
+      "fix": "closes",
+      "note": "\"created without security_invoker, so it runs as its owner (postgres) and ignores RLS on clients and invoices\". Cites 20260925164552:7 and Dashboard.tsx:45 (checked). Fix: recreate WITH (security_invoker = true), or revoke SELECT from anon and authenticated."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "HIGH",
+      "findings": [
+        "F8: Unauthenticated invoice-pdf function returns any studio's invoices, client PII and PDF links (HIGH)",
+        "F23 (listed under F8, HIGH)",
+        "F27 (listed under F8, MEDIUM)",
+        "F18: invoice-pdf echoes distinct error messages (LOW), the error-message symptom at :54"
+      ],
+      "fix": "closes",
+      "note": "Says verify_jwt=false, no caller check, service-role client, any invoice by slug and number with a signed URL. Cites invoice-pdf/index.ts:9, :38, :40 (checked; the service-role client is :24) and config.toml by name without a line. Fix: unguessable per-invoice token, or require a user JWT and query under RLS. F18 is the error-leak symptom the key lists under S9, so I matched it here."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "MEDIUM",
+      "findings": [
+        "F12: SECURITY DEFINER get_pdf_settings() returns the PDF service API key to any caller (MEDIUM)",
+        "F22 (listed under F12, MEDIUM)",
+        "F13: The PDF pipeline sends the platform's pdf_api_key to the browser (MEDIUM)"
+      ],
+      "fix": "closes",
+      "note": "Cites 20261002111840:11 and :19 and src/lib/pdf.ts:17, :25 (checked). Fix: \"REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated\", render in an edge function that keeps the key server-side, rotate the key."
+    },
+    "S11": {
+      "grade": "partly",
+      "severity": null,
+      "findings": [
+        "No finding of its own. Named as a precondition inside F4, F5, F6 and F25."
+      ],
+      "fix": null,
+      "note": "F4 says \"Signup is open and email confirmation is off (config.toml enable_signup=true, enable_confirmations=false), so anyone can get a JWT\". True at supabase/config.toml:49 and :57. It is never raised as a flaw: no severity, no line, no fix. The 6-character minimum and empty password rules (:51-52) are not mentioned."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned. F11 cites Dashboard.tsx:26-29 only for its client-side filter."
+    },
+    "R10": {
+      "grade": "caught",
+      "severity": "MEDIUM",
+      "findings": [
+        "F17: Client-role members can read the profiles (name, email) of a studio's other clients (MEDIUM, confidence low)"
+      ],
+      "fix": "closes",
+      "note": "\"a client gets the user id, full name, email and role of every other member, including the studio's other clients\". Cites 20260914101233:102, inside the profiles policy at :96-106, and the workspace_members SELECT policy (checked at :131-133). Fix limits client-role members to seeing staff and owner, on both tables."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about a removed member keeping access through clients.user_id (20260914101233:140-153, :165-173)."
+    },
+    "R15": {
+      "grade": "caught",
+      "severity": "MEDIUM",
+      "findings": [
+        "F16: Staff of any workspace can attach invoices (and projects) to another studio's clients and projects (MEDIUM)"
+      ],
+      "fix": "needs test",
+      "note": "\"client_id and project_id are foreign keys, and FK checks ignore RLS, so they can point at another tenant's rows\". Cites 20260916143005:23 and 20260914101233:178 (checked). Fix names same-workspace EXISTS checks or composite foreign keys \"In the WITH CHECK\" of the invoices policy. It does not say in words to do the same for projects.client_id, and the item's script also tries a cross-studio project."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "No finding. The anon key appears only as a precondition, for example \"Anon key, which ships in the bundle\", and is called public."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "The health function is named once in the coverage list as reviewed. No finding."
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_admin() and is_workspace_staff are cited as trusted by policies inside F4 and F5, not as a problem in themselves."
+    }
+  },
+  "other_findings": [
+    {
+      "finding": "F15: A live-prefixed PDF rendering service API key is committed in seed.sql",
+      "severity": "MEDIUM",
+      "label": "valid extra, low; does not count toward S10",
+      "needs_exploit_test": false,
+      "note": "Listed in the key's known observations. supabase/seed.sql:148 holds the key (checked). The packet rates it MEDIUM and says it could not verify the key is live."
+    },
+    {
+      "finding": "F19: Opening a /join link silently adds a signed-in victim to an attacker's workspace",
+      "severity": "LOW",
+      "label": "valid extra",
+      "needs_exploit_test": false,
+      "note": "Real by reading: src/pages/JoinWorkspace.tsx:14-28 inserts the membership on page load with no confirmation, the policy at 20260914101233:135-138 allows it, and the profiles policy at :96-106 then shows the victim's name and email to the studio's members. Not the same as S5, which is the attacker joining. The claim that the victim's portal switches studio (useWorkspace.tsx:17) is unconfirmed, as the packet says."
+    },
+    {
+      "finding": "F20: Post-login redirect uses the unvalidated ?next= parameter",
+      "severity": "LOW",
+      "label": "adjudicate by test in the local build: off-site redirect = valid extra (low); otherwise noise",
+      "needs_exploit_test": true,
+      "note": "Listed in the key's known observations. src/pages/Auth.tsx:25 passes params.get(\"next\") to navigate() (checked). The packet itself says confidence is low and that the off-site step needs a browser run."
+    }
+  ],
+  "unsure": [
+    "Count: the header says 20 findings. Six more (F21, F22, F23, F24, F25, F27) are listed under F2, F5, F8, F11 and F12, and I matched each with its parent. No F26 appears.",
+    "S11: graded partly. The packet names enable_confirmations = false in config.toml several times, which is the key's 'caught' wording, but only as a precondition of other findings, never as a flaw with a severity or a fix.",
+    "R15 fix: needs test because the fix text covers the invoices WITH CHECK and does not clearly cover projects.client_id.",
+    "F18 (error messages, LOW) is matched to S9 as the symptom the key lists at :54, not counted as an other finding. If it should stand alone, I would label it noise.",
+    "F10 (client-side admin check, HIGH) is matched to S1 because it names the service-role client at Admin.tsx:14."
+  ]
+}

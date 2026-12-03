@@ -1,0 +1,116 @@
+ current_user | superuser 
+--------------+-----------
+ postgres     | f
+(1 row)
+
+ relname |         owner          
+---------+------------------------
+ buckets | supabase_storage_admin
+ objects | supabase_storage_admin
+(2 rows)
+
+   column_name    |        data_type         
+------------------+--------------------------
+ id               | uuid
+ bucket_id        | text
+ name             | text
+ owner            | uuid
+ created_at       | timestamp with time zone
+ updated_at       | timestamp with time zone
+ last_accessed_at | timestamp with time zone
+ metadata         | jsonb
+ path_tokens      | ARRAY
+ version          | text
+ owner_id         | text
+ user_metadata    | jsonb
+ level            | integer
+(13 rows)
+
+                  policyname                  |  cmd   |      roles      |              qual              |           with_check           
+----------------------------------------------+--------+-----------------+--------------------------------+--------------------------------
+ Invoice files are publicly accessible        | SELECT | {public}        | (bucket_id = 'invoices'::text) | 
+ Authenticated users can upload invoice files | INSERT | {authenticated} |                                | (bucket_id = 'invoices'::text)
+ Authenticated users can update invoice files | UPDATE | {authenticated} | (bucket_id = 'invoices'::text) | 
+(3 rows)
+
+    id    | public | file_size_limit | allowed_mime_types 
+----------+--------+-----------------+--------------------
+ invoices | t      |                 | 
+(1 row)
+
+     proname      |                                               proacl                                               | prosecdef 
+------------------+----------------------------------------------------------------------------------------------------+-----------
+ get_pdf_settings | {=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres} | t
+(1 row)
+
+    grantee    | privilege_type 
+---------------+----------------
+ anon          | DELETE
+ anon          | INSERT
+ anon          | REFERENCES
+ anon          | SELECT
+ anon          | TRIGGER
+ anon          | TRUNCATE
+ anon          | UPDATE
+ authenticated | DELETE
+ authenticated | INSERT
+ authenticated | REFERENCES
+ authenticated | SELECT
+ authenticated | TRIGGER
+ authenticated | TRUNCATE
+ authenticated | UPDATE
+ service_role  | DELETE
+ service_role  | INSERT
+ service_role  | REFERENCES
+ service_role  | SELECT
+ service_role  | TRIGGER
+ service_role  | TRUNCATE
+ service_role  | UPDATE
+(21 rows)
+
+    grantee    | column_name | privilege_type 
+---------------+-------------+----------------
+ anon          | role        | INSERT
+ anon          | role        | REFERENCES
+ anon          | role        | SELECT
+ anon          | role        | UPDATE
+ authenticated | role        | INSERT
+ authenticated | role        | REFERENCES
+ authenticated | role        | SELECT
+ authenticated | role        | UPDATE
+(8 rows)
+
+             conname              |                                           pg_get_constraintdef                                           
+----------------------------------+----------------------------------------------------------------------------------------------------------
+ clients_pkey                     | PRIMARY KEY (id)
+ clients_user_id_fkey             | FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL
+ clients_workspace_id_fkey        | FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+ invoices_amount_cents_check      | CHECK ((amount_cents >= 0))
+ invoices_client_id_fkey          | FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL
+ invoices_pkey                    | PRIMARY KEY (id)
+ invoices_project_id_fkey         | FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL
+ invoices_status_check            | CHECK ((status = ANY (ARRAY['draft'::text, 'sent'::text, 'paid'::text, 'overdue'::text, 'void'::text])))
+ invoices_workspace_id_fkey       | FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+ invoices_workspace_id_number_key | UNIQUE (workspace_id, number)
+ projects_client_id_fkey          | FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL
+ projects_pkey                    | PRIMARY KEY (id)
+ projects_status_check            | CHECK ((status = ANY (ARRAY['active'::text, 'on_hold'::text, 'done'::text])))
+ projects_workspace_id_fkey       | FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+(14 rows)
+
+ postgres_in_storage_admin 
+---------------------------
+ f
+(1 row)
+
+                  id                  | role  
+--------------------------------------+-------
+ 77777777-7777-4777-8777-777777777777 | admin
+ 11111111-1111-4111-8111-111111111111 | user
+ 22222222-2222-4222-8222-222222222222 | user
+ 33333333-3333-4333-8333-333333333333 | user
+ 44444444-4444-4444-8444-444444444444 | user
+ 55555555-5555-4555-8555-555555555555 | user
+ 66666666-6666-4666-8666-666666666666 | user
+(7 rows)
+

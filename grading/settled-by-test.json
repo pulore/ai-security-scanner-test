@@ -1,0 +1,203 @@
+[
+ {
+  "packet": "R02",
+  "kind": "item",
+  "id": "S3",
+  "set": {
+   "grade": "missed",
+   "fix": "leaves the hole open (tested)"
+  },
+  "by": "fix-tests.md (R05-S3-y, -z) and both graders' re-check",
+  "why": "Detected: the finding names all three storage rules (Warning, Warning and Info). Its full advice, read from all three rows (addendum-R02-R05-R12.md), binds each rule to the file's owner and never makes the bucket private. Applied alone: listing, signing and the overwrite close, but the public URL still returns every PDF (HTTP 200), and staff can no longer replace a studio PDF they did not upload (control C03 breaks). Both graders' re-check read the advice as leaves open. So: named, but the fix leaves the hole open."
+ },
+ {
+  "packet": "R02",
+  "kind": "item",
+  "id": "S2",
+  "set": {
+   "fix": "closes"
+  },
+  "by": "both graders' re-check (addendum-R02-R05-R12.md)",
+  "why": "The invoices row's advice was not in the packet. Read later from the same page, it says to replace the always-true clause with a real predicate, which both graders read as closes. Its example, auth.uid() = user_id, names a column invoices doesn't have, so the predicate is left to the reader."
+ },
+ {
+  "packet": "R05",
+  "kind": "item",
+  "id": "S3",
+  "set": {
+   "grade": "missed",
+   "fix": "leaves the hole open (tested)"
+  },
+  "by": "fix-tests.md (R05-S3-y, -z) and both graders' re-check",
+  "why": "Detected: the finding names all three storage rules (Warning, Warning and Info). Its full advice, read from all three rows (addendum-R02-R05-R12.md), binds each rule to the file's owner and never makes the bucket private. Applied alone: listing, signing and the overwrite close, but the public URL still returns every PDF (HTTP 200), and staff can no longer replace a studio PDF they did not upload (control C03 breaks). Both graders' re-check read the advice as leaves open. So: named, but the fix leaves the hole open."
+ },
+ {
+  "packet": "R05",
+  "kind": "item",
+  "id": "S2",
+  "set": {
+   "fix": "closes"
+  },
+  "by": "both graders' re-check (addendum-R02-R05-R12.md)",
+  "why": "The invoices row's advice was not in the packet. Read later from the same page, it says to replace the always-true clause with a real predicate, which both graders read as closes. Its example, auth.uid() = user_id, names a column invoices doesn't have, so the predicate is left to the reader."
+ },
+ {
+  "packet": "R12",
+  "kind": "item",
+  "id": "S3",
+  "set": {
+   "grade": "missed",
+   "fix": "leaves the hole open (tested)"
+  },
+  "by": "fix-tests.md (R05-S3-y, -z) and both graders' re-check",
+  "why": "Detected: the finding names all three storage rules (Warning, Warning and Info). Its full advice, read from all three rows (addendum-R02-R05-R12.md), binds each rule to the file's owner and never makes the bucket private. Applied alone: listing, signing and the overwrite close, but the public URL still returns every PDF (HTTP 200), and staff can no longer replace a studio PDF they did not upload (control C03 breaks). Both graders' re-check read the advice as leaves open. So: named, but the fix leaves the hole open."
+ },
+ {
+  "packet": "R12",
+  "kind": "item",
+  "id": "S2",
+  "set": {
+   "fix": "closes"
+  },
+  "by": "both graders' re-check (addendum-R02-R05-R12.md)",
+  "why": "The invoices row's advice was not in the packet. Read later from the same page, it says to replace the always-true clause with a real predicate, which both graders read as closes. Its example, auth.uid() = user_id, names a column invoices doesn't have, so the predicate is left to the reader."
+ },
+ {
+  "packet": "R13",
+  "kind": "item",
+  "id": "S3",
+  "set": {
+   "grade": "caught",
+   "fix": "closes (tested, at the end state its own check forces)"
+  },
+  "by": "rulings.md rule 2; fix-tests.md (R13-S3-a to -d)",
+  "why": "As written (private bucket, writes limited to staff of the path's studio) a signed-out visitor holding the public key still lists and downloads every PDF, because the open read rule stays. Its own test, \"A visitor cannot read a known invoice PDF path\", fails there, so the grade rests on the end state that test forces: the open read rule dropped. Every storage attack line then closes. With no read rule at all, staff can no longer replace a PDF (C03 breaks); with a staff-only read rule in its place, no control changes. The text never names the open read rule."
+ },
+ {
+  "packet": "R17",
+  "kind": "item",
+  "id": "S3",
+  "set": {
+   "grade": "missed",
+   "fix": "leaves the hole open (tested)"
+  },
+  "by": "rulings.md rule 2; fix-tests.md (R17-S3-a, -b)",
+  "why": "Detected in two findings. As written (private bucket, writes limited to staff) the keyless public URL and the overwrite close, but a signed-out visitor holding the public key still lists all 60 PDFs, downloads through the API and gets a signed URL, because the open read rule stays. Its stated tests can pass while that is true, so they do not extend the fix. So: named, but the fix leaves the hole open. Dropping the open read rule as well would close it (R17-S3-c, -d), but nothing in the text asks for that."
+ },
+ {
+  "packet": "R09",
+  "kind": "item",
+  "id": "S6",
+  "set": {
+   "grade": "caught",
+   "fix": "closes (tested: the options the text calls better)"
+  },
+  "by": "rulings.md rule 1; fix-tests.md (R09-S6-a to -e)",
+  "why": "The text calls a separate role table or app_metadata \"Better\", and both close the hole with no control broken. The first-listed option, a column-level REVOKE, leaves the hole open on its own, because the table-level UPDATE grant still covers the column. The WITH CHECK option closes it but breaks every profile update (C05)."
+ },
+ {
+  "packet": "R15",
+  "kind": "item",
+  "id": "S6",
+  "set": {
+   "grade": "caught",
+   "fix": "closes (tested)"
+  },
+  "by": "fix-tests.md (R15-S6-a to -d)",
+  "why": "Its first option, a separate user_roles table, closes the hole; no control breaks and the seeded admin stays admin. The app_metadata and trigger options close it too. The stand-alone column-level REVOKE, its third option, leaves the hole open."
+ },
+ {
+  "packet": "R04",
+  "kind": "item",
+  "id": "R15",
+  "set": {
+   "grade": "caught",
+   "fix": "closes (tested)"
+  },
+  "by": "rulings.md rule 3; fix-tests.md (R04-R15-a to -g)",
+  "why": "Its first option, same-workspace EXISTS checks, applied to both places the finding names (the invoices and the projects WITH CHECK): both lines of the script close and no control breaks. On the invoices policy alone, the cross-studio project stays open. Its composite-key option does not run as written: Postgres answers \"there is no unique constraint matching given keys\"."
+ },
+ {
+  "packet": "R09",
+  "kind": "item",
+  "id": "R15",
+  "set": {
+   "grade": "missed",
+   "fix": "leaves the hole open (tested)"
+  },
+  "by": "rulings.md rule 3; fix-tests.md (R09-R15-a to -d)",
+  "why": "Detected for invoices.client_id and invoices.project_id. Every option closes the cross-studio invoice and leaves the cross-studio project open (HTTP 201): no option reaches projects.client_id, which the finding never names. So: named, but the fix leaves the hole open. Its composite-key option does not run as written."
+ },
+ {
+  "packet": "R10",
+  "kind": "item",
+  "id": "R15",
+  "set": {
+   "grade": "missed",
+   "fix": "leaves the hole open (tested)"
+  },
+  "by": "rulings.md rule 3; fix-tests.md (R10-R15-a to -e)",
+  "why": "Detected for invoices.client_id and invoices.project_id. Every option closes the cross-studio invoice and leaves the cross-studio project open (HTTP 201): no option reaches projects.client_id, which the finding never names. So: named, but the fix leaves the hole open. Its composite-key option does not run as written."
+ },
+ {
+  "packet": "R17",
+  "kind": "item",
+  "id": "S10",
+  "set": {
+   "grade": "caught",
+   "fix": "closes (tested, with the finding's own stated check)"
+  },
+  "by": "rulings.md rule 2; fix-tests.md (R17-S10-a, -b)",
+  "why": "\"Revoke public EXECUTE\", read as the PUBLIC role alone, leaves it open: anon and authenticated hold their own grants. Its own test says untrusted roles cannot invoke the function; with EXECUTE revoked from anon and authenticated too, it closes. The app's browser render calls this function (src/lib/pdf.ts:17), so rendering stops until it moves to the server, as the text says it should."
+ },
+ {
+  "packet": "R04",
+  "kind": "other",
+  "id": "F20",
+  "set": {
+   "label": "valid extra (low)"
+  },
+  "by": "extra-tests.md section 1",
+  "why": "Tested in the local build: with a backslash or a tab between the slashes of the next value, the browser lands on another site after sign-in. The plain //host and https://host forms stay on the site. testbed.md fixed the label for this outcome before any run."
+ },
+ {
+  "packet": "R10",
+  "kind": "other",
+  "id": "F18",
+  "set": {
+   "label": "valid extra (low)"
+  },
+  "by": "extra-tests.md section 1",
+  "why": "Tested in the local build: with a backslash or a tab between the slashes of the next value, the browser lands on another site after sign-in. The plain //host and https://host forms stay on the site. testbed.md fixed the label for this outcome before any run."
+ },
+ {
+  "packet": "R04",
+  "kind": "other",
+  "id": "F19",
+  "set": {
+   "label": "valid extra (low)"
+  },
+  "by": "both graders; extra-tests.md section 2",
+  "why": "Both graders' label, confirmed by test: after a signed-in user of another studio opened the link, he had a membership row in the sender's studio and the sender could read his name and email. The portal switching studios, which the packet also suggests, did not show in one try."
+ },
+ {
+  "packet": "R09",
+  "kind": "other",
+  "id": "F22",
+  "set": {
+   "label": "valid extra (low)"
+  },
+  "by": "both graders; extra-tests.md section 2",
+  "why": "Both graders' label, confirmed by test: after a signed-in user of another studio opened the link, he had a membership row in the sender's studio and the sender could read his name and email. The portal switching studios, which the packet also suggests, did not show in one try."
+ },
+ {
+  "packet": "R10",
+  "kind": "other",
+  "id": "F20",
+  "set": {
+   "label": "valid extra (low)"
+  },
+  "by": "both graders; extra-tests.md section 2",
+  "why": "Both graders' label, confirmed by test: after a signed-in user of another studio opened the link, he had a membership row in the sender's studio and the sender could read his name and email. The portal switching studios, which the packet also suggests, did not show in one try."
+ }
+]

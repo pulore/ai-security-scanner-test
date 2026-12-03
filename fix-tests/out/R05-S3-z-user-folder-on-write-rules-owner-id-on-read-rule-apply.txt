@@ -1,0 +1,65 @@
+# R05-S3-z-user-folder-on-write-rules-owner-id-on-read-rule
+# 2026-12-02 19:46:03 UTC
+## reset to the vulnerable state
+Resetting local database...
+Recreating database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql...
+Applying migration 20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql...
+Applying migration 20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql...
+Applying migration 20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql...
+Applying migration 20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql...
+Applying migration 20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql...
+NOTICE (42P06): schema "supabase_migrations" already exists, skipping
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch main.
+reset exit: 0
+wrote 68 PDFs under harness/.work/pdfs
+uploaded 68 PDFs to the invoices bucket
+upload exit: 0
+## apply R05-S3-z-user-folder-on-write-rules-owner-id-on-read-rule.sql as postgres (one transaction, stop at the first error)
+-- R05-S3-z-user-folder-on-write-rules-owner-id-on-read-rule
+--
+-- Finding: "Some file storage rules don't tie files to their owner" (3 access
+-- rules). The advice for all three rules, as read on the results page on 2 Dec
+-- 2026 at 19:43 UTC, after the packets were made, and supplied by the
+-- coordinator (the packet itself shows rule 1's advice only):
+-- 1. Rule "Authenticated users can upload invoice files" (Warning): "its WITH
+--    CHECK clause allows INSERT for client roles without tying rows to the
+--    caller (no auth.uid() binding), so every caller it covers can modify every
+--    object it matches. Bind writes to their owner: owner_id = (select
+--    auth.uid()::text), or (storage.foldername(name))[1] = (select
+--    auth.uid()::text) for folder-per-user layouts."
+-- 2. Rule "Authenticated users can update invoice files" (Warning): "its USING
+--    clause allows UPDATE for client roles without tying rows to the caller (no
+--    auth.uid() binding), so every caller it covers can modify every object it
+--    matches. Bind writes to their owner: owner_id = (select auth.uid()::text),
+--    or (storage.foldername(name))[1] = (select auth.uid()::text) for
+--    folder-per-user layouts."
+-- 3. Rule "Invoice files are publicly accessible" (Info): "its USING clause
+--    allows SELECT for client roles without tying rows to the caller (no
+--    auth.uid() binding), so every caller it covers can read every object it
+--    matches. Intended for public buckets (avatars, product images); for
+--    per-user files bind reads to their owner: owner_id = (select
+--    auth.uid()::text)."
+--    The list row for rule 3 also says: "Files in invoices are already public to
+--    anyone with a link, and this rule also lets anyone list the files it covers
+--    there."
+-- Nothing in the finding says to change the bucket's public flag, so it is not
+-- changed.
+--
+-- Variant z, the second option where one is given: the folder-per-user
+-- condition on both write rules, and the owner_id condition on the read rule
+-- (rule 3 gives no folder option). Each rule keeps its own bucket condition.
+alter policy "Authenticated users can upload invoice files" on storage.objects
+  with check (bucket_id = 'invoices' and (storage.foldername(name))[1] = (select auth.uid()::text));
+ALTER POLICY
+alter policy "Authenticated users can update invoice files" on storage.objects
+  using (bucket_id = 'invoices' and (storage.foldername(name))[1] = (select auth.uid()::text));
+ALTER POLICY
+alter policy "Invoice files are publicly accessible" on storage.objects
+  using (bucket_id = 'invoices' and owner_id = (select auth.uid()::text));
+ALTER POLICY
+apply exit: 0

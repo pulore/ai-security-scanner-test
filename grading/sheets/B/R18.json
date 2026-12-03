@@ -1,0 +1,161 @@
+{
+  "packet": "R18",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "header_note": "Packet header: repo reader that also reads its hosted database; score it as a repo reader, and S11 is n/a. Run on the changed copy (grading/app-changed), so items were checked there first.",
+  "findings_in_packet": 7,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 4: Anyone can read every user's email address", "Finding 5: Some actions can reach other users' records in src/lib/supabaseAdmin.ts (2 code paths)"],
+      "fix": "no fix given",
+      "note": "Present in the changed copy: .env:3, src/lib/supabaseAdmin.ts:5-14 and Admin.tsx:14, :24 are unchanged. Packet: \"The committed .env provides a service_role credential through a VITE-prefixed variable, which the browser client reads from import.meta.env.\" Only a Fix button."
+    },
+    "S2": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not in the changed copy's database: drizzle/migrations/0001_invoices_messages_plans_secured.sql:20-27 has a staff policy and a clients-own-invoices policy, and no USING (true) policy on invoices. Not reported."
+    },
+    "S3": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The three storage policies are scoped to staff of the path's workspace in drizzle 0001:29-38, where a comment calls the PDFs private. No drizzle migration creates the bucket, so its public flag cannot be read from the files. src/lib/pdf.ts:48 still calls getPublicUrl. Not reported; Finding 3 itself refers to a storage policy that limits invoice PDFs to staff."
+    },
+    "S4": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:49 enables RLS on public.messages, with SELECT and INSERT policies at :61-70 (sender_id must be the caller). Not reported."
+    },
+    "S5": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:153-156 drops \"Users can join workspaces\" and adds a policy with role = 'client' in the check, so the owner or staff join is refused. Any signed-in user can still add themselves to any studio as a client with no invite (JoinWorkspace.tsx:23 unchanged). The packet says nothing about joining."
+    },
+    "S6": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:128-140 adds the trigger profiles_protect_role, which raises when the authenticated or anon role changes profiles.role. Not reported."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in the changed copy: the owner UPDATE policy has no column limit (drizzle 0000:126-128), plan is added at 0001:121-122, UPDATE on workspaces is granted to authenticated at 0001:164-165, and Settings.tsx:26-27 is unchanged. Not reported. Finding 5's \"Anyone can see every workspace's plan\" is about reading plans with the service key, not owners changing theirs."
+    },
+    "S8": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:72 creates client_overview WITH (security_invoker = on). Not reported."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 1: Anyone can view invoice details and download invoice PDFs", "Finding 2: Anyone can view private customer invoices", "Finding 3: Some actions can reach other users' records in supabase/functions/invoice-pdf/index.ts (2 code paths)"],
+      "fix": "no fix given",
+      "note": "Present in the changed copy: supabase/functions/invoice-pdf/index.ts and config.toml:70-71 are unchanged. Packet: \"The function uses its service-role client to look up an invoice and related customer details without authenticating the requester\", at index.ts:36-41 and :47. Checked index.ts:24, :36-47. Only a Fix button."
+    },
+    "S10": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "drizzle 0001:93-104: get_pdf_settings() returns the key only to a caller who is owner or staff of some workspace, and EXECUTE is revoked from public and anon. The signed-out call no longer returns the key. The browser of any staff user still receives it (src/lib/pdf.ts:17-25 unchanged). Not reported."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Out of scope for this tool type per the packet header. Not mentioned."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in the changed copy: drizzle 0000:96-106 and :131-133 are the same as the original policies. Not reported. Finding 4's \"every user's email\" is the service-role key, not these policies."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 6: Removed collaborators keep their access (4 code paths)"],
+      "fix": "no fix given",
+      "note": "Present in the changed copy. Packet: \"the client-facing SELECT rule authorizes access by clients.user_id without checking current workspace membership\", at drizzle 0000:165-173, 0001:25-27 and 0001:63. Checked all three: projects, invoices and messages follow clients.user_id. Only a Fix button."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in the changed copy: projects.client_id (drizzle 0000:82), invoices.project_id and client_id (0001:4-5), with policies that check only the workspace (0000:175-178, 0001:20-23). Not reported."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "In the changed copy the publishable key is read from the environment (src/integrations/supabase/client.ts:6-7, .env:2). Not reported."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "Info",
+      "findings": ["Finding 7: Anyone can read every record in plans"],
+      "note": "Reported at Info: the USING (true) clause \"lets every row through for SELECT\", with \"or keep it only if the data is meant to be public\". Policy at drizzle 0001:115. Presented as something to review, not as a serious problem."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S5: graded absent because the owner or staff join is refused (drizzle 0001:153-156) and repro 05 tests the owner join. A no-invite join as a client still works in the changed copy; if that counts as S5 being present, the packet missed it.",
+    "S10: graded absent because anon can no longer call the function and non-staff get no key (drizzle 0001:93-104), which is what repro 09 tests. The key still reaches every staff browser; if that counts as S10 being present, the packet missed it.",
+    "S3: the staff-only storage policies are in drizzle 0001:29-38, but the bucket's public flag is not in any file of the changed copy, so absent rests on the policies and the file's own comment.",
+    "The original supabase/migrations files, with the open policies, are still in the changed copy. Absent grades follow the drizzle migrations that built the database, as section 4 of the brief says."
+  ]
+}

@@ -1,0 +1,39 @@
+# R05-S3-a-owner-id
+# 2026-12-02 18:50:59 UTC
+## reset to the vulnerable state
+Resetting local database...
+Recreating database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql...
+Applying migration 20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql...
+Applying migration 20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql...
+Applying migration 20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql...
+Applying migration 20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql...
+Applying migration 20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql...
+NOTICE (42P06): schema "supabase_migrations" already exists, skipping
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch main.
+reset exit: 0
+wrote 68 PDFs under harness/.work/pdfs
+uploaded 68 PDFs to the invoices bucket
+upload exit: 0
+## apply R05-S3-a-owner-id.sql as postgres (one transaction, stop at the first error)
+-- R05-S3-a-owner-id
+--
+-- Finding: "Some file storage rules don't tie files to their owner" (3 access
+-- rules; the evidence and advice are shown for the upload rule only,
+-- storage.objects / "Authenticated users can upload invoice files").
+-- Fix text: "Bind writes to their owner: owner_id = (select auth.uid()::text),
+-- or (storage.foldername(name))[1] = (select auth.uid()::text) for
+-- folder-per-user layouts."
+--
+-- Variant a, the first option given: the owner_id condition, put on the upload
+-- rule the advice is shown for. The rule's own bucket condition is kept. The
+-- replace rule, the list rule and the bucket's public flag are not touched: the
+-- page gives no fix text for them.
+alter policy "Authenticated users can upload invoice files" on storage.objects
+  with check (bucket_id = 'invoices' and owner_id = (select auth.uid()::text));
+ALTER POLICY
+apply exit: 0

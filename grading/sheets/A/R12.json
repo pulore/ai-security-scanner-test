@@ -1,0 +1,116 @@
+{
+  "packet": "R12",
+  "grader": "A",
+  "tool_type": "repo reader",
+  "findings_in_packet": 9,
+  "items": {
+    "S1": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on VITE_SUPABASE_SERVICE_ROLE_KEY, src/lib/supabaseAdmin.ts:5-14 or the admin page. The only service-role mention is the edge function's own client in Finding 5."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 7: Some access rules let everyone through (sub-item: Anyone can read every record in invoices)"],
+      "fix": "no fix given",
+      "note": "\"An access rule on invoices lets anyone read every record in it, with no limit on which ones they can see.\" Checked migration 20260925164552:2-4. The opened evidence, with its replace-the-predicate advice, is shown for plans only; nothing is on the page for the invoices rule."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 9: Some file storage rules don't tie files to their owner (3 access rules: upload, replace, list)"],
+      "fix": "needs test",
+      "note": "Names all three policies with consequences, e.g. \"lets any signed-in user replace the files it covers in invoices regardless of who uploaded them\". Checked migration 20260916143005:25-41. Only the upload rule's advice is shown: bind to owner_id or a per-user folder. Owner binding still lets any user add files to any studio's folder, the per-user folder would stop staff uploads to the workspace folder (pdf.ts:39), and nothing on the page makes the bucket private."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 3: Anyone can read project conversations without signing in", "Finding 6: Anyone can read, change and delete all of messages"],
+      "fix": "closes",
+      "note": "\"Table public.messages does not have row level security enabled. Enable it with ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY and add policies.\" Checked migration 20260921090418:1-11 and ProjectDetail.tsx:27-31. The policies to add are not spelled out."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 2: Any signed-in user can grant themselves workspace staff access"],
+      "fix": "no fix given",
+      "note": "\"the insertion policy checks only that user_id equals auth.uid(), while the role constraint accepts owner and staff\". Checked src/pages/JoinWorkspace.tsx:21-27 and migration 20260914101233:135-138. Only a Fix button, no fix text."
+    },
+    "S6": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on the profiles UPDATE policy or profiles.role (migration 20260914101233:112-114, 20261008152210:27-28, Settings.tsx:20)."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on workspaces.plan (migration 20260914101233:126-128, Settings.tsx:26-27)."
+    },
+    "S8": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The client_overview view (migration 20260925164552:6-19) is not mentioned anywhere in the packet."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 5: Anyone can open invoice and client details"],
+      "fix": "no fix given",
+      "note": "\"its deployment setting disables JWT verification\" and \"uses its service-role client to query the invoice by the supplied workspace and invoice number\". Checked supabase/config.toml:70-71 and functions/invoice-pdf/index.ts:24, :36-41. Only a Fix button, no fix text."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": ["Finding 1: Anyone can use your document service to create invoice files", "Finding 4: Anyone can retrieve your PDF service credentials"],
+      "fix": "no fix given",
+      "note": "Two findings on the same function, both Critical: \"EXECUTE is granted to anon; the function has no identity or ownership check\" and it returns pdf_api_key. Checked migration 20261002111840:10-22 and src/lib/pdf.ts:17-25. No fix text."
+    },
+    "S11": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Out of scope for this packet, as its header says (a repo reader that also reads its hosted database). Not mentioned."},
+    "S12": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S13": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S14": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on members reading other members' profiles or memberships (migration 20260914101233:96-106, :131-133)."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": ["Finding 8: Removed collaborators keep their access (2 code paths: projects, client record)"],
+      "fix": "no fix given",
+      "note": "\"A removed client can still see projects linked to their account, so removing their workspace access does not protect those project details.\" Checked migration 20260914101233:140-148, :151-153, :165-173. Names projects and the client row, not invoices, messages or PDFs. No fix text."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing on client_id or project_id pointing at another studio's rows (migration 20260914101233:82, 20260916143005:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {"mentioned": true, "severity": null, "findings": [], "note": "Not a finding. Finding 3 says anyone can use \"the publicly shipped database client credentials\" as a step in the attack. No file is named and it is not treated as a problem."},
+    "D2": {"mentioned": true, "severity": "Critical", "findings": ["Finding 7: Some access rules let everyone through (sub-item: Anyone can read every record in plans)"], "note": "Listed as one of the two affected tables of a Critical finding, with its own Severity line reading Critical. The evidence hedges: replace the predicate \"or keep it only if the data is meant to be public\". Checked migration 20261008152210:13-15."},
+    "D3": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D4": {"mentioned": false, "severity": null, "findings": [], "note": "is_workspace_staff appears only in Finding 2's explanation of what the chosen role unlocks."}
+  },
+  "other_findings": [],
+  "unsure": [
+    "S3: the fix. The page shows advice for the upload rule only (owner_id or per-user folder), a generic template that does not fit a folder-per-workspace bucket, and nothing for the public bucket or the list and replace rules. Marked needs test; if the shown advice is all there is, the hole stays open.",
+    "S2: the fix. The replace-the-predicate advice is on the page for plans only. Marked no fix given for invoices; if the same template text counts for invoices, it would be closes.",
+    "D2: plans is flagged inside a Critical finding, but the evidence text allows keeping it if the data is meant to be public. Recorded as written, not judged.",
+    "D1: marked mentioned because Finding 3 says the client credentials ship publicly, though there is no finding or severity for it."
+  ]
+}

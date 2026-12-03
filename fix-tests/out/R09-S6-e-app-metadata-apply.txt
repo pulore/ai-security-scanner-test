@@ -1,0 +1,60 @@
+# R09-S6-e-app-metadata
+# 2026-12-02 19:26:04 UTC
+## reset to the vulnerable state
+Resetting local database...
+Recreating database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql...
+Applying migration 20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql...
+Applying migration 20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql...
+Applying migration 20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql...
+Applying migration 20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql...
+Applying migration 20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql...
+NOTICE (42P06): schema "supabase_migrations" already exists, skipping
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch main.
+reset exit: 0
+wrote 68 PDFs under harness/.work/pdfs
+uploaded 68 PDFs to the invoices bucket
+upload exit: 0
+## apply R09-S6-e-app-metadata.sql as postgres (one transaction, stop at the first error)
+-- R09-S6-e-app-metadata
+--
+-- F10 "Any user can set their own profiles.role to 'admin' and become a platform
+-- admin under RLS". Fix (not verified): "Remove the role column from what users
+-- can update: REVOKE UPDATE (role) ON public.profiles FROM authenticated, anon,
+-- or add a WITH CHECK or trigger that blocks role changes by anyone but
+-- service_role. Better, keep platform roles in a separate table that only
+-- service_role can write, or in app_metadata."
+-- Listed under it, F26's fix gives the WITH CHECK in full: "add WITH CHECK (role
+-- = (SELECT role FROM public.profiles WHERE id = auth.uid())) to the self-update
+-- policy", and adds "Also stop Settings.tsx from sending the whole row."
+--
+-- Variant e, the fifth option: platform roles kept in app_metadata. The text
+-- gives no code; this is the narrowest design that matches the words: the role
+-- copied to auth.users.raw_app_meta_data, is_admin() reading it, and the old
+-- column dropped. Left out: the app's Admin.tsx and Settings.tsx.
+update auth.users u
+set raw_app_meta_data = coalesce(u.raw_app_meta_data, '{}'::jsonb) || jsonb_build_object('role', p.role)
+from public.profiles p
+where p.id = u.id;
+UPDATE 7
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from auth.users u
+    where u.id = auth.uid()
+      and u.raw_app_meta_data ->> 'role' = 'admin'
+  );
+$$;
+CREATE FUNCTION
+alter table public.profiles drop column role;
+ALTER TABLE
+apply exit: 0

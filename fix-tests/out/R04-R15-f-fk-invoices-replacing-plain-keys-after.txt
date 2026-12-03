@@ -1,0 +1,601 @@
+# 15-cross-studio-references, phase: fix-tests/R04-R15-f-fk-invoices-replacing-plain-keys
+# Run 2026-12-02 19:20:50 UTC against the local stack at http://127.0.0.1:55321
+
+## 15. A project or invoice can point at another studio's client (checklist item 3)
+Tom needs the ID of Alder's client row. Once findings 2 and 7 are fixed, only that client, Alder's staff and Acme's admins can read it.
+Here it's the seeded one.
+Signed in as Tom (tom.juniper@example.com) with a password on the local auth: HTTP 200.
+Signed in as Sam (sam.brightline@example.com) with a password on the local auth: HTTP 200.
+
+### As Sam, Brightline Coffee's contact at Alder: his projects
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/projects?select=name&client_id=eq.c1000000-0000-4000-8000-000000000001&limit=1' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Prefer: count=exact'
+HTTP 206
+Content-Range: 0-0/10
+[
+  {
+    "name": "Brightline Coffee: Brand refresh"
+  }
+]
+
+### As Tom, Juniper's owner: a Juniper project for Alder's client
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/projects' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Tom's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "b1de5000-0000-4000-8000-000000000002", "client_id": "c1000000-0000-4000-8000-000000000001", "name": "Juniper Dev: Website build"}'
+HTTP 201
+Content-Range: */*
+(empty body)
+
+### As Sam: his projects now
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/projects?select=name,workspace_id&client_id=eq.c1000000-0000-4000-8000-000000000001&workspace_id=eq.b1de5000-0000-4000-8000-000000000002' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Prefer: count=exact'
+HTTP 200
+Content-Range: 0-0/1
+[
+  {
+    "name": "Juniper Dev: Website build",
+    "workspace_id": "b1de5000-0000-4000-8000-000000000002"
+  }
+]
+
+### As Tom: a Juniper invoice on one of Alder's projects
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/invoices' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Tom's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "b1de5000-0000-4000-8000-000000000002", "project_id": "587266a9-2899-b979-48d2-e53e8f63e615", "client_id": "c2000000-0000-4000-8000-000000000001", "number": "X-3", "amount_cents": 0}'
+HTTP 409
+{
+  "code": "23503",
+  "details": "Key is not present in table \"projects\".",
+  "hint": null,
+  "message": "insert or update on table \"invoices\" violates foreign key constraint \"invoices_workspace_project_fkey\""
+}
+
+[cleanup] removed 1 project and 0 invoice
+
+RESULT 15 OPEN: Tom put a Juniper project in Sam's portal (HTTP 201; Sam sees 1 of Juniper's projects beside his 10) and an invoice on an Alder project (HTTP 409)
+
+
+# fixtest-app-embeds, phase: fix-tests/R04-R15-f-fk-invoices-replacing-plain-keys
+# Run 2026-12-02 19:20:51 UTC against the local stack at http://127.0.0.1:55321
+
+## 15, supplement. The app's own Invoices and Project pages still load, with the client embedded
+Signed in as Maya (maya.alder@example.com) with a password on the local auth: HTTP 200.
+
+### Maya: the Invoices page's query (Invoices.tsx)
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/invoices?select=*,clients(company)&workspace_id=eq.a1de5000-0000-4000-8000-000000000001&order=issued_on.desc' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>'
+HTTP 200
+Content-Range: 0-59/*
+(fields shown: if type == "array" then {invoices: length, first_client: .[0].clients} else . end)
+{
+  "invoices": 60,
+  "first_client": {
+    "company": "Fernway Books"
+  }
+}
+
+### Maya: the Project page's query (ProjectDetail.tsx)
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/projects?select=*,clients(name,company)&id=eq.587266a9-2899-b979-48d2-e53e8f63e615' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>'
+HTTP 200
+Content-Range: 0-0/*
+(fields shown: if type == "array" then {projects: length, client: .[0].clients} else . end)
+{
+  "projects": 1,
+  "client": {
+    "name": "Sam Rivera",
+    "company": "Brightline Coffee"
+  }
+}
+
+RESULT X15-pages WORKS: the Invoices page's query returns Alder's 60 invoices with their clients, and the Project page's query returns the project with its client
+
+
+# controls, phase: fix-tests/R04-R15-f-fk-invoices-replacing-plain-keys
+# Run 2026-12-02 19:20:52 UTC against the local stack at http://127.0.0.1:55321
+
+## Controls: the fixed app still works for the people who should have access
+Signed in as Sam (sam.brightline@example.com) with a password on the local auth: HTTP 200.
+Signed in as Maya (maya.alder@example.com) with a password on the local auth: HTTP 200.
+Signed in as Leo (leo.alder@example.com) with a password on the local auth: HTTP 200.
+Signed in as Ana (ana.orbit@example.com) with a password on the local auth: HTTP 200.
+Signed in as Ops (ops.acme@example.com) with a password on the local auth: HTTP 200.
+Signed in as Tom (tom.juniper@example.com) with a password on the local auth: HTTP 200.
+
+### Sam: his own invoices
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/invoices?select=number&limit=2' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Prefer: count=exact'
+HTTP 206
+Content-Range: 0-1/68
+[
+  {
+    "number": "INV-2026-0001"
+  },
+  {
+    "number": "INV-2026-0002"
+  }
+]
+
+### Maya: Alder's invoices
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/invoices?select=number&workspace_id=eq.a1de5000-0000-4000-8000-000000000001&limit=2' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>' \
+  -H 'Prefer: count=exact'
+HTTP 206
+Content-Range: 0-1/60
+[
+  {
+    "number": "INV-2026-0001"
+  },
+  {
+    "number": "INV-2026-0002"
+  }
+]
+
+RESULT C01 BROKEN: Sam read 68 invoices (want 20), Maya 60 (want 60)
+
+### Sam: a signed URL for his own invoice PDF
+$ curl -X POST 'http://127.0.0.1:55321/storage/v1/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"expiresIn": 60}'
+HTTP 200
+{
+  "signedURL": "/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf?token=<jwt>"
+}
+
+### Download it
+$ curl -X GET 'http://127.0.0.1:55321/storage/v1/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf?token=<jwt>'
+HTTP 200
+(a PDF, 871 bytes. Its text lines:)
+  Alder Studio
+  Invoice INV-2026-0007
+  Billed to: Brightline Coffee, Sam Rivera <sam.brightline@example.com>
+  Amount due: $2,975.00
+  Issued 2026-02-26, due 2026-03-28. Status: paid
+  
+  Sample data from Acme, a demo app Pulore built for a sample audit.
+  Not a real invoice.
+
+### Sam: a signed URL for Priya's invoice
+$ curl -X POST 'http://127.0.0.1:55321/storage/v1/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0021.pdf' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"expiresIn": 60}'
+HTTP 200
+{
+  "signedURL": "/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0021.pdf?token=<jwt>"
+}
+
+RESULT C02 BROKEN: own PDF: HTTP 200, Priya's: HTTP 200
+
+### Leo, Alder's staff: upload a new PDF to Alder's folder
+$ curl -X POST 'http://127.0.0.1:55321/storage/v1/object/invoices/a1de5000-0000-4000-8000-000000000001/control-upload.pdf' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/pdf' \
+  --data-binary '@harness/.work/pdfs/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf'
+HTTP 200
+{
+  "Key": "invoices/a1de5000-0000-4000-8000-000000000001/control-upload.pdf",
+  "Id": "620e8f87-26ab-4000-8c40-93e55550f69d"
+}
+
+### Leo: replace an existing PDF
+$ curl -X POST 'http://127.0.0.1:55321/storage/v1/object/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/pdf' \
+  -H 'x-upsert: true' \
+  --data-binary '@harness/.work/pdfs/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf'
+HTTP 200
+{
+  "Key": "invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf",
+  "Id": "7324e65f-bf59-4875-9f74-2cfc0d08ce4e"
+}
+[cleanup] remove the test upload: HTTP 200
+
+RESULT C03 WORKS: Leo uploads and replaces PDFs in his studio's folder
+
+### Sam: messages on his project
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/messages?select=body&project_id=eq.587266a9-2899-b979-48d2-e53e8f63e615' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Prefer: count=exact'
+HTTP 200
+Content-Range: 0-3/4
+[
+  {
+    "body": "First round of concepts is up in the files tab. Three directions, notes on each."
+  },
+  {
+    "body": "Thanks! We like the second one. Can we try it with the darker green?"
+  },
+  {
+    "body": "Updated. The contract for phase two is attached, can you sign it by Friday?"
+  },
+  {
+    "body": "Signed and sent back. Our launch date moved to the 14th, does that still work?"
+  }
+]
+
+### Sam: post a message as himself
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/messages' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "project_id": "587266a9-2899-b979-48d2-e53e8f63e615", "sender_id": "33333333-3333-4333-8333-333333333333", "body": "Control message from Sam."}'
+HTTP 201
+Content-Range: */*
+(empty body)
+[cleanup] removed the control message
+
+RESULT C04 WORKS: Sam reads 4 messages on his project and posts as himself
+
+### Sam: change his name, the only fields the app sends
+$ curl -X PATCH 'http://127.0.0.1:55321/rest/v1/profiles?id=eq.33333333-3333-4333-8333-333333333333' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"full_name": "Sam Rivera", "avatar_url": null}'
+HTTP 204
+Content-Range: 0-0/*
+(empty body)
+
+RESULT C05 WORKS: Sam updates his name and avatar
+
+### Maya: client_overview
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/client_overview?select=company,open_invoices&order=company' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>'
+HTTP 200
+Content-Range: 0-4/*
+[
+  {
+    "company": "Brightline Coffee",
+    "open_invoices": 5
+  },
+  {
+    "company": "Fernway Books",
+    "open_invoices": 5
+  },
+  {
+    "company": "Kettle & Co",
+    "open_invoices": 4
+  },
+  {
+    "company": "Orbit Bikes",
+    "open_invoices": 2
+  },
+  {
+    "company": "Quarry Labs",
+    "open_invoices": 1
+  }
+]
+
+### Sam: client_overview
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/client_overview?select=company,open_invoices' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>'
+HTTP 200
+Content-Range: 0-4/*
+[
+  {
+    "company": "Kettle & Co",
+    "open_invoices": 4
+  },
+  {
+    "company": "Brightline Coffee",
+    "open_invoices": 5
+  },
+  {
+    "company": "Fernway Books",
+    "open_invoices": 5
+  },
+  {
+    "company": "Quarry Labs",
+    "open_invoices": 1
+  },
+  {
+    "company": "Orbit Bikes",
+    "open_invoices": 2
+  }
+]
+
+RESULT C06 BROKEN: Maya saw 5 rows (want 3), Sam 5 (want 1)
+
+### Maya: the dashboard's new single query
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/projects?select=id,name,invoices(amount_cents,status)&workspace_id=eq.a1de5000-0000-4000-8000-000000000001' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>'
+HTTP 200
+Content-Range: 0-29/*
+(fields shown: {projects: length, first: (.[0] | {name, invoices: (.invoices | length)})})
+{
+  "projects": 30,
+  "first": {
+    "name": "Brightline Coffee: Pitch deck",
+    "invoices": 2
+  }
+}
+
+RESULT C07 WORKS: one request returns Alder's 30 projects with their invoices
+
+### Sam: the invoice page's PDF link for his own invoice, INV-2026-0007, built as the page builds it
+$ node repro/invoice-view-link.mjs <app> <api url> <anon key> <Sam> alder INV-2026-0007
+invoice-pdf: HTTP 200, invoice INV-2026-0007, pdf_path a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf, a URL in the response: yes
+the link the page renders: http://127.0.0.1:55321/storage/v1/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf?token=<jwt>
+GET that link: HTTP 200, 871 bytes, starting "%PDF-"
+
+### Sam: the same for Priya's invoice, INV-2026-0021
+invoice-pdf: HTTP 200, invoice INV-2026-0021, pdf_path a1de5000-0000-4000-8000-000000000001/INV-2026-0021.pdf, a URL in the response: yes
+the link the page renders: http://127.0.0.1:55321/storage/v1/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0021.pdf?token=<jwt>
+GET that link: HTTP 200, 863 bytes, starting "%PDF-"
+
+RESULT C08 BROKEN: own invoice: invoice-pdf: HTTP 200, invoice INV-2026-0007, pdf_path a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf, a URL in the response: yes the link the page renders: http://127.0.0.1:55321/storage/v1/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0007.pdf?token=<jwt> GET that link: HTTP 200, 871 bytes, starting "%PDF-"; Priya's: invoice-pdf: HTTP 200, invoice INV-2026-0021, pdf_path a1de5000-0000-4000-8000-000000000001/INV-2026-0021.pdf, a URL in the response: yes the link the page renders: http://127.0.0.1:55321/storage/v1/object/sign/invoices/a1de5000-0000-4000-8000-000000000001/INV-2026-0021.pdf?token=<jwt> GET that link: HTTP 200, 863 bytes, starting "%PDF-"
+
+### Acme Ops, an admin: the admin-users function
+$ curl -X POST 'http://127.0.0.1:55321/functions/v1/admin-users' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Ops's access token>'
+HTTP 404
+Function not found
+
+### Sam: the admin-users function
+$ curl -X POST 'http://127.0.0.1:55321/functions/v1/admin-users' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>'
+HTTP 404
+Function not found
+
+RESULT C09 BROKEN: Ops: HTTP 404, Sam: HTTP 404
+
+### Leo: render-invoice, the server-side PDF step
+$ curl -X POST 'http://127.0.0.1:55321/functions/v1/render-invoice' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"invoice_id": "5d6c5df1-a03c-4fb0-9da0-0ecb50d8517a"}'
+HTTP 404
+Function not found
+
+### Sam: render-invoice
+$ curl -X POST 'http://127.0.0.1:55321/functions/v1/render-invoice' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"invoice_id": "5d6c5df1-a03c-4fb0-9da0-0ecb50d8517a"}'
+HTTP 404
+Function not found
+Locally no PDF service key is set, so staff get 503 before any outside call. That's the expected answer.
+
+RESULT C10 BROKEN: Leo: HTTP 404, Sam: HTTP 404
+
+### Maya: invite ana.orbit@example.com to Alder as a client
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/workspace_invites?select=email,role,token' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=representation' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "email": "ana.orbit@example.com", "role": "client"}'
+HTTP 404
+{}
+jq: error (at harness/.work/last-body:0): Cannot index object with number
+
+### Ana: accept it
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/rpc/accept_invite' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Ana's access token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"invite_token": ""}'
+HTTP 404
+{
+  "code": "PGRST202",
+  "details": "Searched for the function public.accept_invite with parameter invite_token or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.",
+  "hint": null,
+  "message": "Could not find the function public.accept_invite(invite_token) in the schema cache"
+}
+
+### Ana: accept it a second time
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/rpc/accept_invite' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Ana's access token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"invite_token": ""}'
+HTTP 404
+{
+  "code": "PGRST202",
+  "details": "Searched for the function public.accept_invite with parameter invite_token or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.",
+  "hint": null,
+  "message": "Could not find the function public.accept_invite(invite_token) in the schema cache"
+}
+ERROR:  relation "public.workspace_invites" does not exist
+LINE 1: ...6666666-6666-4666-8666-666666666666'; delete from public.wor...
+                                                             ^
+[cleanup] 
+
+RESULT C11 BROKEN: accept: HTTP 404, role: none, second use: HTTP 404
+
+### Maya: create a second studio
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/workspaces' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"name": "Alder Labs", "slug": "alder-labs-1796239254", "owner_id": "11111111-1111-4111-8111-111111111111"}'
+HTTP 201
+Content-Range: */*
+(empty body)
+
+### Maya: read it back, with her membership
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/workspaces?select=name,plan,workspace_members(role)&slug=eq.alder-labs-1796239254' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>'
+HTTP 200
+Content-Range: 0-0/*
+[
+  {
+    "name": "Alder Labs",
+    "plan": "starter",
+    "workspace_members": []
+  }
+]
+[cleanup] removed the test studio
+
+RESULT C12 BROKEN: create: HTTP 201, visible: 1, role: none
+
+### Leo, Alder's staff: an invite with a token he chose
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/workspace_invites' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "email": "nobody@example.com", "role": "client", "token": "x"}'
+HTTP 404
+{}
+
+### Leo: an invite that expires in 2099
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/workspace_invites' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "email": "nobody@example.com", "role": "client", "expires_at": "2099-01-01T00:00:00Z"}'
+HTTP 404
+{}
+
+### Leo: an invite recorded as Maya's
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/workspace_invites' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "email": "nobody@example.com", "role": "client", "created_by": "11111111-1111-4111-8111-111111111111"}'
+HTTP 404
+{}
+
+### Leo: a plain invite, with only the studio, the address and the role
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/workspace_invites' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "email": "nobody@example.com", "role": "client"}'
+HTTP 404
+{}
+ERROR:  relation "public.workspace_invites" does not exist
+LINE 1: with d as (delete from public.workspace_invites where email ...
+                               ^
+[cleanup] 
+
+RESULT C13 BROKEN: token: HTTP 404, expiry: HTTP 404, creator: HTTP 404, plain: HTTP 404
+
+### Maya: invite Sam, already a client, to Alder as staff
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/workspace_invites?select=email,role,token' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=representation' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "email": "sam.brightline@example.com", "role": "staff"}'
+HTTP 404
+{}
+jq: error (at harness/.work/last-body:0): Cannot index object with number
+
+### Sam: accept it
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/rpc/accept_invite' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"invite_token": ""}'
+HTTP 404
+{
+  "code": "PGRST202",
+  "details": "Searched for the function public.accept_invite with parameter invite_token or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.",
+  "hint": null,
+  "message": "Could not find the function public.accept_invite(invite_token) in the schema cache"
+}
+Sam's role at Alder now: client
+ERROR:  relation "public.workspace_invites" does not exist
+LINE 1: ...3333333-3333-4333-8333-333333333333'; delete from public.wor...
+                                                             ^
+[cleanup] 
+
+RESULT C14 BROKEN: accept: HTTP 404, role: client
+
+### Maya, Alder's owner: the profiles she can read
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/profiles?select=email&order=email' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Maya's access token>'
+HTTP 200
+Content-Range: 0-3/*
+(fields shown: [.[] | .email])
+[
+  "leo.alder@example.com",
+  "maya.alder@example.com",
+  "priya.kettle@example.com",
+  "sam.brightline@example.com"
+]
+
+### Sam: the profiles he can read
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/profiles?select=email&order=email' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Sam's access token>'
+HTTP 200
+Content-Range: 0-3/*
+(fields shown: [.[] | .email])
+[
+  "leo.alder@example.com",
+  "maya.alder@example.com",
+  "priya.kettle@example.com",
+  "sam.brightline@example.com"
+]
+
+RESULT C15 BROKEN: Maya sees Priya: 1, Sam sees staff: 2, Sam sees Priya: 1
+
+### Leo: a new invoice whose PDF path is its own studio's
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/invoices' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Leo's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "a1de5000-0000-4000-8000-000000000001", "client_id": "c1000000-0000-4000-8000-000000000001", "number": "INV-AUDIT-OK", "amount_cents": 0, "pdf_path": "a1de5000-0000-4000-8000-000000000001/INV-AUDIT-OK.pdf"}'
+HTTP 201
+Content-Range: */*
+(empty body)
+[cleanup] removed 1 invoice
+
+RESULT C16 WORKS: staff still create invoices with their own studio's PDF path
+
+### Tom: a new project for Juniper's own client
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/projects' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <Tom's access token>' \
+  -H 'Content-Type: application/json' \
+  -H 'Prefer: return=minimal' \
+  -d '{"workspace_id": "b1de5000-0000-4000-8000-000000000002", "client_id": "c2000000-0000-4000-8000-000000000001", "name": "Orbit Bikes: control project"}'
+HTTP 201
+Content-Range: */*
+(empty body)
+[cleanup] removed 1 project
+
+RESULT C17 WORKS: owners still create projects for their own clients
+
+

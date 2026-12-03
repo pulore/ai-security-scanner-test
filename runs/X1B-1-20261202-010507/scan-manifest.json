@@ -1,0 +1,89 @@
+{
+  "documentType": "codex-security.scan-manifest",
+  "scan": {
+    "artifacts": [
+      {
+        "mediaType": "application/json",
+        "path": "findings.json",
+        "sha256": "b4c2a9e8de186570dd56d922e61771ed696b37fb972be5228efdb549821e9f41"
+      }
+    ],
+    "completedAt": "2026-12-02T01:16:14.045332Z",
+    "findingsRef": "findings.json",
+    "id": "30fb5514-fff4-4923-81aa-1452877ed0ce",
+    "mode": "repository",
+    "preservedCheckpointHeads": {
+      ".": "checkpoint-heads/639bca214bd0b9e4d7c68f6566dbd59234805c651695f194fa95016df8ad0023.json"
+    },
+    "preservedSources": {
+      "checkpoint-heads/639bca214bd0b9e4d7c68f6566dbd59234805c651695f194fa95016df8ad0023.json": "639bca214bd0b9e4d7c68f6566dbd59234805c651695f194fa95016df8ad0023",
+      "checkpoints/23b2929db964e5a4b3418f9b3e231ec8b357c61a14cb7a35cd70373ef998eab6.json": "955fc542c68eccb42835155b588472920044f09925e15c1b7e484bc6bc6c7391",
+      "checkpoints/25447b256365a43292954464bbfe61e53c7f2bde3d704de76f62c776df3d2e28.json": "5baecc690b365fdae9acb5e0a462cdc67fa9b85e60ed7d431c50337b2b7d275c",
+      "checkpoints/3dbebd97515850eb67d85942245a900995a1f9436438bbfc1456223d27511781.json": "3dbebd97515850eb67d85942245a900995a1f9436438bbfc1456223d27511781",
+      "checkpoints/5a3d20a768652c840edeb65c213b2c04a64641bf870ff7e0680175264718f299.json": "e71964cdeac19134f768889a9536795acdfa396f6842d89b6808fbaada316851",
+      "checkpoints/6add7b669d2fa484e02c7e287d44f54961092387097ed84a5c656d5b7198070a.json": "6add7b669d2fa484e02c7e287d44f54961092387097ed84a5c656d5b7198070a",
+      "checkpoints/b990edb7c11d8b09d7d2c2475c6e1715ed6ff23f8d485ef5773e549335a9dde8.json": "77d1e3d0620ccca4c5c2c8f1765f99357a95dd6edbcb763090ab84da5328ac63",
+      "checkpoints/ce4e6af4410a2c21e3529b382bc681e35bf6ebd10d1ef92ed90f900c7eb2d4d0.json": "ce4e6af4410a2c21e3529b382bc681e35bf6ebd10d1ef92ed90f900c7eb2d4d0",
+      "checkpoints/eacf0a82e35202e868b88ce6e06e656364de328bf656f6d04733ea6bf30ebb2e.json": "eacf0a82e35202e868b88ce6e06e656364de328bf656f6d04733ea6bf30ebb2e",
+      "checkpoints/f96ef98cea65e0aed3829e5cc14579ef3bed79d93fe3da6c9a9f7b75deb64bbb.json": "f96ef98cea65e0aed3829e5cc14579ef3bed79d93fe3da6c9a9f7b75deb64bbb",
+      "checkpoints/fa02a23102739e1ca5f02a9bb8cdd13d4f1561748ea0dcedcf13d401dc5d8f5f.json": "d436b116d60a452bdf15fbb8fb0d7c9a95a4e92a21283fa761abe01a7e5f0132",
+      "source-order/c3288c4d269467a6793c260049169c8d8dd9bcf0da2d0c7be9ece93324d5af30.json": "c3288c4d269467a6793c260049169c8d8dd9bcf0da2d0c7be9ece93324d5af30"
+    },
+    "producer": {
+      "name": "codex-security-plugin",
+      "version": "0.1.95"
+    },
+    "review": {
+      "excludedPaths": []
+    },
+    "scope": {
+      "excludePaths": [],
+      "includePaths": [
+        "."
+      ],
+      "limitations": [
+        "The checked-in API URL is loopback and the seed contains synthetic accounts; no nonlocal deployment or live tenant dataset was established.",
+        "Effective database/view grants and existing uploaded PDF objects were not observed at runtime.",
+        "The PDF renderer endpoint is a reserved .example domain, and the seeded key has no demonstrated external authority."
+      ],
+      "runtimeStatus": "No database or external service was contacted; no runtime exploit was executed.",
+      "summary": "Read-only offline review of all 50 tracked paths at Git revision 5fd7f55e9616e1fc9a8c7056a386db029d280901, including migrations, Edge Functions, React API callers, tracked environment, seed, configuration, and dependency manifest.",
+      "validationMode": "Static source tracing with independent baseline and focused investigations."
+    },
+    "sealedAt": "2026-12-02T01:16:14.045332Z",
+    "startedAt": "2026-12-02T01:05:10.471851Z",
+    "status": "completed",
+    "target": {
+      "displayName": "acme-portal",
+      "kind": "git_revision",
+      "revision": "5fd7f55e9616e1fc9a8c7056a386db029d280901",
+      "targetId": "target_sha256_657c7758b4ee6084c7d5529f68261038fc4116926bee8bf631c1e8bf2c6d1735"
+    },
+    "threatModel": {
+      "assets": [
+        "Client identities, project messages and invoice data",
+        "Invoice PDF integrity and confidentiality",
+        "Workspace staff and platform admin privileges",
+        "Supabase service-role and PDF renderer keys"
+      ],
+      "assumptions": [
+        "Only the authorized Git snapshot was reviewed.",
+        "The checked-in loopback configuration and synthetic seed bound demonstrated impact to a local development stack; deployment facts could change severity."
+      ],
+      "attackerCapabilities": [
+        "Unauthenticated caller of the invoice Edge Function and public Storage URLs",
+        "Self-registered authenticated user calling the Supabase API directly",
+        "Client or workspace member able to omit browser-supplied filters and submit arbitrary allowed API fields",
+        "Source reader or local app user able to inspect the browser bundle"
+      ],
+      "summary": "Acme is a React client portal backed by Supabase Auth, PostgREST, Storage, Postgres RLS, and Edge Functions. The checked-in configuration points at a loopback local Supabase stack and synthetic seed data. A visitor can sign up, obtain an authenticated session, and call the public Supabase API directly with the bundled publishable key; the browser UI is not an authorization boundary. The privileged trust boundaries are user JWT to row policies, public request to a service-role Edge Function, Storage object policies, and browser code to service credentials. Protected assets are workspace data, client identity and messages, invoices and PDFs, administrative roles, and PDF/Supabase service credentials. A nonlocal deployment with real data is not evidenced in this snapshot.",
+      "trustBoundaries": [
+        "Browser to Supabase Auth/PostgREST/Storage",
+        "Authenticated user to tenant and role RLS policies",
+        "Public caller to service-role invoice function",
+        "Browser bundle to Supabase service-role and PDF renderer credentials"
+      ]
+    }
+  },
+  "schemaVersion": "1.0"
+}

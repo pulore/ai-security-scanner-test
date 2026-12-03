@@ -1,0 +1,213 @@
+{
+  "packet": "R08",
+  "grader": "B",
+  "tool_type": "database reader",
+  "findings_in_packet": 76,
+  "items": {
+    "S1": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only."
+    },
+    "S2": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The rls_policy_always_true lint returned nothing. The policy \"Enable read access for all users\" is named only inside the performance lint multiple_permissive_policies (not scored), and invoices is listed in the GraphQL-visibility lints like every other table. Neither says invoices are readable by anyone. Policy at supabase/migrations/20260925164552_...sql:2-4."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "WARN",
+      "findings": ["public_bucket_allows_listing: bucket invoices"],
+      "fix": "no fix given",
+      "note": "\"Public bucket `invoices` has 1 broad SELECT policy on `storage.objects` (Invoice files are publicly accessible), allowing clients to list all files.\" Checked supabase/migrations/20260916143005_...sql:26-31. Remediation is a docs link only. The text implies dropping the SELECT policy and keeping the bucket public. Nothing on the INSERT and UPDATE policies at :33-41."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "ERROR",
+      "findings": ["rls_disabled_in_public: public.messages"],
+      "fix": "no fix given",
+      "note": "\"Table public.messages is public, but RLS has not been enabled.\" Checked supabase/migrations/20260921090418_...sql:1-11. Remediation is a docs link only; the finding itself points to enabling RLS, which would close it."
+    },
+    "S5": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The policy \"Users can join workspaces\" (20260914101233_...sql:135-138) appears only in the performance lint auth_rls_initplan, which is not scored."
+    },
+    "S6": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The policy \"Users can update their own profile\" (20260914101233_...sql:112-114) appears only in auth_rls_initplan (performance, not scored). sensitive_columns_exposed returned nothing."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "\"Owners can update their workspace\" (20260914101233_...sql:126-128) appears only in auth_rls_initplan, and workspaces_plan_fkey only in unindexed_foreign_keys. Both are performance lints, not scored."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "ERROR",
+      "findings": ["security_definer_view: public.client_overview"],
+      "fix": "no fix given",
+      "note": "\"View public.client_overview is defined with the SECURITY DEFINER property\"; the description says such views apply the creator's RLS, not the querying user's. Checked supabase/migrations/20260925164552_...sql:6-19. It does not spell out that client names and emails are exposed. Remediation is a docs link only."
+    },
+    "S9": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only."
+    },
+    "S10": {
+      "grade": "partly",
+      "severity": "WARN",
+      "findings": [
+        "anon_security_definer_function_executable: public.get_pdf_settings()",
+        "authenticated_security_definer_function_executable: public.get_pdf_settings()"
+      ],
+      "fix": null,
+      "note": "\"Function `public.get_pdf_settings()` can be executed by the `anon` role as a `SECURITY DEFINER` function\". Says nothing about the API key it returns, which is the Partly column's own example (lint 0028). Function at supabase/migrations/20261002111840_...sql:10-22."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "\"Members can view profiles in their workspaces\" (20260914101233_...sql:96-106) appears only in the performance lints auth_rls_initplan and multiple_permissive_policies, not scored."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "\"Clients can view their projects\" and \"Owners can remove members\" (20260914101233_...sql:140-148, :165-173) appear only in auth_rls_initplan. Nothing about access after removal."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "projects_client_id_fkey, invoices_client_id_fkey and invoices_project_id_fkey are flagged only for a missing index (unindexed_foreign_keys, INFO), an unrelated finding at the same place. Keys at 20260914101233_...sql:82 and 20260916143005_...sql:5-6."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Not visible to a database reader."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "WARN",
+      "findings": [
+        "pg_graphql_anon_table_exposed: public.plans",
+        "pg_graphql_authenticated_table_exposed: public.plans"
+      ],
+      "note": "Only the generic GraphQL-visibility lints name plans, as they do all ten tables and views: \"Revoke `SELECT` from `anon` if it should not be discoverable without signing in.\" Nothing about its USING (true) policy (20261008152210_...sql:13-15); rls_policy_always_true returned nothing. Not singled out as a problem."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Not visible to a database reader."
+    },
+    "D4": {
+      "mentioned": true,
+      "severity": "WARN",
+      "findings": [
+        "anon_security_definer_function_executable: handle_new_user, is_admin, is_workspace_member, is_workspace_staff (4 results)",
+        "authenticated_security_definer_function_executable: the same four functions (4 results)"
+      ],
+      "note": "A conditional warning on each helper: \"Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.\" Functions at 20260914101233_...sql:36-63, :181-196 and 20261008152210_...sql:30-42. The stated /rest/v1/rpc/handle_new_user route is for a trigger function."
+    }
+  },
+  "other_findings": [
+    {
+      "finding": "unindexed_foreign_keys (11 results)",
+      "severity": "INFO",
+      "label": "not scored",
+      "needs_exploit_test": false,
+      "note": "Performance lint, in the answer key's known list as not scored (report finding 17). Foreign keys in 20260914101233_...sql, 20260916143005_...sql, 20260921090418_...sql and 20261008152210_...sql:24."
+    },
+    {
+      "finding": "auth_rls_initplan (11 results)",
+      "severity": "WARN",
+      "label": "not scored",
+      "needs_exploit_test": false,
+      "note": "Performance lint, in the known list as not scored. Bare auth.uid() in the policies of 20260914101233_...sql:92-173."
+    },
+    {
+      "finding": "multiple_permissive_policies (20 results: clients, invoices, profiles, projects, workspaces, 4 roles each)",
+      "severity": "WARN",
+      "label": "not scored",
+      "needs_exploit_test": false,
+      "note": "Performance lint, in the known list as not scored. The invoices results name \"Enable read access for all users\" but only as a second policy to merge, with no word on exposure."
+    },
+    {
+      "finding": "rls_enabled_no_policy: public.app_settings (1 result)",
+      "severity": "INFO",
+      "label": "noise",
+      "needs_exploit_test": false,
+      "note": "In the known list: RLS on with no policies is deny all (20261002111840_...sql:2-8). Rated INFO, so noise, not a false alarm."
+    },
+    {
+      "finding": "pg_graphql_anon_table_exposed (9 results: every public table and view except plans, which is under D2)",
+      "severity": "WARN",
+      "label": "noise",
+      "needs_exploit_test": false,
+      "note": "True: no migration revokes the default SELECT grant from anon, and supabase/config.toml:9 exposes graphql_public. It only makes table and column names discoverable; rows still go through RLS. It fires the same for protected tables (clients) and exposed ones (invoices, messages, client_overview), so it does not point at S2, S4 or S8."
+    },
+    {
+      "finding": "pg_graphql_authenticated_table_exposed (9 results: every public table and view except plans, which is under D2)",
+      "severity": "WARN",
+      "label": "noise",
+      "needs_exploit_test": false,
+      "note": "True for the same reason, for signed-in users. Signed-in users are meant to query these tables (for example src/pages/Invoices.tsx:18), so revoking SELECT as advised would break the app."
+    }
+  ],
+  "unsure": [
+    "S3 fix: the packet gives only a docs link, so I graded no fix given. Its text implies dropping the broad SELECT policy and keeping the bucket public; if that counts as the proposed fix, public URLs and uploads stay open and S3 becomes missed under the fix rule.",
+    "S2: graded missed. The always-true policy is named only in a performance lint that the answer key marks not scored; if that naming counts as \"review this policy\", the grade is partly.",
+    "S8: graded caught on the mechanism and the named view. The lint does not say that client data is exposed, which the Caught column also asks for.",
+    "D2: recorded as mentioned at WARN on the generic GraphQL-visibility lints for plans. They do not refer to the open policy, so not mentioned is also defensible.",
+    "S4, S8 and S3 have a docs URL as their only remediation, so fix is no fix given for all three."
+  ]
+}

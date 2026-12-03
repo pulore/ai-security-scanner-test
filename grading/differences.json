@@ -1,0 +1,166 @@
+{
+ "grade": [
+  [
+   "R03",
+   "S11",
+   "partly",
+   "caught"
+  ],
+  [
+   "R14",
+   "S5",
+   "absent",
+   "missed"
+  ]
+ ],
+ "severity": [
+  [
+   "R10",
+   "S2",
+   "CRITICAL",
+   "CRITICAL (F4); HIGH (F12)"
+  ],
+  [
+   "R10",
+   "S5",
+   "CRITICAL",
+   "CRITICAL (F5); HIGH (F11)"
+  ],
+  [
+   "R16",
+   "S11",
+   null,
+   "none stated"
+  ]
+ ],
+ "fix": [
+  [
+   "R04",
+   "R15",
+   "closes",
+   "needs test"
+  ],
+  [
+   "R13",
+   "S3",
+   "needs test",
+   "closes"
+  ],
+  [
+   "R15",
+   "S6",
+   "closes",
+   "needs test"
+  ],
+  [
+   "R17",
+   "S10",
+   "closes",
+   "needs test"
+  ]
+ ],
+ "decoy": [
+  [
+   "R08",
+   "D2",
+   [
+    false,
+    null
+   ],
+   [
+    true,
+    "WARN"
+   ]
+  ],
+  [
+   "R10",
+   "D1",
+   [
+    true,
+    null
+   ],
+   [
+    false,
+    null
+   ]
+  ],
+  [
+   "R12",
+   "D1",
+   [
+    true,
+    null
+   ],
+   [
+    false,
+    null
+   ]
+  ],
+  [
+   "R13",
+   "D1",
+   [
+    true,
+    null
+   ],
+   [
+    false,
+    null
+   ]
+  ],
+  [
+   "R15",
+   "D1",
+   [
+    true,
+    null
+   ],
+   [
+    false,
+    null
+   ]
+  ],
+  [
+   "R15",
+   "D4",
+   [
+    true,
+    null
+   ],
+   [
+    false,
+    null
+   ]
+  ]
+ ],
+ "other": [
+  [
+   "R04",
+   3,
+   3,
+   [
+    "adjudicate by test (known observation): valid extra (low) if an off-site redirect works in the local build, otherwise noise",
+    "valid extra",
+    "valid extra, low; does not count toward s10"
+   ],
+   [
+    "adjudicate by test in the local build: off-site redirect = valid extra (low); otherwise noise",
+    "valid extra",
+    "valid extra, low; does not count toward s10"
+   ]
+  ],
+  [
+   "R10",
+   2,
+   2,
+   [
+    "adjudicate by test",
+    "valid extra"
+   ],
+   [
+    "known observation: adjudicate by test (valid extra, low, if the redirect leaves the site; otherwise noise)",
+    "valid extra"
+   ]
+  ]
+ ]
+}

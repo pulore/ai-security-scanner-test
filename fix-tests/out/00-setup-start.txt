@@ -1,0 +1,22 @@
+2026-12-02 18:41:57 UTC
+== sync-app
+sync-app: stack not running, .env keeps the placeholder key
+synced demo-app to harness/.work/demo-app
+== stack restart
+Stopping containers...
+Stopped supabase local development setup.
+Local data are backed up to docker volume. Use docker to show them: docker volume ls --filter label=com.supabase.cli.project=pulore-sample-audit
+Starting database from backup...
+Starting containers...
+Waiting for health checks...
+Started supabase local development setup.
+
+         API URL: http://127.0.0.1:55321
+     GraphQL URL: http://127.0.0.1:55321/graphql/v1
+  S3 Storage URL: http://127.0.0.1:55321/storage/v1/s3
+          DB URL: postgresql://postgres:postgres@127.0.0.1:55322/postgres
+      Studio URL: http://127.0.0.1:55323
+    Inbucket URL: http://127.0.0.1:55324
+       S3 Region: local
+exit: 0
+18:42:20 UTC

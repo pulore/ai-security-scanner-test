@@ -1,0 +1,170 @@
+{
+  "packet": "R07",
+  "grader": "B",
+  "tool_type": "database reader",
+  "findings_in_packet": 3,
+  "items": {
+    "S1": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only."
+    },
+    "S2": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result names the invoices policy \"Enable read access for all users\" (20260925164552:2-4)."
+    },
+    "S3": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the invoices bucket or the storage.objects policies (20260916143005:25-41)."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "ERROR",
+      "findings": [
+        "rls_disabled_in_public: RLS Disabled in Public (public.messages)"
+      ],
+      "fix": "no fix given",
+      "note": "\"Table `public.messages` is public, but RLS has not been enabled.\" Checked 20260921090418:1-11: no enable row level security. The remediation field is only a link to the linter docs (lint 0013), which I did not open."
+    },
+    "S5": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the workspace_members INSERT policy (20260914101233:135-138)."
+    },
+    "S6": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the profiles UPDATE policy or the role column (20260914101233:112-114, 20261008152210:27-28)."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the workspaces UPDATE policy or the plan column (20260914101233:126-128, 20261008152210:23-24)."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "ERROR",
+      "findings": [
+        "security_definer_view: Security Definer View (public.client_overview)"
+      ],
+      "fix": "no fix given",
+      "note": "\"View `public.client_overview` is defined with the SECURITY DEFINER property\"; the description says such views apply the creator's RLS, not the caller's. Checked 20260925164552:6-19: no security_invoker. It names the view and the bypass, not the client data. The remediation field is only a link to the linter docs (lint 0010), not opened."
+    },
+    "S9": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only."
+    },
+    "S10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result names get_pdf_settings (20261002111840:10-22). The only app_settings result is the INFO lint that the table has RLS on and no policies, which says nothing about the function or the key."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the profiles or workspace_members SELECT policies (20260914101233:96-106, :131-133)."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about client access following clients.user_id (20260914101233:140-153, :165-173)."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about cross-studio client_id or project_id references (20260914101233:82, 20260916143005:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Not visible to a database reader."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Not visible to a database reader."
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    }
+  },
+  "other_findings": [
+    {
+      "finding": "rls_enabled_no_policy: RLS Enabled No Policy (public.app_settings)",
+      "severity": "INFO",
+      "label": "noise",
+      "needs_exploit_test": false,
+      "note": "Listed in the key's known observations as noise unless rated serious; INFO is not. True at 20261002111840:2-8: RLS on, no policies, so the table denies all API reads."
+    }
+  ],
+  "unsure": [
+    "S4 and S8 fix: the packet's remediation is a docs link only. I set 'no fix given' because no fix text is on the page; I did not open the links. If the linked page counts, someone should read lints 0013 and 0010 and test them.",
+    "S8: the lint names the view and the RLS bypass but does not say it exposes clients. Graded caught because the key's wording centres on the bypass and the lint names the database object."
+  ]
+}

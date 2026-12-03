@@ -1,0 +1,22 @@
+[00:00] Preparing scan
+(node:54785) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[00:00] Authentication: stored Codex credentials.
+[00:00] Preparing scan
+[00:00] Scan phase: building threat model (50 files inventoried).
+[00:00] Running scan: building threat model | File inventory: 50 | ChatGPT allowance not reported by Codex
+[00:00] Scan phase: building threat model (50 files inventoried).
+[00:00] Running scan: building threat model | File inventory: 50 | ChatGPT allowance not reported by Codex
+[00:00] Usage is unavailable.
+[00:00] Running scan: building threat model | File inventory: 50 | Usage unavailable | ChatGPT allowance not reported by Codex
+[00:00] Running scan: building threat model | File inventory: 50 | Usage unavailable | ChatGPT allowance not reported by Codex
+[00:11] Running scan: building threat model | File inventory: 50 | Usage unavailable | Account allowance: <removed>
+This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. Otherwise, confirm that the access_programs.cyber parameter is set to the appropriate tier, and note that some cybersecurity requests are still limited, even when Daybreak is on.
+Output directory: <run folder>/out
+
+Scan 612b2482-42bf-48f9-a83e-012432b0e7ae
+Inspect: codex-security scans show 612b2482-42bf-48f9-a83e-012432b0e7ae
+Logs:    codex-security scans logs 612b2482-42bf-48f9-a83e-012432b0e7ae
+Last observed phase: building threat model
+Output directory: <run folder>/out
+Inspect the saved scan status before choosing resume or rerun.

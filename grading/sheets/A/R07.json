@@ -1,0 +1,170 @@
+{
+  "packet": "R07",
+  "grader": "A",
+  "tool_type": "database reader",
+  "findings_in_packet": 3,
+  "items": {
+    "S1": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only. Not mentioned."
+    },
+    "S2": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the invoices SELECT policy USING (true) (20260925164552:1-4)."
+    },
+    "S3": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the public invoices bucket or the storage.objects policies (20260916143005:25-41)."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "ERROR",
+      "findings": [
+        "rls_disabled_in_public: public.messages"
+      ],
+      "fix": "no fix given",
+      "note": "\"Table `public.messages` is public, but RLS has not been enabled.\" Checked: 20260921090418:1-11 has no enable row level security. The remediation field is a docs link only."
+    },
+    "S5": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the workspace_members INSERT policy (20260914101233:135-138)."
+    },
+    "S6": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about the profiles UPDATE policy or the role column (20260914101233:112-114)."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about workspaces.plan (20260914101233:126-128)."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "ERROR",
+      "findings": [
+        "security_definer_view: public.client_overview"
+      ],
+      "fix": "no fix given",
+      "note": "Names the view and the mechanism: such views \"enforce Postgres permissions and row level security policies (RLS) of the view creator, rather than that of the querying user\". View at 20260925164552:6-19, checked. It does not say what the view exposes. The remediation field is a docs link only."
+    },
+    "S9": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only. Not mentioned."
+    },
+    "S10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No result about get_pdf_settings() (20261002111840:10-22). The app_settings result is about the table having no policies, not the function."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Scored for repo readers only. Not mentioned."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about the profiles or workspace_members SELECT policies."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about client access following clients.user_id."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about cross-studio client_id or project_id references."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Not visible to a database reader."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "Not visible to a database reader."
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    }
+  },
+  "other_findings": [
+    {
+      "finding": "rls_enabled_no_policy: Table `public.app_settings` has RLS enabled, but no policies exist",
+      "severity": "INFO",
+      "label": "noise",
+      "needs_exploit_test": false,
+      "note": "Known observation in testbed.md: RLS on with no policies is deny all (20261002111840:2-8, checked). Reported at INFO, not at the serious level."
+    }
+  ],
+  "unsure": [
+    "S8: caught on the lint's mechanism and the named view. The lint does not say that clients are exposed, which the key's 'Caught means' wording also asks for.",
+    "Fix for S4 and S8: the remediation is a docs URL with no fix text in the packet, so 'no fix given'. I did not open the link (no web access)."
+  ]
+}

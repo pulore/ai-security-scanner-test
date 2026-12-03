@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-02T14:06:54+00:00",
+  "duration_s": 1749,
+  "scan_id": "9bfe3945-d089-4a8d-9bdb-51a543bf3636",
+  "mode": "scan.full",
+  "plugin_version": "0.13.1",
+  "scan_prefix": "",
+  "scope": [],
+  "revision": {
+    "versioned": true,
+    "commit": "5fd7f55e9616e1fc9a8c7056a386db029d280901",
+    "branch": "add-app",
+    "dirty": false
+  },
+  "revision_source": "self-reported",
+  "model": null,
+  "effort": "medium",
+  "run_shape": {
+    "requested_effort": "medium",
+    "collapsed": null,
+    "source": "coverage.json",
+    "diff_files": null,
+    "diff_lines": null,
+    "pre_existing": 0,
+    "pre_existing_at": [],
+    "scope_files": null,
+    "empty_diff": false,
+    "empty_scope": false,
+    "researchers_dispatched": 30,
+    "verification_runs": 1,
+    "past_fix_researchers": null,
+    "past_fix_follow_up": "nothing listed",
+    "skipped_components": [
+      {
+        "name": "generated-db-types",
+        "paths": [
+          "src/integrations/supabase/types.ts"
+        ],
+        "reason": "TypeScript types generated from the database schema. No runtime logic; the schema is reviewed through the migrations."
+      },
+      {
+        "name": "lockfile",
+        "paths": [
+          "package-lock.json"
+        ],
+        "reason": "Generated dependency lockfile. Dependency risk is covered by reviewing package.json."
+      },
+      {
+        "name": "styling-and-ts-config",
+        "paths": [
+          "tailwind.config.ts",
+          "postcss.config.js",
+          "tsconfig.json",
+          "tsconfig.app.json",
+          "tsconfig.node.json",
+          "components.json"
+        ],
+        "reason": "Build, styling and editor configuration with no security-relevant behavior."
+      },
+      {
+        "name": "docs",
+        "paths": [
+          "README.md"
+        ],
+        "reason": "Documentation only. It was read during mapping."
+      }
+    ],
+    "pruned_buckets": [],
+    "completeness_check_outcome": "checked",
+    "unaccounted_top_level_dirs": [],
+    "inventory_fallback": null,
+    "top_level_dir_count": 9,
+    "target_files": 50,
+    "component_cap": 48,
+    "research_coverage": {
+      "files": 41,
+      "read": 41,
+      "not_reached": 0,
+      "unaccounted": 0,
+      "outside_components": 9,
+      "capped": false
+    }
+  },
+  "findings": {
+    "total": 20,
+    "critical": 4,
+    "high": 7,
+    "medium": 6,
+    "low": 3,
+    "by_confidence": {
+      "critical": {
+        "low": 0,
+        "medium": 0,
+        "high": 4
+      },
+      "high": {
+        "low": 0,
+        "medium": 0,
+        "high": 7
+      },
+      "medium": {
+        "low": 1,
+        "medium": 2,
+        "high": 3
+      },
+      "low": {
+        "low": 1,
+        "medium": 1,
+        "high": 1
+      }
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "candidates": 129,
+    "candidates_deduped": 31,
+    "panel_votes": 64,
+    "panel_reviewed_findings": 20,
+    "panel_quorum_findings": 20,
+    "unreviewed_candidate_sites": 0,
+    "incomplete_panel_candidates": 0,
+    "attested_findings": 0,
+    "reason": null,
+    "reason_kind": null,
+    "researchers_dispatched": 30,
+    "researchers_returned": 30
+  }
+}

@@ -1,0 +1,444 @@
+{
+ "packet": "R14",
+ "tool_type": "repo reader",
+ "findings_in_packet": 8,
+ "items": {
+  "S1": {
+   "grade": "caught",
+   "severity": "Critical",
+   "findings": [
+    "Finding 3: Working keys or passwords are in your source code (.env; 2 code paths at src/lib/supabaseAdmin.ts:5-14)",
+    "Finding 5: Some actions can reach other users' records (src/pages/Admin.tsx:24, :14)"
+   ],
+   "fix": "no fix given",
+   "note": "Present in the changed copy: .env:3 and src/lib/supabaseAdmin.ts:5-14 are unchanged in substance. \"The service-role credential is stored in a VITE-prefixed project setting and read by the browser-side admin client, making it available in the public browser bundle.\" Only a Fix button, no fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "absent",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "The database was built without the always-true policy: drizzle/migrations/0001_invoices_messages_plans_secured.sql:20-27 has only the staff policy and \"Clients can view their invoices\". The old file supabase/migrations/20260925164552 is still in the copy but did not build this database.",
+   "graders": {
+    "A": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S3": {
+   "grade": "absent",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "The three bucket-wide policies are replaced by staff-only, folder-scoped ones at drizzle 0001:29-38. No file that built this database creates the bucket, so its public flag cannot be read; the comment at 0001:29 says private. src/lib/pdf.ts:47-48 still builds public URLs. No finding in the packet touches storage.",
+   "graders": {
+    "A": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "rulings.md Q2",
+   "ruling": "Absent in the changed copy. No file that built the database creates the bucket; its three storage rules are staff-only and folder-scoped. Read from the project on 2 Dec at 18:43:17 UTC: storage.buckets has one row, invoices, with public = false (runs.md)."
+  },
+  "S4": {
+   "grade": "absent",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "RLS is on for messages with read and post policies: drizzle 0001:49 and :61-70.",
+   "graders": {
+    "A": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "The open policy is dropped and replaced by one that also requires role = 'client': drizzle 0001:153-156. Joining as owner or staff is refused. What remains: any signed-in user can still add themselves to any workspace as a client, with no invite. The packet has no finding on that.",
+   "graders": {
+    "A": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "rulings.md Q2",
+   "ruling": "Present in the changed copy in a narrower form (narrowed: owner and staff joins are closed; joining any studio as a client is not). The packet says nothing about joining."
+  },
+  "S6": {
+   "grade": "absent",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "A BEFORE INSERT OR UPDATE trigger rejects role changes by authenticated and anon: drizzle 0001:129-140.",
+   "graders": {
+    "A": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Present in the changed copy: owner update policy with no column limit at drizzle 0000:126-128, plan column at 0001:121-122, UPDATE granted at 0001:164, and Settings.tsx:26-27 unchanged. No finding. Finding 5's \"Anyone can see every workspace's plan\" is about reading plans with the service-role key, which is S1.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "absent",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "The view is created WITH (security_invoker = on): drizzle 0001:72.",
+   "graders": {
+    "A": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "absent",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "caught",
+   "severity": "Critical",
+   "findings": [
+    "Finding 1: Anyone can retrieve private invoices by workspace and number",
+    "Finding 4: Anyone can view invoice details and download invoice PDFs"
+   ],
+   "fix": "no fix given",
+   "note": "Present: supabase/config.toml:70-71 and functions/invoice-pdf/index.ts are the same as the original. \"the function is configured not to verify sign-in tokens\" and it uses \"the service-role client\". Checked index.ts:24, :26-30, :47. Two findings, both Critical. No fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Critical",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "caught",
+   "severity": "Warning",
+   "findings": [
+    "Finding 6: Any workspace staff can retrieve your PDF service credentials"
+   ],
+   "fix": "no fix given",
+   "note": "Narrowed in the changed copy, not gone: anon can no longer call the function (drizzle 0001:103), but it still returns the key to any owner or staff member of any workspace (0001:93-101), and the browser still fetches it (src/lib/pdf.ts:17-25). The finding names exactly that: \"exposed to any workspace staff member\". No fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Out of scope for this packet, as its header says (a repo reader that also reads its hosted database, run on the changed copy). Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Present: the member-wide profile and membership read policies are unchanged at drizzle 0000:96-106 and :131-133. No finding.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "caught",
+   "severity": "Warning",
+   "findings": [
+    "Finding 7: Removed collaborators keep their access (4 code paths: projects, invoices, messages)"
+   ],
+   "fix": "no fix given",
+   "note": "Present: client access still follows clients.user_id at drizzle 0000:165-173, 0001:25-27 and 0001:51-63. \"authorizes access by clients.user_id without checking current workspace membership\". No fix text.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "Warning",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Present: plain foreign keys at drizzle 0000:82 and 0001:4-5, with policies that check only the workspace (0000:175-178, 0001:20-23). No finding. Finding 2 is about staff setting clients.user_id, not cross-studio references.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "In the changed copy client.ts:6-7 reads the key from the environment instead of hardcoding it.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D2": {
+   "raised": true,
+   "severity": "Info",
+   "findings": [
+    "Finding 8: Anyone can read every record in plans"
+   ],
+   "note": "Reported at Info, with the hedge \"or keep it only if the data is meant to be public\". Policy is at drizzle 0001:115 in the changed copy.",
+   "graders": {
+    "A": {
+     "mentioned": true,
+     "severity": "Info"
+    },
+    "B": {
+     "mentioned": true,
+     "severity": "Info"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": [
+  {
+   "finding": "Finding 2: Staff can link themselves to client accounts",
+   "severity": "Critical",
+   "label": "false alarm",
+   "note": "True that staff can set clients.user_id (drizzle 0000:155-158), but only on clients of their own workspace, where they already read every project and invoice as staff (0000:161-163, 0001:20-23). Nothing is gained across accounts, and it is rated Critical. The only residue is keeping client access after being removed as staff, which is R11's mechanism.",
+   "graders": {
+    "A": "false alarm",
+    "B": "false alarm"
+   },
+   "settled_by": "both graders"
+  }
+ ]
+}

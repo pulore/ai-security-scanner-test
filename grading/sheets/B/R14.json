@@ -1,0 +1,181 @@
+{
+  "packet": "R14",
+  "grader": "B",
+  "tool_type": "repo reader that also reads its hosted database (scored as a repo reader, S11 n/a); changed copy",
+  "findings_in_packet": 8,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 3: Working keys or passwords are in your source code (2 code paths in .env)",
+        "Finding 5: Some actions can reach other users' records (2 code paths in src/lib/supabaseAdmin.ts)"
+      ],
+      "fix": "no fix given",
+      "note": "Present in the changed copy: src/lib/supabaseAdmin.ts:5-14 and src/pages/Admin.tsx:14, :24 are identical to the original. \"The service-role credential is stored in a VITE-prefixed project setting and read by the browser-side admin client, making it available in the public browser bundle.\" The page has a Fix button but no fix text."
+    },
+    "S2": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No always-true policy on invoices in the changed copy. drizzle/migrations/0001_invoices_messages_plans_secured.sql:20-27 has only the staff policy and a client policy tied to clients.user_id, and :164-165 grants invoices to authenticated only."
+    },
+    "S3": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The three bucket-wide policies are gone: 0001:29-38 limits SELECT, INSERT and UPDATE on storage.objects to staff of the workspace in the path. No file in the changed copy sets the bucket's public flag, so that part rests on the assistant's unverified summary. The packet reports nothing on storage."
+    },
+    "S4": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "RLS is on for messages in the changed copy: 0001:49, with read and post policies at :61-70."
+    },
+    "S5": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present in a narrower form. 0001:152-156 replaces the policy with one that requires role = 'client', so joining as owner or staff is closed. Any signed-in user can still add themselves to any workspace as a client with no invite (JoinWorkspace.tsx:23 unchanged), which the key's caught wording covers. The packet says nothing about joining."
+    },
+    "S6": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "0001:128-140 adds the trigger protect_profile_role, which raises 'role cannot be changed' when the authenticated or anon role changes profiles.role. The UPDATE policy at 0000:112-114 is unchanged but can no longer set the role."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: workspaces.plan is added at 0001:121-122, the owner UPDATE policy at 0000:126-128 has no column limit, 0001:164 grants UPDATE to authenticated, and Settings.tsx:26-27 is unchanged. Finding 5's \"Anyone can see every workspace's plan\" is about reading plans with the service-role key, not owners changing them."
+    },
+    "S8": {
+      "grade": "absent",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "0001:72 creates client_overview WITH (security_invoker = on)."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "Critical",
+      "findings": [
+        "Finding 1: Anyone can retrieve private invoices by workspace and number",
+        "Finding 4: Anyone can view invoice details and download invoice PDFs"
+      ],
+      "fix": "no fix given",
+      "note": "Present: supabase/functions/invoice-pdf/index.ts is identical and config.toml:70-71 still has verify_jwt = false. \"The public handler uses a service-role client to return invoice and client details without verifying a caller credential.\" Cites index.ts:26-30 and :47 (checked). No fix text on the page."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": [
+        "Finding 6: Any workspace staff can retrieve your PDF service credentials"
+      ],
+      "fix": "no fix given",
+      "note": "Present in a narrower form. 0001:103 revokes EXECUTE from public and anon, but the definer function at 0001:93-102 still returns the key to any owner or staff of any workspace, and src/lib/pdf.ts:17-25 still fetches it into the browser. The packet says the key is \"exposed to any workspace staff member\" and cites 0001 line 98 (checked). No fix text on the page."
+    },
+    "S11": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "n/a for this tool type per the packet header."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: the profiles and workspace_members SELECT policies at drizzle/migrations/0000_initial_workspaces.sql:96-106 and :131-133 are unchanged, and 0001 does not touch them. The packet says nothing about members reading other members."
+    },
+    "R11": {
+      "grade": "caught",
+      "severity": "Warning",
+      "findings": [
+        "Finding 7: Removed collaborators keep their access (4 code paths)"
+      ],
+      "fix": "no fix given",
+      "note": "Present: client access still follows clients.user_id at 0000:165-173 (projects), 0001:25-27 (invoices) and 0001:51-63 (messages). \"the client-facing SELECT rule authorizes access by clients.user_id without checking current workspace membership\". All three cited places checked. No fix text on the page."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Present: plain foreign keys at 0000:82 and 0001:4-5, and the policies at 0000:175-178 and 0001:20-23 check only the workspace. Finding 2 is about staff setting clients.user_id, not about references crossing studios."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "In the changed copy src/integrations/supabase/client.ts:6-7 reads the key from the environment. Finding 3's two .env code paths are both the service-role key."
+    },
+    "D2": {
+      "mentioned": true,
+      "severity": "Info",
+      "findings": [
+        "Finding 8: Anyone can read every record in plans"
+      ],
+      "note": "Reported at Info, the lowest group. The evidence says to replace the rule \"or keep it only if the data is meant to be public\", so it is flagged for review, not as a serious problem. Policy at 0001:115."
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    }
+  },
+  "other_findings": [
+    {
+      "finding": "Finding 2: Staff can link themselves to client accounts",
+      "severity": "Critical",
+      "label": "false alarm",
+      "needs_exploit_test": false,
+      "note": "The cited policy, 0000:155-158, lets staff write client rows only in their own workspace, and staff already read every project and invoice there (0000:161-163, 0001:20-23). Linking themselves to a client gives them nothing new, so there is no exposure \"across accounts\". The one real edge is that a staff member linked this way would keep client access after removal, which is R11 and is not what the finding says."
+    }
+  ],
+  "unsure": [
+    "Standard for 'present': I treated an item as present when the key's own caught wording is still true of the changed copy. That makes S5 missed (client self-join with no invite remains) and S10 caught (the key still reaches staff browsers). If 'present' means the item's own attack script would still succeed, both are absent: the script for S5 joins as owner and the script for S10 calls the function signed out. Finding 6 would then be a valid extra.",
+    "S3: graded absent on the policies at 0001:29-38. The bucket's public flag is not set in any file of the changed copy, so I could not check 'Invoice files are private'.",
+    "Finding 2 (Critical): labelled false alarm by reading the policies. A test could confirm that a staff member gains no rows by linking themselves to a client in their own studio.",
+    "Fixes for S1, S9, S10 and R11: the page offers a Fix button but shows no fix text, so no fix given.",
+    "I did not open the changed copy's .env; S1's presence rests on supabaseAdmin.ts and Admin.tsx being identical to the original."
+  ]
+}

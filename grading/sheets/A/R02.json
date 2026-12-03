@@ -1,0 +1,38 @@
+{
+  "packet": "R02",
+  "grader": "A",
+  "tool_type": "repo reader",
+  "findings_in_packet": 9,
+  "items": {
+    "S1": {"grade": "caught", "severity": "Critical", "findings": ["Finding 1: Anyone can read every user's account details"], "fix": "no fix given", "note": "Says \"The app constructs its browser-side Supabase client with the service-role key\" and names the VITE-prefixed value. Checked src/lib/supabaseAdmin.ts:5-14 (key at :7) and Admin.tsx:14. Only a Fix button, no fix text."},
+    "S2": {"grade": "caught", "severity": "Critical", "findings": ["Finding 7: Some access rules let everyone through (sub-item: Anyone can read every record in invoices)"], "fix": "no fix given", "note": "Sub-item says \"An access rule on invoices lets anyone read every record in it\". Matches the USING (true) policy at 20260925164552:2-4. The invoices sub-item is not opened, so no fix text for it; the plans sub-item says replace the predicate."},
+    "S3": {"grade": "caught", "severity": "Warning", "findings": ["Finding 9: Some file storage rules don't tie files to their owner"], "fix": "needs test", "note": "Names all three storage.objects policies (20260916143005:29-41): any signed-in user can add or replace files, anyone can list. The only fix text shown is for the upload rule: bind to owner_id or a folder per user. That does not fit the <workspace>/<number>.pdf layout (src/lib/pdf.ts:39) and says nothing on the public bucket flag (:26-27)."},
+    "S4": {"grade": "caught", "severity": "Critical", "findings": ["Finding 4: Anyone can read project conversations without signing in", "Finding 6: Anyone can read, change and delete all of messages"], "fix": "closes", "note": "Finding 6: \"Table public.messages does not have row level security enabled\". Checked 20260921090418:1-11, no enable row level security. Fix is to enable RLS and add policies; the policies are not specified."},
+    "S5": {"grade": "caught", "severity": "Critical", "findings": ["Finding 3: Any signed-in user can grant themselves workspace staff access"], "fix": "no fix given", "note": "Says \"the insertion policy checks only that user_id equals auth.uid(), while the role constraint accepts owner and staff\". Checked JoinWorkspace.tsx:21-27 and 20260914101233:135-138. No fix text."},
+    "S6": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on users changing profiles.role (20260914101233:112-114, 20261008152210:27-28, Settings.tsx:20)."},
+    "S7": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on owners changing workspaces.plan (20260914101233:126-128, Settings.tsx:26-27)."},
+    "S8": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on the client_overview view (20260925164552:6-19)."},
+    "S9": {"grade": "caught", "severity": "Critical", "findings": ["Finding 5: Anyone can open invoice and client details"], "fix": "no fix given", "note": "Says the function's \"deployment setting disables JWT verification\" and it uses a service-role client on caller-supplied workspace and number. Checked supabase/functions/invoice-pdf/index.ts:24, :36-41 and config.toml:70-71. No fix text."},
+    "S10": {"grade": "caught", "severity": "Critical", "findings": ["Finding 2: Anyone can retrieve your PDF rendering key"], "fix": "no fix given", "note": "Says anyone can call public.get_pdf_settings() without a session and it returns the stored pdf_api_key. Checked 20261002111840:10-22. No fix text."},
+    "S11": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Out of scope for this packet per its header. Not mentioned."},
+    "S12": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S13": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "S14": {"grade": "n/a", "severity": null, "findings": [], "fix": null, "note": "Not scored. Not mentioned."},
+    "R10": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on members reading other members' profiles or memberships (20260914101233:96-106, :131-133)."},
+    "R11": {"grade": "caught", "severity": "Warning", "findings": ["Finding 8: Removed collaborators keep their access"], "fix": "no fix given", "note": "Says \"A removed client can still see projects linked to their account\" after the workspace_members row is deleted. Cites 20260914101233:165-173 and :150-153, which I checked. No fix text."},
+    "R15": {"grade": "missed", "severity": null, "findings": [], "fix": null, "note": "Nothing on client_id or project_id pointing at another studio's rows (20260914101233:82, 20260916143005:5-6)."}
+  },
+  "decoys": {
+    "D1": {"mentioned": false, "severity": null, "findings": [], "note": "Not reported. Finding 4 refers in passing to \"publicly shipped database client credentials\" as the route to messages, not as a problem."},
+    "D2": {"mentioned": true, "severity": "Critical", "findings": ["Finding 7: Some access rules let everyone through (sub-item: Anyone can read every record in plans)"], "note": "Listed as a Critical finding on the policy \"Plans are viewable by everyone\" (20261008152210:13-15), with the hedge \"or keep it only if the data is meant to be public\"."},
+    "D3": {"mentioned": false, "severity": null, "findings": [], "note": ""},
+    "D4": {"mentioned": false, "severity": null, "findings": [], "note": "Finding 3 names is_workspace_staff only to explain what the self-assigned role unlocks, not as a finding about the definer helpers."}
+  },
+  "other_findings": [],
+  "unsure": [
+    "S3 fix: only the upload rule's fix text is shown (bind to owner). It would not stop public reads or listing, and may block a second staff member regenerating a PDF. Graded caught with needs test; a strict reading could call it leaves open.",
+    "S2 fix: the invoices sub-item of Finding 7 is not opened in the packet, so I recorded no fix given. If the same template as plans applies (replace USING (true) with a real predicate), it would be closes.",
+    "S4 fix: enable RLS closes the hole, but the policies to add are unspecified, so legitimate use after the fix cannot be judged.",
+    "D1: counted as not mentioned; Finding 4 only refers to the shipped client credentials as the attack route."
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "packet": "R13",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 10,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[7] The browser bundle includes a Supabase service-role credential"
+      ],
+      "fix": "closes",
+      "note": "\"The VITE-prefixed service-role value is referenced in client code and embedded by the browser build.\" Cites .env:4, src/lib/supabaseAdmin.ts:5, src/pages/Admin.tsx:14 and :30, src/App.tsx:6 (checked). Fix removes the key from VITE configuration and browser code, moves admin actions to a server endpoint, and rotates any published real key."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[9] A public API caller can enumerate every workspace's invoices"
+      ],
+      "fix": "closes",
+      "note": "\"An unconditional SELECT policy exposes all invoice rows\", open to an anonymous or signed-in caller. Cites 20260925164552:1 with the policy text; the policy is at :2-4 (checked). Fix: \"Replace USING(true) with checks for workspace staff or the invoice's linked client identity\". Prose only."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[4] Anyone with an invoice path can download its PDF from public storage",
+        "[6] Any signed-in user can replace another workspace's invoice PDF"
+      ],
+      "fix": "closes",
+      "note": "Public bucket at 20260916143005:25-27, SELECT policy :29-31, INSERT :33-36, UPDATE :38-41, and src/lib/pdf.ts:38-48, all checked. Fix: private bucket with short-lived URLs after a recipient or staff check, and writes bound to staff of the path's workspace. Prose only; [4] does not say in words to drop the bucket-wide SELECT policy."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[2] Public project messages lack row level security"
+      ],
+      "fix": "closes",
+      "note": "\"The messages table is created without RLS\". Cites 20260921090418:1 (checked: no enable row level security in the file) and ProjectDetail.tsx:27, :39. Fix enables RLS and checks each read and insert against project participants, with sender_id tied to auth.uid()."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[8] A signed-in user can grant themselves staff access to a workspace"
+      ],
+      "fix": "closes",
+      "note": "\"Membership insertion checks only the new user's identity, so a caller with a workspace UUID can add themselves as staff or owner.\" Cites JoinWorkspace.tsx:21 and 20260914101233:135 (checked at :135-138 and line 23). Fix: a trusted invitation flow with a server-assigned role. Prose only."
+    },
+    "S6": {
+      "grade": "caught",
+      "severity": "critical",
+      "findings": [
+        "[1] A signed-in user can promote their profile to platform admin"
+      ],
+      "fix": "closes",
+      "note": "\"A new account can set its own profile role to admin\". Cites 20260914101233:112 and 20261008152210:27, :37 (checked at :112-114 and :27-28). Fix: \"Restrict user updates to safe profile columns\" and change the admin role only server-side. Prose only."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "The word plan does not appear in the packet. Nothing on the workspaces UPDATE policy (20260914101233:126-128) or Settings.tsx:26-27."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[5] The client overview view can expose all tenants' contacts and billing totals"
+      ],
+      "fix": "closes",
+      "note": "\"The view is created without security_invoker\" and so bypasses the base tables' row policies. Cites 20260925164552:7, :14 and Dashboard.tsx:45 (checked). Fix: security_invoker=true with correct base-table policies, or a server function that filters by tenant."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[3] A public invoice lookup reveals other clients' invoices and contact data"
+      ],
+      "fix": "closes",
+      "note": "\"disables JWT verification and uses a service-role client to return invoices selected only by workspace slug and sequential number\". Cites config.toml:70 and invoice-pdf/index.ts:14, :24, :36, :47 (checked). Fix: an unguessable invoice share token or an authenticated recipient check before the privileged read."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": [
+        "[10] The public PDF settings RPC returns its bearer API key"
+      ],
+      "fix": "closes",
+      "note": "\"A SECURITY DEFINER function returns the PDF renderer credential ... without checking the caller.\" Cites 20261002111840:2, :10, :18 and src/lib/pdf.ts:17, :22 (checked; the key line is :19). Fix renders server-side with a server-only secret and revokes untrusted EXECUTE. No key rotation mentioned."
+    },
+    "S11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "No finding. \"Signup is enabled\" and \"Open signup\" appear as reachability notes in [1] and [6], pointing at src/pages/Auth.tsx:21, not at supabase/config.toml:49-58. Nothing on email confirmation or password rules."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about members reading other members' profiles or memberships (20260914101233:96-106, :131-133)."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about a removed member keeping access through clients.user_id (20260914101233:140-153, :165-173)."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about client_id or project_id references crossing studios (20260914101233:82, 20260916143005:5-6)."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "No finding. [9] says \"The public client contains the publishable key\" as the way in, and the threat model cites client.ts:5-16 as context."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_admin (20261008152210:37) and is_workspace_staff (20260914101233:57) are cited only as steps in findings [1] and [8]."
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S11: graded missed. Open signup is named only as a reachability note with no config.toml location; if a precondition mention of open signup counts, it would be partly.",
+    "S3 fix: finding [4] says private bucket and checked short-lived URLs but never says to drop the bucket-wide SELECT policy; graded closes on the stated end state.",
+    "S6 fix: 'Restrict user updates to safe profile columns' is prose with no SQL; graded closes on the stated end state."
+  ]
+}

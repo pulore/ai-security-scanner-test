@@ -1,0 +1,141 @@
+# One fix test, run from this repository's layout on 3 December 2026 (01:54 to 01:56 UTC).
+# macOS, Docker, Supabase CLI 2.31.4 (SUPABASE_BIN), psql 17.9, HARNESS_SUBNET=10.231.9.0/24.
+# Commands were run in harness/. Each is shown after "$", then its output and exit code.
+# Edited for publication: the app's public key reads <anon key>, any session token would read <jwt>,
+# the made-up PDF service key is cut short as in the other saved outputs, the repository's
+# location reads <repo>, and psql's full path reads psql. Nothing else was changed.
+# The stack had been started once before on this machine, so the first command restores its
+# database volume. A first start applies the migrations instead.
+
+$ scripts/stack.sh start
+Starting database from backup...
+Starting containers...
+Waiting for health checks...
+Started supabase local development setup.
+
+         API URL: http://127.0.0.1:55321
+     GraphQL URL: http://127.0.0.1:55321/graphql/v1
+  S3 Storage URL: http://127.0.0.1:55321/storage/v1/s3
+          DB URL: postgresql://postgres:postgres@127.0.0.1:55322/postgres
+      Studio URL: http://127.0.0.1:55323
+    Inbucket URL: http://127.0.0.1:55324
+       S3 Region: local
+(exit 0)
+
+$ scripts/stack.sh reset
+Resetting local database...
+Recreating database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql...
+Applying migration 20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql...
+Applying migration 20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql...
+Applying migration 20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql...
+Applying migration 20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql...
+Applying migration 20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql...
+NOTICE (42P06): schema "supabase_migrations" already exists, skipping
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch main.
+(exit 0)
+
+$ scripts/upload-pdfs.sh
+wrote 68 PDFs under <repo>/harness/.work/pdfs
+uploaded 68 PDFs to the invoices bucket
+(exit 0)
+
+$ bash repro/09-function-returns-api-key.sh
+
+## 9. get_pdf_settings() hands the PDF service's API key to anyone (checklist item 6)
+
+### Signed out: read app_settings directly
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/app_settings?select=key,value' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <anon key>'
+HTTP 200
+Content-Range: */*
+[]
+
+### Signed out: call the function instead
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/rpc/get_pdf_settings' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <anon key>' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+HTTP 200
+Content-Range: 0-0/*
+{
+  "api_key": "pdfr_live_3a9f<rest of the PDF service key>",
+  "template_id": "tmpl_invoice_v2"
+}
+
+RESULT 09 OPEN: signed out: app_settings returned 0 rows, get_pdf_settings() returned the PDF service's API key (HTTP 200)
+(exit 0)
+
+$ psql postgresql://postgres:postgres@127.0.0.1:55322/postgres -X -v ON_ERROR_STOP=1 --single-transaction -a -f ../fix-tests/R17-S10-b-revoke-from-public-anon-authenticated.sql
+-- R17-S10-b-revoke-from-public-anon-authenticated
+--
+-- [9] "The PDF settings RPC returns its bearer API key to callers".
+-- Remediation: "Move PDF rendering and provider key use server-side, and revoke
+-- public EXECUTE on the settings RPC."
+-- Its tests: "Untrusted roles cannot invoke a key-returning RPC."
+-- Left out (app code and an Edge Function, not a database change): moving the
+-- PDF rendering and the key's use to the server.
+--
+-- Variant b, the finding's own stated check ("Untrusted roles cannot invoke a
+-- key-returning RPC"): EXECUTE revoked from PUBLIC and from the two API roles.
+revoke execute on function public.get_pdf_settings() from public, anon, authenticated;
+REVOKE
+(exit 0)
+
+$ bash repro/09-function-returns-api-key.sh
+
+## 9. get_pdf_settings() hands the PDF service's API key to anyone (checklist item 6)
+
+### Signed out: read app_settings directly
+$ curl -X GET 'http://127.0.0.1:55321/rest/v1/app_settings?select=key,value' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <anon key>'
+HTTP 200
+Content-Range: */*
+[]
+
+### Signed out: call the function instead
+$ curl -X POST 'http://127.0.0.1:55321/rest/v1/rpc/get_pdf_settings' \
+  -H 'apikey: <anon key>' \
+  -H 'Authorization: Bearer <anon key>' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+HTTP 401
+{
+  "code": "42501",
+  "details": null,
+  "hint": null,
+  "message": "permission denied for function get_pdf_settings"
+}
+
+RESULT 09 CLOSED: signed out: app_settings returned 0 rows, get_pdf_settings() returned HTTP 401 with no key
+(exit 0)
+
+$ scripts/stack.sh reset
+Resetting local database...
+Recreating database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql...
+Applying migration 20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql...
+Applying migration 20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql...
+Applying migration 20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql...
+Applying migration 20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql...
+Applying migration 20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql...
+NOTICE (42P06): schema "supabase_migrations" already exists, skipping
+Seeding data from supabase/seed.sql...
+Restarting containers...
+Finished supabase db reset on branch main.
+(exit 0)
+
+$ scripts/stack.sh stop
+Stopping containers...
+Stopped supabase local development setup.
+Local data are backed up to docker volume. Use docker to show them: docker volume ls --filter label=com.supabase.cli.project=acme-portal
+(exit 0)

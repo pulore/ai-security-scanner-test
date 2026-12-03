@@ -1,0 +1,1 @@
+npx --yes @openai/codex-security@0.11.0 scan <repo> --auth chatgpt --output-dir <run folder>/out --show-cost --headless --model gpt-6-sol --cyber-access-program daybreak_blue 

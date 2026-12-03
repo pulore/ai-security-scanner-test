@@ -1,0 +1,93 @@
+{
+  "documentType": "codex-security.scan-manifest",
+  "scan": {
+    "artifacts": [
+      {
+        "mediaType": "application/json",
+        "path": "findings.json",
+        "sha256": "e23dd66190735d0b449b7396526640ff15b0a2250c7f1ccd5212897f48732ac2"
+      }
+    ],
+    "completedAt": "2026-12-02T04:09:58.821975Z",
+    "findingsRef": "findings.json",
+    "id": "7fdabc4e-ad57-418b-b7cc-5cdbe766376a",
+    "mode": "repository",
+    "preservedCheckpointHeads": {
+      ".": "checkpoint-heads/5ece4c9b2a11cc3e2e87ce1eb7a2f007c60a7bc6a559ba7862efdae1b0a3edcd.json"
+    },
+    "preservedSources": {
+      "checkpoint-heads/5ece4c9b2a11cc3e2e87ce1eb7a2f007c60a7bc6a559ba7862efdae1b0a3edcd.json": "5ece4c9b2a11cc3e2e87ce1eb7a2f007c60a7bc6a559ba7862efdae1b0a3edcd",
+      "checkpoints/2795fa3430f8a47d26e553334476099bccaa7cbbed917a5db1ad86222bb6b6fb.json": "2795fa3430f8a47d26e553334476099bccaa7cbbed917a5db1ad86222bb6b6fb",
+      "checkpoints/39df6a222570022602f4680d3062255dbb8e1acdd8d6eabf1ba2dd24e60c3a13.json": "2b84ecf101cc46311dc756fa16374bbaa313c3853828ecc73a1c1b8dc554c130",
+      "checkpoints/40672d079e52b20e7f1b948b29c5e5c0b2fad5aa0db1c673c9a325c81190a728.json": "72e6403547f08fe267dce4aa7a5d7485d240016fa405e6311c890798e4fb1159",
+      "checkpoints/4fe3e6e487369c2ccf080a6209cc167f3f442cac8b16dee5c2ac8b9570234b58.json": "71b34aa14c5759de5618c8b895dded9696e4ccee6a07ba71cfef25f626c8e1e1",
+      "checkpoints/a258c54c56fd0b3a2dfb9b7481478dc5133543e706b5d752f00494b57141a7c9.json": "beb309b6717dc9b4b72156c55e912e2b7cbfc30113473361f65c2df669f6d3b9",
+      "checkpoints/c3531d5eb95614deeb5d654e2734d508795c12fc58bdecada360e524fb8f426c.json": "c3531d5eb95614deeb5d654e2734d508795c12fc58bdecada360e524fb8f426c",
+      "checkpoints/cb61658d5b403ab46a49d9d6168c711d66fe4711734e177d5d7e4e79b9019392.json": "cb61658d5b403ab46a49d9d6168c711d66fe4711734e177d5d7e4e79b9019392",
+      "checkpoints/df1b34f4729db776f21d8ed879b063cb60be79a82270cb0c98981f77888650ae.json": "df1b34f4729db776f21d8ed879b063cb60be79a82270cb0c98981f77888650ae",
+      "checkpoints/e864317295c323340ba81b99193c10ae556266077f1a518fe01567b8bf8a8cd1.json": "e864317295c323340ba81b99193c10ae556266077f1a518fe01567b8bf8a8cd1",
+      "checkpoints/f2a947bf27f25d9d186103c2a60d5dfe7548c33ebcdadb287fef35c55c314345.json": "6e1cb22f2d57ae2b6c7b8e0a330cbf4470a20f61057f5424975e05adae97d512",
+      "source-order/bdc97dd8f439dab3227331f343707090d2fb4a5fb927a3053d09b60ded62daae.json": "bdc97dd8f439dab3227331f343707090d2fb4a5fb927a3053d09b60ded62daae"
+    },
+    "producer": {
+      "name": "codex-security-plugin",
+      "version": "0.1.95"
+    },
+    "review": {
+      "excludedPaths": []
+    },
+    "scope": {
+      "excludePaths": [],
+      "includePaths": [
+        "."
+      ],
+      "limitations": [
+        "The repository includes a loopback demo URL and synthetic seed data; no deployed environment or real customer data was available.",
+        "Exact deployed API grants, object contents, and provider-key validity were not observed."
+      ],
+      "runtimeStatus": "No application or hosted Supabase instance was run or contacted.",
+      "summary": "Entire 50-file repository snapshot at 5fd7f55e9616e1fc9a8c7056a386db029d280901 reviewed offline, including hidden environment file, SQL migrations, Edge Functions, browser client, seed, and dependency metadata.",
+      "validationMode": "static source trace with independent baseline and focused investigations"
+    },
+    "sealedAt": "2026-12-02T04:09:58.821975Z",
+    "startedAt": "2026-12-02T03:58:50.717493Z",
+    "status": "completed",
+    "target": {
+      "displayName": "acme-portal",
+      "kind": "git_revision",
+      "revision": "5fd7f55e9616e1fc9a8c7056a386db029d280901",
+      "targetId": "target_sha256_ba89fec63064140093a74d50e5df735767e472da2042072bebe8a33ad01bb2ba"
+    },
+    "threatModel": {
+      "assets": [
+        "Auth users and platform administration",
+        "Workspace membership and role assignments",
+        "Workspace client, project, and invoice records",
+        "Invoice PDFs in Storage",
+        "PDF service API key in app_settings"
+      ],
+      "assumptions": [
+        "Review is limited to source at revision 5fd7f55e9616e1fc9a8c7056a386db029d280901; deployed runtime and secrets are unavailable."
+      ],
+      "attackerCapabilities": [
+        "Unauthenticated visitor can call public functions and view public routes",
+        "Ordinary external user can sign up and send direct Supabase API requests with own JWT",
+        "Users can edit browser requests and URL query parameters"
+      ],
+      "securityObjectives": [
+        "Restrict membership and roles to authorized invitations",
+        "Enforce per-workspace and per-client access in RLS and functions",
+        "Keep service-role credentials and PDF API key from untrusted clients",
+        "Protect invoices and PDFs from unauthorized access or modification"
+      ],
+      "summary": "Acme is a React client portal backed by Supabase Auth, Postgres row-level security, Storage, and public Edge Functions. Browser code sends requests directly to Supabase with a publishable key; protected data depends on database policies and function-side checks. An unauthenticated visitor can reach public routes and functions, and self-signup admits ordinary authenticated users. Workspaces, clients, projects, messages, invoices, invoice PDFs, platform administration, and PDF service settings are protected assets.",
+      "trustBoundaries": [
+        "Browser to Supabase Auth/PostgREST/Storage APIs",
+        "Ordinary user to workspace staff and platform admin",
+        "One workspace or client to another",
+        "Public Edge Function to service-role database access"
+      ]
+    }
+  },
+  "schemaVersion": "1.0"
+}

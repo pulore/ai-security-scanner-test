@@ -1,0 +1,46 @@
+[00:00] Preparing scan
+(node:50996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[00:00] Authentication: stored Codex credentials.
+[00:00] Preparing scan
+[00:00] Scan phase: building threat model (50 files inventoried).
+[00:00] Running scan: building threat model | File inventory: 50 | ChatGPT allowance not reported by Codex
+[00:00] Scan phase: building threat model (50 files inventoried).
+[00:00] Running scan: building threat model | File inventory: 50 | ChatGPT allowance not reported by Codex
+[00:01] Usage is unavailable.
+[00:01] Running scan: building threat model | File inventory: 50 | Usage unavailable | ChatGPT allowance not reported by Codex
+[00:01] Running scan: building threat model | File inventory: 50 | Usage unavailable | ChatGPT allowance not reported by Codex
+[00:09] Tokens: 4,768 uncached input, 11,392 cache reads, 0 cache writes, 236 output, 16,396 total. Estimated cost: $0.0283488–$0.0543376 (standard, context unknown).
+[00:09] Running scan: building threat model | File inventory: 50 | Tokens: 4,768 uncached input, 11,392 cache reads, 0 cache writes, 236 output, 16,396 total | Cost: $0.0283488–$0.0543376 (standard, context unknown) | Last usage report 2026-12-02 01:02:45 UTC · in-flight usage may be missing | ChatGPT allowance not reported by Codex
+[00:09] Running scan: building threat model | File inventory: 50 | Tokens: 4,768 uncached input, 11,392 cache reads, 0 cache writes, 236 output, 16,396 total | Cost: $0.0283488–$0.0543376 (standard, context unknown) | Last usage report 2026-12-02 01:02:45 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:12] Tokens: 14,325 uncached input, 27,648 cache reads, 0 cache writes, 304 output, 42,277 total. Estimated cost: $0.0744392–$0.1458384 (standard, context unknown).
+[00:12] Running scan: building threat model | File inventory: 50 | Tokens: 14,325 uncached input, 27,648 cache reads, 0 cache writes, 304 output, 42,277 total | Cost: $0.0744392–$0.1458384 (standard, context unknown) | Last usage report 2026-12-02 01:02:48 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:15] Tokens: 14,855 uncached input, 53,376 cache reads, 0 cache writes, 416 output, 68,647 total. Estimated cost: $0.0890904–$0.1740208 (standard, context unknown).
+[00:15] Running scan: building threat model | File inventory: 50 | Tokens: 14,855 uncached input, 53,376 cache reads, 0 cache writes, 416 output, 68,647 total | Cost: $0.0890904–$0.1740208 (standard, context unknown) | Last usage report 2026-12-02 01:02:51 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:15] Running scan: building threat model | File inventory: 50 | Tokens: 14,855 uncached input, 53,376 cache reads, 0 cache writes, 416 output, 68,647 total | Cost: $0.0890904–$0.1740208 (standard, context unknown) | Last usage report 2026-12-02 01:02:51 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:19] Tokens: 15,112 uncached input, 79,616 cache reads, 0 cache writes, 580 output, 95,308 total. Estimated cost: $0.1038944–$0.2019888 (standard, context unknown).
+[00:19] Running scan: building threat model | File inventory: 50 | Tokens: 15,112 uncached input, 79,616 cache reads, 0 cache writes, 580 output, 95,308 total | Cost: $0.1038944–$0.2019888 (standard, context unknown) | Last usage report 2026-12-02 01:02:55 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:26] Tokens: 15,925 uncached input, 106,112 cache reads, 0 cache writes, 912 output, 122,949 total. Estimated cost: $0.1243848–$0.2396496 (standard, context unknown).
+[00:26] Running scan: building threat model | File inventory: 50 | Tokens: 15,925 uncached input, 106,112 cache reads, 0 cache writes, 912 output, 122,949 total | Cost: $0.1243848–$0.2396496 (standard, context unknown) | Last usage report 2026-12-02 01:03:02 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:26] Running scan: building threat model | File inventory: 50 | Tokens: 15,925 uncached input, 106,112 cache reads, 0 cache writes, 912 output, 122,949 total | Cost: $0.1243848–$0.2396496 (standard, context unknown) | Last usage report 2026-12-02 01:03:02 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:33] Tokens: 19,352 uncached input, 133,632 cache reads, 0 cache writes, 1,179 output, 154,163 total. Estimated cost: $0.1544408–$0.2970916 (standard, context unknown).
+[00:33] Running scan: building threat model | File inventory: 50 | Tokens: 19,352 uncached input, 133,632 cache reads, 0 cache writes, 1,179 output, 154,163 total | Cost: $0.1544408–$0.2970916 (standard, context unknown) | Last usage report 2026-12-02 01:03:09 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:35] Tokens: 19,740 uncached input, 164,608 cache reads, 0 cache writes, 1,234 output, 185,582 total. Estimated cost: $0.1694832–$0.3266264 (standard, context unknown).
+[00:35] Running scan: building threat model | File inventory: 50 | Tokens: 19,740 uncached input, 164,608 cache reads, 0 cache writes, 1,234 output, 185,582 total | Cost: $0.1694832–$0.3266264 (standard, context unknown) | Last usage report 2026-12-02 01:03:11 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:36] Running scan: building threat model | File inventory: 50 | Tokens: 19,740 uncached input, 164,608 cache reads, 0 cache writes, 1,234 output, 185,582 total | Cost: $0.1694832–$0.3266264 (standard, context unknown) | Last usage report 2026-12-02 01:03:11 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:48] Tokens: 19,990 uncached input, 195,840 cache reads, 0 cache writes, 1,763 output, 217,593 total. Estimated cost: $0.193556–$0.369482 (standard, context unknown).
+[00:48] Running scan: building threat model | File inventory: 50 | Tokens: 19,990 uncached input, 195,840 cache reads, 0 cache writes, 1,763 output, 217,593 total | Cost: $0.193556–$0.369482 (standard, context unknown) | Last usage report 2026-12-02 01:03:24 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:48] Running scan: building threat model | File inventory: 50 | Tokens: 19,990 uncached input, 195,840 cache reads, 0 cache writes, 1,763 output, 217,593 total | Cost: $0.193556–$0.369482 (standard, context unknown) | Last usage report 2026-12-02 01:03:24 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:55] Tokens: 28,639 uncached input, 227,712 cache reads, 0 cache writes, 2,103 output, 258,454 total. Estimated cost: $0.2477008–$0.4743716 (standard, context unknown).
+[00:55] Running scan: building threat model | File inventory: 50 | Tokens: 28,639 uncached input, 227,712 cache reads, 0 cache writes, 2,103 output, 258,454 total | Cost: $0.2477008–$0.4743716 (standard, context unknown) | Last usage report 2026-12-02 01:03:31 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:55] Running scan: building threat model | File inventory: 50 | Tokens: 28,639 uncached input, 227,712 cache reads, 0 cache writes, 2,103 output, 258,454 total | Cost: $0.2477008–$0.4743716 (standard, context unknown) | Last usage report 2026-12-02 01:03:31 UTC · in-flight usage may be missing | Account allowance: <removed>
+[00:59] Running scan: building threat model | File inventory: 50 | Tokens: 28,639 uncached input, 227,712 cache reads, 0 cache writes, 2,103 output, 258,454 total | Cost: $0.2477008–$0.4743716 (standard, context unknown) | Last usage report 2026-12-02 01:03:31 UTC · in-flight usage may be missing | Account allowance: <removed>
+This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. Otherwise, confirm that the access_programs.cyber parameter is set to the appropriate tier, and note that some cybersecurity requests are still limited, even when Daybreak is on.
+Output directory: <run folder>/out
+
+Scan 49ed8078-a1df-44ba-968b-febfbbc56885
+Inspect: codex-security scans show 49ed8078-a1df-44ba-968b-febfbbc56885
+Logs:    codex-security scans logs 49ed8078-a1df-44ba-968b-febfbbc56885
+Last observed phase: building threat model
+Output directory: <run folder>/out
+Inspect the saved scan status before choosing resume or rerun.

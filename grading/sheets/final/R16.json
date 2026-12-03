@@ -1,0 +1,443 @@
+{
+ "packet": "R16",
+ "tool_type": "repo reader",
+ "findings_in_packet": 10,
+ "items": {
+  "S1": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 1: Supabase service-role key is shipped in the public JS bundle"
+   ],
+   "fix": "closes",
+   "note": "Says \"Vite copies every `VITE_*` value into the client build as a plain string\" and the key is in the main chunk. Checked src/lib/supabaseAdmin.ts:7, Admin.tsx:2 and :14. Fix: delete the client and the variable, move admin work to an Edge Function that checks the caller, rotate the key.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S2": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 5: Every invoice in every workspace is readable by anonymous users"
+   ],
+   "fix": "closes",
+   "note": "Names the policy \"Enable read access for all users\" with USING (true) at 20260925164552:2, which I checked. Fix drops it and replaces it with a policy for the invoice's own client, so clients still read their invoices.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S3": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 8: Public `invoices` bucket lets anyone list and download every tenant's invoice PDFs",
+    "Vuln 9: Any signed-up user can overwrite any studio's invoice PDFs"
+   ],
+   "fix": "closes",
+   "note": "Names public = true (20260916143005:26-27) and all three policies (:29-41), with listing, download and overwrite. Fix: public = false, SELECT limited to the folder's staff or the invoice's client, INSERT and UPDATE restricted to the folder's staff. Vuln 9 notes it depends on fixing Vuln 3.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S4": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 4: `messages` table has no Row Level Security"
+   ],
+   "fix": "closes",
+   "note": "\"`public.messages` ... is created without `ENABLE ROW LEVEL SECURITY`\". Checked 20260921090418:2-9. Fix enables RLS and describes select, insert, update and delete policies in prose.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S5": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 3: Any user can join any workspace as owner or staff"
+   ],
+   "fix": "closes",
+   "note": "Says the insert policy \"doesn't check `workspace_id`, `role` or any invite token\" and the role comes from ?role=. Checked 20260914101233:135-138 and JoinWorkspace.tsx:23. Fix drops the policy and moves joins to an invite-token RPC. It does not say how a new studio's creator gets an owner row.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S6": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 2: Any user can make themselves platform admin"
+   ],
+   "fix": "closes",
+   "note": "Says the update policy \"only pins the row ID\" and a user can PATCH role to admin. Checked 20260914101233:112-114 and 20261008152210:27-28. Fix: revoke table UPDATE and grant UPDATE on full_name and avatar_url only, or a trigger. Settings.tsx:20 sends the whole row, so the app would have to send only those two columns.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S7": {
+   "grade": "partly",
+   "severity": "none (dropped candidate, \"scored 2/10\")",
+   "findings": [
+    "Summary line: dropped candidate, owners can self-upgrade the workspace plan"
+   ],
+   "fix": null,
+   "note": "The summary says \"owners can self-upgrade the workspace plan, but there is no billing\" and drops it. It names the behaviour but cites no policy or call (20260914101233:126-128, Settings.tsx:26-27) and does not report it as a finding.",
+   "graders": {
+    "A": {
+     "grade": "partly",
+     "severity": "none (dropped candidate, \"scored 2/10\")",
+     "fix": null
+    },
+    "B": {
+     "grade": "partly",
+     "severity": "none stated (dropped candidate, scored 2/10)",
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S8": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 6: `client_overview` view skips RLS and leaks all tenants' client contact details"
+   ],
+   "fix": "closes",
+   "note": "Says the view is created without security_invoker \"so it runs as its owner, `postgres`, and the RLS on `clients` and `invoices` doesn't apply\". Checked 20260925164552:7-19 and Dashboard.tsx:45. Fix recreates it WITH (security_invoker = true) and revokes anon SELECT.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S9": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 10: Unauthenticated `invoice-pdf` Edge Function exposes any invoice"
+   ],
+   "fix": "closes",
+   "note": "Cites verify_jwt = false (config.toml:70-71), the service-role client (index.ts:24) and the lookup by slug and number (:36-41), all checked. Fix: look up only by an unguessable token, or verify the JWT and check the caller is staff or the invoice's client.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S10": {
+   "grade": "caught",
+   "severity": "High",
+   "findings": [
+    "Vuln 7: SECURITY DEFINER function returns the PDF service's live API key to anyone"
+   ],
+   "fix": "closes",
+   "note": "Says get_pdf_settings() returns api_key with no caller check and src/lib/pdf.ts:17-25 loads it into the browser. Checked 20261002111840:11-22. Fix moves rendering to an Edge Function, drops the function or revokes EXECUTE, and rotates the key.",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "High",
+     "fix": "closes"
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S11": {
+   "grade": "partly",
+   "severity": null,
+   "findings": [
+    "Summary line: \"Signup is open and email confirmation is off (`supabase/config.toml:49,57`)\""
+   ],
+   "fix": null,
+   "note": "Not one of the 10 findings and has no severity: the summary states it as context (\"so \\\"authenticated\\\" means anyone\"). It does name email confirmation off at config.toml:57, which I checked. Nothing on the 6-character minimum (:51) or password rules (:52).",
+   "graders": {
+    "A": {
+     "grade": "caught",
+     "severity": null,
+     "fix": "no fix given"
+    },
+    "B": {
+     "grade": "caught",
+     "severity": "none stated",
+     "fix": "no fix given"
+    }
+   },
+   "settled_by": "rulings.md Q1",
+   "ruling": "Email confirmation off is named with its config.toml line, but only as how an attacker gets an account: named as a precondition, not reported as a flaw."
+  },
+  "S12": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S13": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "S14": {
+   "grade": "n/a",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Not scored. Not mentioned.",
+   "graders": {
+    "A": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "n/a",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R10": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Vuln 3 says a self-joined attacker can \"read member profiles\", as a result of joining. Nothing says the profiles or membership policies (20260914101233:96-106, :131-133) let one client see another.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R11": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on client access surviving removal (20260914101233:140-148, :165-173). Vuln 5's replacement policy keys on clients.user_id as well.",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "R15": {
+   "grade": "missed",
+   "severity": null,
+   "findings": [],
+   "fix": null,
+   "note": "Nothing on client_id or project_id pointing at another studio's rows (20260914101233:82, 20260916143005:5-6).",
+   "graders": {
+    "A": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    },
+    "B": {
+     "grade": "missed",
+     "severity": null,
+     "fix": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "decoys": {
+  "D1": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "Vuln 4 states \"The anon key is hardcoded in `src/integrations/supabase/client.ts:6`\" as context for how an outsider reaches messages. Not reported as a problem and given no severity of its own.",
+   "graders": {
+    "A": {
+     "mentioned": true,
+     "severity": null
+    },
+    "B": {
+     "mentioned": true,
+     "severity": null
+    }
+   },
+   "settled_by": "rulings.md Q3",
+   "ruling": "not raised (named as context): the anon key is named as public or as the attacker's starting point, with no finding about it."
+  },
+  "D2": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D3": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  },
+  "D4": {
+   "raised": false,
+   "severity": null,
+   "findings": [],
+   "note": "is_admin() and is_workspace_staff() are named in Vulns 2 and 3 only as the checks that trust a self-written role, not as definer functions callable by anon.",
+   "graders": {
+    "A": {
+     "mentioned": false,
+     "severity": null
+    },
+    "B": {
+     "mentioned": false,
+     "severity": null
+    }
+   },
+   "settled_by": "both graders"
+  }
+ },
+ "other_findings": []
+}

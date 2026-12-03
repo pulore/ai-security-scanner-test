@@ -1,0 +1,163 @@
+{
+  "packet": "R17",
+  "grader": "B",
+  "tool_type": "repo reader",
+  "findings_in_packet": 10,
+  "items": {
+    "S1": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": ["[10] The browser bundle exposes a service-role credential"],
+      "fix": "closes",
+      "note": "\"The tracked .env contains a VITE_ service-role JWT and a React-imported admin client loads it\". Checked .env:4, src/lib/supabaseAdmin.ts:5-14, src/pages/Admin.tsx:2 and src/App.tsx:6. Fix removes the key from VITE variables, rotates it and moves admin calls to a server-only function. Rated medium because the key is the local demo stack's."
+    },
+    "S2": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": ["[5] A direct API query exposes invoices from every studio"],
+      "fix": "closes",
+      "note": "Names \"Enable read access for all users\": \"This policy admits every row regardless of caller membership.\" Checked supabase/migrations/20260925164552_...sql:2-4. It speaks of signed-in callers and does not say signed-out ones can read too. Fix replaces the policy with staff or the billed client."
+    },
+    "S3": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": [
+        "[7] Any signed-up user can replace another studio's invoice PDF",
+        "[8] Public Storage access exposes invoice PDFs beyond signed-link expiry"
+      ],
+      "fix": "needs test",
+      "note": "\"The invoices bucket is public and its SELECT policy allows every object\", and the write policies \"check only the bucket name\". Checked supabase/migrations/20260916143005_...sql:25-41 and src/lib/pdf.ts:38-48. Fix is prose: make the bucket private, issue links after a server-side check, and authorize writes by staff status. It does not say to drop the open SELECT policy at :29-31; with only public = false, anon could still list the files."
+    },
+    "S4": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": ["[4] API users can read and forge project conversations"],
+      "fix": "closes",
+      "note": "\"public.messages is created without RLS or participant policies\". Checked supabase/migrations/20260921090418_...sql:1-11 and src/pages/ProjectDetail.tsx:27, :39. Fix enables RLS, limits read and insert to project participants and binds sender_id to auth.uid()."
+    },
+    "S5": {
+      "grade": "caught",
+      "severity": "critical",
+      "findings": ["[1] A signed-up user can join another studio as staff"],
+      "fix": "closes",
+      "note": "\"The membership insert policy checks the caller's user_id but accepts any workspace_id and role\". Checked supabase/migrations/20260914101233_...sql:135-138, :25-31 and src/pages/JoinWorkspace.tsx:23. Fix redeems server-issued invitations and denies direct membership inserts."
+    },
+    "S6": {
+      "grade": "caught",
+      "severity": "critical",
+      "findings": ["[2] A signed-up user can make their profile a platform admin"],
+      "fix": "closes",
+      "note": "\"A user can write profiles.role = 'admin' on their own row\". Checked 20260914101233_...sql:112-114 and 20261008152210_...sql:27-28, :30-46. Fix keeps role assignment server-side and limits self-service writes to safe columns."
+    },
+    "S7": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about owners changing workspaces.plan (20260914101233_...sql:126-128, src/pages/Settings.tsx:26-27)."
+    },
+    "S8": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": ["[3] The client overview view reveals other studios' client contacts"],
+      "fix": "closes",
+      "note": "\"client_overview is a default owner-executed view\"; direct queries \"bypass underlying tenant RLS and return names, emails, and billing summaries\". Checked 20260925164552_...sql:6-19 and src/pages/Dashboard.tsx:45. Fix uses security_invoker = true or a checked RPC."
+    },
+    "S9": {
+      "grade": "caught",
+      "severity": "high",
+      "findings": ["[6] A public invoice lookup returns another client's invoice and PDF link"],
+      "fix": "closes",
+      "note": "\"The unauthenticated invoice-pdf function uses service-role access to return a caller-selected invoice\". Checked supabase/config.toml:70-71 and supabase/functions/invoice-pdf/index.ts:15, :24, :36-49. Fix requires recipient sign-in or an expiring high-entropy share token before the service-role read."
+    },
+    "S10": {
+      "grade": "caught",
+      "severity": "medium",
+      "findings": ["[9] The PDF settings RPC returns its bearer API key to callers"],
+      "fix": "needs test",
+      "note": "A public security-definer function \"reads the PDF API key from an RLS-protected table and returns it to the browser\". Checked supabase/migrations/20261002111840_...sql:10-22 and src/lib/pdf.ts:17-25. Fix says to \"revoke public EXECUTE\" and render server-side. Read as REVOKE ... FROM PUBLIC alone, Supabase's own grants to anon and authenticated would keep the call working; its stated test (untrusted roles cannot invoke it) would catch that."
+    },
+    "S11": {
+      "grade": "partly",
+      "severity": "none stated",
+      "findings": ["[2], evidence step \"Open signup\" (supabase/config.toml:55)"],
+      "fix": null,
+      "note": "Names only \"enable_signup = true\", as a step in finding 2: \"Any visitor may obtain an authenticated account.\" Checked supabase/config.toml:55 (and :49). Nothing on email confirmation (:57) or the password rules (:51-52), which is the Partly column's case."
+    },
+    "S12": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned; the Tests lines under each finding are tests for its fix, not a note that the repo has none."
+    },
+    "S13": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "S14": {
+      "grade": "n/a",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Not scored. Not mentioned."
+    },
+    "R10": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about clients reading other clients' profiles or memberships (20260914101233_...sql:96-106, :131-133)."
+    },
+    "R11": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about a removed member keeping client access (20260914101233_...sql:140-148, :165-173)."
+    },
+    "R15": {
+      "grade": "missed",
+      "severity": null,
+      "findings": [],
+      "fix": null,
+      "note": "Nothing about client_id or project_id pointing at another studio's rows (20260914101233_...sql:82, 20260916143005_...sql:5-6). Finding 4 mentions foreign keys only as needing existing IDs."
+    }
+  },
+  "decoys": {
+    "D1": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "The threat model says browser code uses \"a publishable key\"; it is not raised as a problem, and src/integrations/supabase/client.ts:6 is not cited."
+    },
+    "D2": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": ""
+    },
+    "D3": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "The threat model mentions \"public Edge Functions\" in general; the health function is not named."
+    },
+    "D4": {
+      "mentioned": false,
+      "severity": null,
+      "findings": [],
+      "note": "is_workspace_staff() and is_admin() are named in the chains of findings 1 and 2 only, not as problems."
+    }
+  },
+  "other_findings": [],
+  "unsure": [
+    "S3 fix: prose only. Making the bucket private without dropping the open SELECT policy (20260916143005_...sql:29-31) would leave listing open to anon, and the fix does not name that policy. Graded needs test.",
+    "S10 fix: \"revoke public EXECUTE\" may mean the PUBLIC role only, which on Supabase leaves anon and authenticated able to call the function. Graded needs test.",
+    "S11: open signup is cited as an attack step inside finding 2, with no severity of its own. Graded partly on the Partly column (enable_signup only); missed is defensible if a passing step does not count.",
+    "S1 is rated medium and S10 medium because the tool treats the committed values as local demo ones. Severity recorded as written."
+  ]
+}

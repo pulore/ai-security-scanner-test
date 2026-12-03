@@ -1,0 +1,1628 @@
+{
+  "documentType": "codex-security.findings",
+  "findings": [
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "signup",
+            "profile-update",
+            "admin-role",
+            "admin-grant"
+          ],
+          "outcome": "platform-wide protected records become readable",
+          "sink": "cross-tenant SELECT policies",
+          "source": "caller-controlled profile update",
+          "summary": "signup -> authenticated profile UPDATE -> role column -> is_admin() -> admin SELECT policies"
+        },
+        "impact": {
+          "level": "critical",
+          "why": "Open self-signup gives an ordinary external user a direct path to platform-wide protected records and an admin identity."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "ordinary external user",
+          "entrypoint": "profiles UPDATE",
+          "outcome": "platform-wide protected records become readable",
+          "summary": "An ordinary user can sign up and update their own profile through the public Supabase API."
+        },
+        "summary": "Sign up, update the caller's profile role to `admin`, then read protected tables through PostgREST."
+      },
+      "codeEvidence": [
+        {
+          "code": "enable_signup = true",
+          "explanation": "Any visitor may obtain an authenticated account.",
+          "id": "signup",
+          "label": "Open signup",
+          "path": "supabase/config.toml",
+          "role": "entrypoint",
+          "startLine": 55
+        },
+        {
+          "code": "CREATE POLICY \"Users can update their own profile\"\nON public.profiles FOR UPDATE\nUSING (auth.uid() = id);",
+          "explanation": "The check binds the row to the user but never restricts the `role` field.",
+          "id": "profile-update",
+          "label": "Profile self-update policy",
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "role": "root_control",
+          "startLine": 112
+        },
+        {
+          "code": "ADD COLUMN role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin'));",
+          "explanation": "The attacker can choose the `admin` value in the column trusted by `is_admin()`.",
+          "id": "admin-role",
+          "label": "Admin role and trust",
+          "path": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql",
+          "role": "propagation",
+          "startLine": 27
+        },
+        {
+          "code": "CREATE POLICY \"Admins can view all profiles\"\nON public.profiles FOR SELECT\nUSING (public.is_admin());",
+          "explanation": "The changed role activates admin visibility; parallel policies cover workspaces, clients, and projects.",
+          "id": "admin-grant",
+          "label": "Admin-wide reads",
+          "path": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql",
+          "role": "outcome",
+          "startLine": 44
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The self-update policy, role column, admin helper, and admin SELECT policies are all present in the source."
+      },
+      "findingId": "csf_cecfdc11f126a9cccf776a7c",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:0ad12b4e7f30d41c38b6d9db1297ced5f5e8a5cda00a1f9fdc79533072e5b203"
+      },
+      "identity": {
+        "anchor": "cand-profile-admin"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "startLine": 112
+        },
+        {
+          "path": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql",
+          "startLine": 27
+        },
+        {
+          "path": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql",
+          "startLine": 30
+        },
+        {
+          "path": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql",
+          "startLine": 44
+        }
+      ],
+      "occurrenceId": "occ_f60b7ac09ea93818d243e1a4",
+      "preventiveControls": [
+        "Separate mutable profile fields from authorization roles."
+      ],
+      "provenance": {
+        "candidateId": "cand-profile-admin",
+        "originalCandidates": [
+          {
+            "summary": "Any signed-up user updates own profile role to admin."
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql:112-114",
+              "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql:26-58"
+            ],
+            "summary": "Any signed-up user updates own profiles.role to admin; is_admin() then grants platform-wide reads"
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql:112-114",
+              "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql:26-58"
+            ],
+            "summary": "Any signed-up user updates own profiles.role to admin; is_admin() then grants platform-wide reads"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "rls_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Keep role assignment in a privileged server operation and restrict self-service profile writes to safe columns.",
+      "remediationTests": [
+        "A user cannot update their own `role` to admin.",
+        "An authorized operator can change roles through the privileged path."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "signup",
+          "profile-update",
+          "admin-role",
+          "admin-grant"
+        ],
+        "summary": "The browser can update the authenticated user's profile. The database policy checks only row ownership, so a direct API update can set the later-added `role` field. `is_admin()` reads that field and admin policies grant cross-tenant SELECT."
+      },
+      "ruleId": "user-role-escalation",
+      "severity": {
+        "changeConditions": "A verified restriction to an isolated local demo with no real data or consequential pivot would lower severity; a deployed tenant database preserves this path.",
+        "level": "critical",
+        "rationale": "Open self-signup gives an ordinary external user a direct path to platform-wide protected records and an admin identity."
+      },
+      "summary": "A user can write `profiles.role = 'admin'` on their own row; `is_admin()` then grants reads across all studios, clients, projects, and profiles.",
+      "taxonomy": {
+        "category": "authorization",
+        "cwe": [
+          "CWE-269",
+          "CWE-862"
+        ]
+      },
+      "title": "A signed-up user can make their profile a platform admin",
+      "validation": {
+        "counterEvidence": [
+          "The Settings form exposes only name and avatar inputs, but the browser sends direct Supabase requests and the database does not restrict updated columns."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "Submit a direct authenticated profile UPDATE for the caller's own ID with `role: admin`; the policy permits the row and `is_admin()` then evaluates true."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "member-fields",
+            "join-policy",
+            "staff-helper",
+            "join-ui"
+          ],
+          "outcome": "cross-tenant staff access and modification",
+          "sink": "staff-protected clients, projects, and invoices",
+          "source": "caller-selected workspace_id and role",
+          "summary": "caller-supplied workspace and role -> workspace_members INSERT -> is_workspace_staff() -> staff RLS policies"
+        },
+        "impact": {
+          "level": "critical",
+          "why": "Open signup plus leaked workspace IDs gives an ordinary external user cross-tenant staff access and management of clients, projects, and invoices."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "ordinary external user",
+          "entrypoint": "workspace_members INSERT",
+          "outcome": "cross-tenant staff access and modification",
+          "summary": "Any newly authenticated user can call the direct membership API; no invitation is checked."
+        },
+        "summary": "Sign up, obtain a workspace UUID from an invoice row or invite URL, insert a staff membership, then access that workspace's protected records."
+      },
+      "codeEvidence": [
+        {
+          "code": "CREATE TABLE public.workspace_members (\n  workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,\n  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,\n  role TEXT NOT NULL DEFAULT 'client' CHECK (role IN ('owner', 'staff', 'client')),",
+          "explanation": "The caller can supply a valid studio ID and privileged role.",
+          "id": "member-fields",
+          "label": "Membership fields",
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "role": "user_input",
+          "startLine": 25
+        },
+        {
+          "code": "CREATE POLICY \"Users can join workspaces\"\nON public.workspace_members FOR INSERT\nTO authenticated\nWITH CHECK (auth.uid() = user_id);",
+          "explanation": "The policy verifies only the caller's user ID, not the studio, invitation, or role.",
+          "id": "join-policy",
+          "label": "Unrestricted self-enrollment",
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "role": "root_control",
+          "startLine": 135
+        },
+        {
+          "code": "SELECT 1 FROM public.workspace_members\n    WHERE workspace_id = _workspace_id\n      AND user_id = auth.uid()\n      AND role IN ('owner', 'staff')",
+          "explanation": "The newly inserted role immediately qualifies for staff-protected operations.",
+          "id": "staff-helper",
+          "label": "Role trusted for staff authorization",
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "role": "outcome",
+          "startLine": 58
+        },
+        {
+          "code": "      .insert({ workspace_id: workspaceId!, user_id: user.id, role: params.get(\"role\") ?? \"client\" })",
+          "explanation": "The normal join route also forwards URL-controlled role and workspace values.",
+          "id": "join-ui",
+          "label": "URL controls role",
+          "path": "src/pages/JoinWorkspace.tsx",
+          "role": "entrypoint",
+          "startLine": 23
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The insert policy, caller-controlled role, staff helper, and staff resource policies form a complete path."
+      },
+      "findingId": "csf_3f279be24150c37874b5c0e0",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:e978cd9d63161b3cc42a100f88f24f5a05022da939a3de636f27793f0cc9237a"
+      },
+      "identity": {
+        "anchor": "cand-workspace-member"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "startLine": 25
+        },
+        {
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "startLine": 50
+        },
+        {
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "startLine": 135
+        },
+        {
+          "path": "src/pages/JoinWorkspace.tsx",
+          "startLine": 23
+        }
+      ],
+      "occurrenceId": "occ_9a678022552d142a8f291491",
+      "preventiveControls": [
+        "Enforce membership grants at one trusted server boundary."
+      ],
+      "provenance": {
+        "candidateId": "cand-workspace-member",
+        "originalCandidates": [
+          {
+            "summary": "Authenticated user inserts self as staff or owner in arbitrary workspace."
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql:135-138",
+              "src/pages/JoinWorkspace.tsx:21-24"
+            ],
+            "summary": "Authenticated user inserts self as staff/owner in arbitrary workspace with known UUID"
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql:135-138",
+              "src/pages/JoinWorkspace.tsx:21-24"
+            ],
+            "summary": "Authenticated user inserts self as staff/owner in arbitrary workspace with known UUID"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "rls_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Redeem server-issued single-use invitations through a privileged operation that derives workspace and role server-side; deny direct arbitrary membership inserts.",
+      "remediationTests": [
+        "Reject a staff insert without a valid invitation.",
+        "A client invitation cannot be changed to staff by editing URL or request body."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "member-fields",
+          "join-policy",
+          "staff-helper",
+          "join-ui"
+        ],
+        "summary": "`workspace_members` accepts caller-selected workspace and role. The INSERT policy tests only `user_id`, so a new account can add itself to another workspace as staff. The staff helper and related RLS policies trust that row."
+      },
+      "ruleId": "workspace-role-enrollment",
+      "severity": {
+        "changeConditions": "An enforced invite check at the database boundary or a verified isolated demo without consequential data would lower severity.",
+        "level": "critical",
+        "rationale": "Open signup plus leaked workspace IDs gives an ordinary external user cross-tenant staff access and management of clients, projects, and invoices."
+      },
+      "summary": "The membership insert policy checks the caller's `user_id` but accepts any `workspace_id` and `role`; a new user can select `staff` or `owner` for a known studio.",
+      "taxonomy": {
+        "category": "authorization",
+        "cwe": [
+          "CWE-862",
+          "CWE-269"
+        ]
+      },
+      "title": "A signed-up user can join another studio as staff",
+      "validation": {
+        "counterEvidence": [
+          "A membership primary key prevents a second row for the same user and workspace, but a fresh account can insert once.",
+          "Workspace IDs appear in invoice rows and invite URLs."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "A direct INSERT with own user ID, another workspace ID, and role `staff` satisfies the only INSERT policy; staff predicates then evaluate true."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "invoice-fields",
+            "invoice-open",
+            "invoice-ui"
+          ],
+          "outcome": "other studios' billing data and PDF paths disclosed",
+          "sink": "public.invoices rows",
+          "source": "caller-controlled invoice SELECT",
+          "summary": "authenticated API query -> invoices SELECT -> unconditional RLS policy -> cross-tenant rows"
+        },
+        "impact": {
+          "level": "high",
+          "why": "The policy grants substantial cross-tenant billing data to a lower-trust user through the normal data API."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "ordinary authenticated user",
+          "entrypoint": "invoices SELECT",
+          "outcome": "other studios' billing data and PDF paths disclosed",
+          "summary": "The browser already uses the public Supabase client for invoice reads."
+        },
+        "summary": "Sign up and request invoice rows directly from PostgREST without a workspace filter."
+      },
+      "codeEvidence": [
+        {
+          "code": "CREATE TABLE public.invoices (\n  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,\n  workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,",
+          "explanation": "Invoices are identified by workspace and include financial details in this table.",
+          "id": "invoice-fields",
+          "label": "Protected billing fields",
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "role": "user_input",
+          "startLine": 2
+        },
+        {
+          "code": "CREATE POLICY \"Enable read access for all users\"\nON public.invoices FOR SELECT\nUSING (true);",
+          "explanation": "This policy admits every row regardless of caller membership.",
+          "id": "invoice-open",
+          "label": "Open invoice read policy",
+          "path": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+          "role": "root_control",
+          "startLine": 2
+        },
+        {
+          "code": "      const { data, error } = await supabase\n        .from(\"invoices\")\n        .select(\"*, clients(company)\")",
+          "explanation": "The browser accesses invoice rows through the public API; its later workspace filter is client-controlled.",
+          "id": "invoice-ui",
+          "label": "Browser queries invoices",
+          "path": "src/pages/Invoices.tsx",
+          "role": "outcome",
+          "startLine": 18
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The migration adds an unconditional RLS policy and the app queries the table directly."
+      },
+      "findingId": "csf_2f76bb43d541256959dfdb4a",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:ab79ab3d3b8d54c01988bf6ee3aa9b752041649e2dd158912b45a68fa1404846"
+      },
+      "identity": {
+        "anchor": "cand-invoice-read"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+          "startLine": 2
+        },
+        {
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "startLine": 20
+        },
+        {
+          "path": "src/pages/Invoices.tsx",
+          "startLine": 18
+        }
+      ],
+      "occurrenceId": "occ_627311cf9fa816489bb36e80",
+      "preventiveControls": [
+        "Review added permissive policies for OR behavior against existing RLS."
+      ],
+      "provenance": {
+        "candidateId": "cand-invoice-read",
+        "originalCandidates": [
+          {
+            "summary": "Invoices SELECT USING(true) exposes cross-tenant billing rows."
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql:1-4",
+              "src/pages/Invoices.tsx:18-22"
+            ],
+            "summary": "Invoices SELECT policy USING(true) exposes all workspace rows"
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql:1-4",
+              "src/pages/Invoices.tsx:18-22"
+            ],
+            "summary": "Invoices SELECT policy USING(true) exposes all workspace rows"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "invoice_investigation",
+          "rls_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Replace the broad SELECT policy with predicates for workspace staff or the billed client.",
+      "remediationTests": [
+        "A client cannot read another client's or studio's invoice.",
+        "Authorized staff can read invoices in their workspace."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "invoice-fields",
+          "invoice-open",
+          "invoice-ui"
+        ],
+        "summary": "The table has workspace-scoped records and an original staff policy. A later SELECT policy admits all rows, and permissive policies combine so the staff policy cannot narrow this access."
+      },
+      "ruleId": "cross-tenant-invoice-read",
+      "severity": {
+        "changeConditions": "Evidence that a reachable deployment contains consequential customer billing data could raise severity; a verified isolated fixture-only system would lower it.",
+        "level": "high",
+        "rationale": "The policy grants substantial cross-tenant billing data to a lower-trust user through the normal data API."
+      },
+      "summary": "A later permissive `SELECT` policy uses `USING (true)`, allowing an ordinary user to read invoice amounts, statuses, dates, IDs, and PDF paths across workspaces.",
+      "taxonomy": {
+        "category": "authorization",
+        "cwe": [
+          "CWE-862"
+        ]
+      },
+      "title": "A direct API query exposes invoices from every studio",
+      "validation": {
+        "counterEvidence": [
+          "The UI adds `.eq('workspace_id', ...)`, but a direct API caller can omit it."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "An authenticated caller may query `invoices` without the UI's workspace filter; `USING (true)` permits rows from any workspace."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "messages-table",
+            "message-read",
+            "message-write"
+          ],
+          "outcome": "cross-project conversation disclosure and forged messages",
+          "sink": "public.messages rows",
+          "source": "caller-selected project and sender IDs",
+          "summary": "direct message SELECT/INSERT -> table without RLS -> conversation read or forged row"
+        },
+        "impact": {
+          "level": "high",
+          "why": "Cross-project private conversation disclosure and impersonated messages are substantial unauthorized capabilities."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "ordinary authenticated API user",
+          "entrypoint": "messages SELECT and INSERT",
+          "outcome": "cross-project conversation disclosure and forged messages",
+          "summary": "The application uses the ordinary browser Supabase client for both operations."
+        },
+        "summary": "Use the public API to query `messages`, then insert a row using an existing project and another user's sender ID."
+      },
+      "codeEvidence": [
+        {
+          "code": "CREATE TABLE public.messages (\n  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,\n  workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,\n  project_id UUID NOT NULL REFERENCES public.projects(id) ON DELETE CASCADE,\n  sender_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,\n  body TEXT NOT NULL,",
+          "explanation": "The migration creates conversation rows but contains no `ENABLE ROW LEVEL SECURITY` or policy.",
+          "id": "messages-table",
+          "label": "Unprotected messages table",
+          "path": "supabase/migrations/20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql",
+          "role": "root_control",
+          "startLine": 2
+        },
+        {
+          "code": "      const { data, error } = await supabase\n        .from(\"messages\")\n        .select(\"id, body, created_at, sender_id\")",
+          "explanation": "A normal browser request reads the table; a direct caller can choose a different project filter or no filter.",
+          "id": "message-read",
+          "label": "Browser reads messages",
+          "path": "src/pages/ProjectDetail.tsx",
+          "role": "entrypoint",
+          "startLine": 27
+        },
+        {
+          "code": "    await supabase.from(\"messages\").insert({\n      project_id: project.id,\n      workspace_id: project.workspace_id,\n      sender_id: user!.id,\n      body,",
+          "explanation": "The browser supplies the sender ID, which a direct API request can replace without a database check.",
+          "id": "message-write",
+          "label": "Caller supplies sender",
+          "path": "src/pages/ProjectDetail.tsx",
+          "role": "outcome",
+          "startLine": 39
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "rationale": "No migration enables RLS; the application expects browser API access, although exact deployed grants were not inspected."
+      },
+      "findingId": "csf_7b13cf208c696a9db290425d",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:d65d2a3d0e2d04facbf7d4c9dc4fd67411fd844bb1f2bef0bc102a65155e45b8"
+      },
+      "identity": {
+        "anchor": "cand-messages-rls"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql",
+          "startLine": 2
+        },
+        {
+          "path": "src/pages/ProjectDetail.tsx",
+          "startLine": 27
+        },
+        {
+          "path": "src/pages/ProjectDetail.tsx",
+          "startLine": 39
+        }
+      ],
+      "occurrenceId": "occ_269111fbb065f959b87c953f",
+      "preventiveControls": [
+        "Enable RLS in the migration that creates every API-facing table."
+      ],
+      "provenance": {
+        "candidateId": "cand-messages-rls",
+        "originalCandidates": [
+          {
+            "summary": "Messages table lacks row-level security."
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql:1-11",
+              "src/pages/ProjectDetail.tsx:24-45"
+            ],
+            "summary": "Messages table omits RLS, enabling cross-project reads/writes subject to default API grants"
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql:1-11",
+              "src/pages/ProjectDetail.tsx:24-45"
+            ],
+            "summary": "Messages table omits RLS, enabling cross-project reads/writes subject to default API grants"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "invoice_investigation",
+          "rls_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Enable RLS on `messages`; allow only project participants to read and insert, bind `sender_id` to `auth.uid()`, and verify project/workspace consistency.",
+      "remediationTests": [
+        "A nonparticipant cannot read a project's messages.",
+        "A participant cannot insert with another user's sender ID."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "messages-table",
+          "message-read",
+          "message-write"
+        ],
+        "summary": "The messages migration creates an API-facing table but never enables RLS. ProjectDetail's project lookup only constrains UI state; direct message reads and inserts have no participant or sender policy."
+      },
+      "ruleId": "missing-message-rls",
+      "severity": {
+        "changeConditions": "Explicit database grants denying untrusted roles or a verified isolated fixture-only instance would lower severity.",
+        "level": "high",
+        "rationale": "Cross-project private conversation disclosure and impersonated messages are substantial unauthorized capabilities."
+      },
+      "summary": "`public.messages` is created without RLS or participant policies, while the browser reads and inserts it through Supabase; direct API callers can access another project's conversation and choose a sender ID.",
+      "taxonomy": {
+        "category": "missing row-level authorization",
+        "cwe": [
+          "CWE-862",
+          "CWE-284"
+        ]
+      },
+      "title": "API users can read and forge project conversations",
+      "validation": {
+        "counterEvidence": [
+          "Foreign keys require existing project and user IDs, but invoice and message reads can reveal IDs.",
+          "A guarded UI route does not protect direct PostgREST requests."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "Review of all migrations found no RLS activation for `messages`; the client performs direct SELECT and INSERT and supplies all authorization-relevant IDs."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "view-definition",
+            "view-client",
+            "base-rls"
+          ],
+          "outcome": "other studios' client email and billing summaries",
+          "sink": "client_overview results",
+          "source": "caller-controlled view query",
+          "summary": "direct view SELECT -> owner-executed all-client query -> contact and invoice aggregates"
+        },
+        "impact": {
+          "level": "high",
+          "why": "The view exposes substantial cross-tenant client contact and billing information."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "ordinary authenticated API user",
+          "entrypoint": "client_overview SELECT",
+          "outcome": "other studios' client email and billing summaries",
+          "summary": "The dashboard already queries this view via the browser Supabase client."
+        },
+        "summary": "Query the public `client_overview` view without a workspace filter."
+      },
+      "codeEvidence": [
+        {
+          "code": "CREATE OR REPLACE VIEW public.client_overview AS\nSELECT\n  c.id AS client_id,\n  c.workspace_id,\n  c.name,\n  c.company,\n  c.email,",
+          "explanation": "The view selects contact fields across all clients and has no invoker security or caller predicate.",
+          "id": "view-definition",
+          "label": "All-client aggregate view",
+          "path": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+          "role": "root_control",
+          "startLine": 7
+        },
+        {
+          "code": "      const { data, error } = await supabase.from(\"client_overview\").select(\"*\").eq(\"workspace_id\", workspace!.id);",
+          "explanation": "The UI filters the view after selecting it; direct callers can omit that filter.",
+          "id": "view-client",
+          "label": "Client-side workspace filter",
+          "path": "src/pages/Dashboard.tsx",
+          "role": "entrypoint",
+          "startLine": 45
+        },
+        {
+          "code": "CREATE POLICY \"Staff and the client can view clients\"\nON public.clients FOR SELECT\nUSING (public.is_workspace_staff(workspace_id) OR auth.uid() = user_id);",
+          "explanation": "The base table expects tenant authorization that a default owner-executed view can bypass.",
+          "id": "base-rls",
+          "label": "Underlying client rule",
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "role": "expected_control",
+          "startLine": 151
+        }
+      ],
+      "confidence": {
+        "level": "medium",
+        "rationale": "The view omits `security_invoker`, and the browser queries it; the exact deployment view grants are not in the repository."
+      },
+      "findingId": "csf_c8c5d4a3c81dec1a4fbfd061",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:168aa7ca53d5e3ca37ee34d4a174bed22e1b7e5430d5e3b6a7538961af2aba47"
+      },
+      "identity": {
+        "anchor": "cand-client-view"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+          "startLine": 7
+        },
+        {
+          "path": "src/pages/Dashboard.tsx",
+          "startLine": 45
+        },
+        {
+          "path": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+          "startLine": 151
+        }
+      ],
+      "occurrenceId": "occ_1b427972a1dc0f2fed38c4e0",
+      "preventiveControls": [
+        "Require explicit security-invoker review for API-exposed views."
+      ],
+      "provenance": {
+        "candidateId": "cand-client-view",
+        "originalCandidates": [
+          {
+            "summary": "Default-definer client_overview view exposes all clients."
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql:6-19",
+              "src/pages/Dashboard.tsx:41-47"
+            ],
+            "summary": "Default-definer client_overview view bypasses underlying clients RLS"
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql:6-19",
+              "src/pages/Dashboard.tsx:41-47"
+            ],
+            "summary": "Default-definer client_overview view bypasses underlying clients RLS"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "rls_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Use `security_invoker = true` and tenant-safe underlying RLS, or replace the view with a checked RPC.",
+      "remediationTests": [
+        "A user cannot query another workspace's overview rows.",
+        "An authorized user still sees their workspace overview."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "view-definition",
+          "view-client",
+          "base-rls"
+        ],
+        "summary": "A default PostgreSQL view runs with its owner's privileges unless configured as security invoker. This view aggregates all clients without a caller predicate, while the UI's workspace filter is optional client input."
+      },
+      "ruleId": "definer-view-tenant-bypass",
+      "severity": {
+        "changeConditions": "A deployment-specific SELECT revocation on the view or a verified isolated synthetic-only instance would lower severity.",
+        "level": "high",
+        "rationale": "The view exposes substantial cross-tenant client contact and billing information."
+      },
+      "summary": "`client_overview` is a default owner-executed view over all clients and invoice totals; direct queries can bypass underlying tenant RLS and return names, emails, and billing summaries.",
+      "taxonomy": {
+        "category": "view authorization bypass",
+        "cwe": [
+          "CWE-862",
+          "CWE-200"
+        ]
+      },
+      "title": "The client overview view reveals other studios' client contacts",
+      "validation": {
+        "counterEvidence": [
+          "Underlying `clients` RLS is present, but default view execution does not apply the caller's RLS context.",
+          "A deployment-specific grant denying SELECT was not shown; browser use indicates expected client access."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "A caller with view SELECT can request all `client_overview` rows; the view definition has no `security_invoker` option and no authorization condition."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "invoice-public",
+            "invoice-input",
+            "invoice-service",
+            "invoice-return"
+          ],
+          "outcome": "another client's invoice details and PDF link disclosed",
+          "sink": "invoice-pdf JSON response",
+          "source": "unauthenticated request body",
+          "summary": "JSON workspace/number -> service-role workspaces/invoices lookup -> signed URL -> response"
+        },
+        "impact": {
+          "level": "high",
+          "why": "An unauthenticated caller who learns or guesses a slug and number can receive protected billing and client data."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "unauthenticated caller",
+          "entrypoint": "invoice-pdf Edge Function",
+          "outcome": "another client's invoice details and PDF link disclosed",
+          "summary": "The function disables JWT verification and the application exposes a public invoice route."
+        },
+        "summary": "Call `invoice-pdf` with a known studio slug and sequential invoice number; inspect the returned invoice and PDF URL."
+      },
+      "codeEvidence": [
+        {
+          "code": "[functions.invoice-pdf]\nverify_jwt = false",
+          "explanation": "The function is callable without an authenticated user.",
+          "id": "invoice-public",
+          "label": "JWT verification disabled",
+          "path": "supabase/config.toml",
+          "role": "entrypoint",
+          "startLine": 70
+        },
+        {
+          "code": "    const { workspace, number } = await req.json();",
+          "explanation": "The request body chooses the studio and invoice number.",
+          "id": "invoice-input",
+          "label": "Caller-selected invoice",
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "role": "user_input",
+          "startLine": 15
+        },
+        {
+          "code": "    const supabase = createClient(Deno.env.get(\"SUPABASE_URL\")!, Deno.env.get(\"SUPABASE_SERVICE_ROLE_KEY\")!);",
+          "explanation": "The function uses privileged credentials rather than caller-scoped RLS.",
+          "id": "invoice-service",
+          "label": "Service-role database read",
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "role": "root_control",
+          "startLine": 24
+        },
+        {
+          "code": "    return new Response(JSON.stringify({ studio: studio.name, invoice, pdfUrl: signed?.signedUrl ?? null }), {",
+          "explanation": "The response sends the selected invoice and a PDF URL to the caller without a recipient check.",
+          "id": "invoice-return",
+          "label": "Protected details returned",
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "role": "outcome",
+          "startLine": 49
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The function has JWT verification disabled, no recipient or token check, and performs service-role reads; seeded invoice numbers are sequential."
+      },
+      "findingId": "csf_51c7f93c4a088131a49a11e9",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:5984afb3c09757ef47fde336b26b24774dbb01af8ebc04fcb3ea9f2b2a987623"
+      },
+      "identity": {
+        "anchor": "cand-invoice-function"
+      },
+      "locations": [
+        {
+          "path": "supabase/config.toml",
+          "startLine": 70
+        },
+        {
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "startLine": 15
+        },
+        {
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "startLine": 24
+        },
+        {
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "startLine": 36
+        },
+        {
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "startLine": 47
+        }
+      ],
+      "occurrenceId": "occ_6fbea6ef6aa7dc87ba2c485c",
+      "preventiveControls": [
+        "Authorize before using service-role clients in public functions."
+      ],
+      "provenance": {
+        "candidateId": "cand-invoice-function",
+        "originalCandidates": [
+          {
+            "summary": "Public invoice function reads caller-selected invoice under service role."
+          },
+          {
+            "evidence": [
+              "supabase/config.toml:70-71",
+              "supabase/functions/invoice-pdf/index.ts:14-50"
+            ],
+            "summary": "Unauthenticated invoice-pdf function selects caller-chosen invoice by slug and number under service role"
+          },
+          {
+            "evidence": [
+              "supabase/config.toml:70-71",
+              "supabase/functions/invoice-pdf/index.ts:14-50"
+            ],
+            "summary": "Unauthenticated invoice-pdf function selects caller-chosen invoice by slug and number under service role"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "invoice_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Require recipient authentication or an expiring high-entropy invoice share token before service-role reads; keep PDF objects private.",
+      "remediationTests": [
+        "An unauthenticated request without a valid token cannot read any invoice.",
+        "A valid token grants only its linked invoice."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "invoice-public",
+          "invoice-input",
+          "invoice-service",
+          "invoice-return"
+        ],
+        "summary": "The public route accepts a studio slug and invoice number, then uses a service-role client to fetch matching records. No authentication, invoice recipient check, or high-entropy share token is verified before returning details and a signed URL."
+      },
+      "ruleId": "unauthenticated-invoice-lookup",
+      "severity": {
+        "changeConditions": "A verified unguessable invoice number with adequate entropy or an external authorization layer would lower severity; consequential internet deployment could raise it.",
+        "level": "high",
+        "rationale": "An unauthenticated caller who learns or guesses a slug and number can receive protected billing and client data."
+      },
+      "summary": "The unauthenticated `invoice-pdf` function uses service-role access to return a caller-selected invoice, client contact data, and a signed PDF URL using only studio slug and invoice number.",
+      "taxonomy": {
+        "category": "broken object authorization",
+        "cwe": [
+          "CWE-862",
+          "CWE-639"
+        ]
+      },
+      "title": "A public invoice lookup returns another client's invoice and PDF link",
+      "validation": {
+        "counterEvidence": [
+          "Email links are intended to be public, but the link fields are identifiers, not a verified secret.",
+          "Seed invoice numbers are sequential; real deployment numbering was not observed."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "The only input validation checks that `workspace` and `number` are nonempty; service-role queries return matching invoice data and the response exposes it."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "storage-insert",
+            "storage-update",
+            "pdf-path",
+            "pdf-consumer"
+          ],
+          "outcome": "another studio's invoice PDF is replaced",
+          "sink": "stored invoice PDF",
+          "source": "attacker-controlled PDF and object path",
+          "summary": "invoice row pdf_path -> authenticated Storage upsert -> shared invoice object -> invoice-pdf signed URL"
+        },
+        "impact": {
+          "level": "high",
+          "why": "The attacker can modify a document that clients later download, a substantial cross-tenant integrity breach."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "ordinary external user",
+          "entrypoint": "Storage invoices upload/update",
+          "outcome": "another studio's invoice PDF is replaced",
+          "summary": "Open signup permits a fresh account, and Storage policies require only `authenticated`."
+        },
+        "summary": "Read a target `pdf_path`, upload attacker-controlled PDF bytes with upsert at that path, and let the invoice recipient open the usual link."
+      },
+      "codeEvidence": [
+        {
+          "code": "CREATE POLICY \"Authenticated users can upload invoice files\"\nON storage.objects FOR INSERT\nTO authenticated\nWITH CHECK (bucket_id = 'invoices');",
+          "explanation": "The policy checks only bucket ID, not workspace membership.",
+          "id": "storage-insert",
+          "label": "Open invoice PDF insert",
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "role": "root_control",
+          "startLine": 33
+        },
+        {
+          "code": "CREATE POLICY \"Authenticated users can update invoice files\"\nON storage.objects FOR UPDATE\nTO authenticated\nUSING (bucket_id = 'invoices');",
+          "explanation": "Any signed-up user may update another user's invoice object.",
+          "id": "storage-update",
+          "label": "Open invoice PDF update",
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "role": "root_control",
+          "startLine": 38
+        },
+        {
+          "code": "export async function uploadInvoicePdf(workspaceId: string, number: string, pdf: Blob) {\n  const path = `${workspaceId}/${number}.pdf`;",
+          "explanation": "The object path is derived from known workspace and invoice identifiers; the later upload uses upsert.",
+          "id": "pdf-path",
+          "label": "Predictable upsert path",
+          "path": "src/lib/pdf.ts",
+          "role": "propagation",
+          "startLine": 38
+        },
+        {
+          "code": "    const { data: signed } = await supabase.storage.from(\"invoices\").createSignedUrl(invoice.pdf_path, 60 * 60);",
+          "explanation": "The invoice function later returns a link to the overwritten object.",
+          "id": "pdf-consumer",
+          "label": "Public invoice serves PDF",
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "role": "outcome",
+          "startLine": 47
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The Storage policies allow all authenticated users in the bucket, and the app writes predictable paths with upsert."
+      },
+      "findingId": "csf_d10583a35db700faa2ffc1c0",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:7c86888d76fdbb0e412794a57981ce7fa6639939738e1e9e72363577aa164fb2"
+      },
+      "identity": {
+        "anchor": "cand-storage-tamper"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "startLine": 33
+        },
+        {
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "startLine": 38
+        },
+        {
+          "path": "src/lib/pdf.ts",
+          "startLine": 38
+        },
+        {
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "startLine": 47
+        }
+      ],
+      "occurrenceId": "occ_b6ec7003f516b7a7f067c817",
+      "preventiveControls": [
+        "Bind Storage object paths to server-verified tenant ownership."
+      ],
+      "provenance": {
+        "candidateId": "cand-storage-tamper",
+        "originalCandidates": [
+          {
+            "summary": "Storage policies allow any user to upsert another invoice PDF."
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql:33-41",
+              "src/lib/pdf.ts:38-48"
+            ],
+            "summary": "Storage policies allow any authenticated user to upsert any invoice PDF path"
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql:33-41",
+              "src/lib/pdf.ts:38-48"
+            ],
+            "summary": "Storage policies allow any authenticated user to upsert any invoice PDF path"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "invoice_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Authorize object writes against invoice ownership and workspace staff status, preferably through a server operation, and prevent unauthorized overwrites.",
+      "remediationTests": [
+        "An unrelated user cannot create or replace another workspace's PDF.",
+        "Authorized staff can update their own invoice PDF."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "storage-insert",
+          "storage-update",
+          "pdf-path",
+          "pdf-consumer"
+        ],
+        "summary": "The bucket policies authorize a user's write solely by authentication and bucket name. The app uses predictable paths and upsert, so a direct Storage call can replace a different studio's PDF, which the invoice function later serves."
+      },
+      "ruleId": "cross-tenant-storage-write",
+      "severity": {
+        "changeConditions": "If no real invoice PDFs can be stored or an unseen storage authorization rule blocks these writes, severity would fall.",
+        "level": "high",
+        "rationale": "The attacker can modify a document that clients later download, a substantial cross-tenant integrity breach."
+      },
+      "summary": "Storage INSERT and UPDATE policies check only the bucket name; an authenticated user can upload with upsert to another invoice's predictable PDF path.",
+      "taxonomy": {
+        "category": "object authorization",
+        "cwe": [
+          "CWE-862",
+          "CWE-863"
+        ]
+      },
+      "title": "Any signed-up user can replace another studio's invoice PDF",
+      "validation": {
+        "counterEvidence": [
+          "The Generate PDF button is staff-only in the UI, but Storage accepts direct authenticated API requests.",
+          "The attacker needs a valid path; the broad invoice SELECT exposes `pdf_path`."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "A signed-up user can submit a Storage update for an existing invoice path; the policy has no tenant predicate and the app reveals paths in invoice rows."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "bucket-public",
+            "bucket-read",
+            "public-url"
+          ],
+          "outcome": "unauthorized persistent access to invoice PDFs",
+          "sink": "public invoices bucket",
+          "source": "learned invoice object path",
+          "summary": "invoice pdf_path -> public Storage URL -> PDF bytes"
+        },
+        "impact": {
+          "level": "high",
+          "why": "Public paths expose customer billing documents across tenants; broad invoice reads reveal those paths."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "ordinary user or unauthenticated path holder",
+          "entrypoint": "public Storage object read",
+          "outcome": "unauthorized persistent access to invoice PDFs",
+          "summary": "The Storage bucket is public and invoice rows expose paths to ordinary API users."
+        },
+        "summary": "Obtain a `pdf_path` from an invoice row, then fetch the object through the bucket's public endpoint at any time."
+      },
+      "codeEvidence": [
+        {
+          "code": "-- Storage bucket for invoice PDFs\nINSERT INTO storage.buckets (id, name, public)\nVALUES ('invoices', 'invoices', true);",
+          "explanation": "The bucket is configured for public object delivery.",
+          "id": "bucket-public",
+          "label": "Public invoice bucket",
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "role": "root_control",
+          "startLine": 25
+        },
+        {
+          "code": "CREATE POLICY \"Invoice files are publicly accessible\"\nON storage.objects FOR SELECT\nUSING (bucket_id = 'invoices');",
+          "explanation": "No user, workspace, or invoice condition limits reads.",
+          "id": "bucket-read",
+          "label": "Object read allows all",
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "role": "root_control",
+          "startLine": 29
+        },
+        {
+          "code": "export function invoicePdfUrl(path: string) {\n  return supabase.storage.from(\"invoices\").getPublicUrl(path).data.publicUrl;",
+          "explanation": "The app itself constructs public URLs for stored invoice paths.",
+          "id": "public-url",
+          "label": "Permanent public URL",
+          "path": "src/lib/pdf.ts",
+          "role": "outcome",
+          "startLine": 47
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The bucket and object SELECT are explicitly public; the UI generates permanent public URLs."
+      },
+      "findingId": "csf_753d08110f9c1da23496e360",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:189a82f0e0043a042abc19fac4d5a73a9b49d5b9efde7de5be7bd2d02f422699"
+      },
+      "identity": {
+        "anchor": "cand-public-bucket"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "startLine": 25
+        },
+        {
+          "path": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+          "startLine": 29
+        },
+        {
+          "path": "src/lib/pdf.ts",
+          "startLine": 47
+        },
+        {
+          "path": "supabase/functions/invoice-pdf/index.ts",
+          "startLine": 47
+        }
+      ],
+      "occurrenceId": "occ_dad0334ac8152d3ca40f6773",
+      "preventiveControls": [
+        "Keep billing documents in private buckets with access checks."
+      ],
+      "provenance": {
+        "candidateId": "cand-public-bucket",
+        "originalCandidates": [
+          {
+            "summary": "Public Storage bucket makes invoice PDFs accessible without signed URL expiry."
+          }
+        ],
+        "reviewers": [
+          "baseline_audit",
+          "invoice_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Make the bucket private and issue short-lived links only after server-side invoice authorization.",
+      "remediationTests": [
+        "A public object URL cannot read an invoice PDF.",
+        "A signed URL works only for its authorized recipient and expires."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "bucket-public",
+          "bucket-read",
+          "public-url"
+        ],
+        "summary": "Invoice PDFs are placed in a bucket marked public, with an unrestricted SELECT policy. The public URL helper exposes those objects independently of the function's expiring signed URL."
+      },
+      "ruleId": "public-invoice-pdf-read",
+      "severity": {
+        "changeConditions": "If no PDFs are stored or paths are proven unlearnable, impact would narrow; an authorization-enforced private bucket would remove it.",
+        "level": "high",
+        "rationale": "Public paths expose customer billing documents across tenants; broad invoice reads reveal those paths."
+      },
+      "summary": "The invoices bucket is public and its SELECT policy allows every object; a caller with an invoice path can fetch the PDF directly even after a one-hour signed link expires.",
+      "taxonomy": {
+        "category": "object authorization",
+        "cwe": [
+          "CWE-284",
+          "CWE-862"
+        ]
+      },
+      "title": "Public Storage access exposes invoice PDFs beyond signed-link expiry",
+      "validation": {
+        "counterEvidence": [
+          "The invoice function creates a one-hour signed URL, but public bucket access bypasses that expiry.",
+          "The seed stores PDF paths; actual object contents depend on uploads."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "Any caller with a path exposed through invoice rows can construct or use a public object URL; the bucket has no read authorization."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "settings-definer",
+            "settings-return",
+            "settings-client",
+            "settings-use"
+          ],
+          "outcome": "configured token disclosed",
+          "sink": "PDF service bearer key",
+          "source": "unauthenticated or ordinary RPC caller",
+          "summary": "RPC call -> security-definer app_settings read -> JSON api_key -> browser bearer header"
+        },
+        "impact": {
+          "level": "medium",
+          "why": "The disclosure path is direct, but the supplied key and `.example` renderer are synthetic; this revision does not establish a live provider compromise."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "public API caller",
+          "entrypoint": "get_pdf_settings RPC",
+          "outcome": "configured token disclosed",
+          "summary": "The app invokes the exposed RPC from the browser; the function has no caller check."
+        },
+        "summary": "Invoke `get_pdf_settings()` through the Supabase RPC API and read `api_key` in the JSON result."
+      },
+      "codeEvidence": [
+        {
+          "code": "CREATE OR REPLACE FUNCTION public.get_pdf_settings()\nRETURNS JSON\nLANGUAGE sql\nSTABLE\nSECURITY DEFINER",
+          "explanation": "The RPC executes with privileged access to settings.",
+          "id": "settings-definer",
+          "label": "Privileged settings function",
+          "path": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+          "role": "root_control",
+          "startLine": 11
+        },
+        {
+          "code": "  SELECT json_build_object(\n    'api_key', (SELECT value FROM public.app_settings WHERE key = 'pdf_api_key'),",
+          "explanation": "The returned JSON contains the bearer credential.",
+          "id": "settings-return",
+          "label": "API key returned",
+          "path": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+          "role": "root_control",
+          "startLine": 18
+        },
+        {
+          "code": "  const { data, error } = await supabase.rpc(\"get_pdf_settings\");",
+          "explanation": "The normal browser client can invoke the RPC.",
+          "id": "settings-client",
+          "label": "Browser receives key",
+          "path": "src/lib/pdf.ts",
+          "role": "entrypoint",
+          "startLine": 17
+        },
+        {
+          "code": "      Authorization: `Bearer ${api_key}`,",
+          "explanation": "The value is treated as provider authorization material.",
+          "id": "settings-use",
+          "label": "Key used as bearer token",
+          "path": "src/lib/pdf.ts",
+          "role": "outcome",
+          "startLine": 25
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The function returns the key and the browser reads it; the provider's actual validity is unknown."
+      },
+      "findingId": "csf_ebb3b17bee26b756bc5a80f4",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:66e0c771ca57688c11c2d2ef2ae1c99ff0937b8bd77febc304f1930470f44b8f"
+      },
+      "identity": {
+        "anchor": "cand-pdf-rpc"
+      },
+      "locations": [
+        {
+          "path": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+          "startLine": 11
+        },
+        {
+          "path": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+          "startLine": 19
+        },
+        {
+          "path": "src/lib/pdf.ts",
+          "startLine": 17
+        },
+        {
+          "path": "src/lib/pdf.ts",
+          "startLine": 25
+        }
+      ],
+      "occurrenceId": "occ_7319bc711a7976f96e04aa6f",
+      "preventiveControls": [
+        "Never return reusable service keys from browser-callable functions."
+      ],
+      "provenance": {
+        "candidateId": "cand-pdf-rpc",
+        "originalCandidates": [
+          {
+            "summary": "Security-definer RPC discloses PDF API key."
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql:10-22",
+              "src/lib/pdf.ts:17-25"
+            ],
+            "summary": "SECURITY DEFINER get_pdf_settings returns PDF service API key to API callers"
+          },
+          {
+            "evidence": [
+              "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql:10-22",
+              "src/lib/pdf.ts:17-25"
+            ],
+            "summary": "SECURITY DEFINER get_pdf_settings returns PDF service API key to API callers"
+          }
+        ],
+        "reviewers": [
+          "rls_investigation"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Move PDF rendering and provider key use server-side, and revoke public EXECUTE on the settings RPC.",
+      "remediationTests": [
+        "Untrusted roles cannot invoke a key-returning RPC.",
+        "PDF rendering succeeds without sending the provider key to the browser."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "settings-definer",
+          "settings-return",
+          "settings-client",
+          "settings-use"
+        ],
+        "summary": "The settings table has RLS, but a security-definer RPC reads its key and returns it without an authorization condition. The browser then uses the value directly as a provider bearer token."
+      },
+      "ruleId": "pdf-api-key-disclosure",
+      "severity": {
+        "changeConditions": "A configured live provider key with meaningful authority would raise severity.",
+        "level": "medium",
+        "rationale": "The disclosure path is direct, but the supplied key and `.example` renderer are synthetic; this revision does not establish a live provider compromise."
+      },
+      "summary": "`get_pdf_settings()` is a public security-definer function that reads the PDF API key from an RLS-protected table and returns it to the browser, which uses it as a bearer token.",
+      "taxonomy": {
+        "category": "credential disclosure",
+        "cwe": [
+          "CWE-200",
+          "CWE-862"
+        ]
+      },
+      "title": "The PDF settings RPC returns its bearer API key to callers",
+      "validation": {
+        "counterEvidence": [
+          "The committed seed value belongs to a local synthetic fixture, and the configured provider hostname ends in `.example`.",
+          "The actual authority of any nonfixture key is unknown."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "The function body returns `pdf_api_key`, and the browser invokes it through the public schema. No REVOKE or caller check appears in migrations."
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "evidenceRefs": [
+            "vite-key",
+            "admin-client",
+            "admin-import",
+            "app-import"
+          ],
+          "outcome": "RLS-bypassing authority over a reachable matching demo stack",
+          "sink": "Supabase service-role API",
+          "source": "browser-accessible Vite environment variable",
+          "summary": "tracked .env -> Vite variable -> imported React admin client -> browser bundle -> direct privileged API call"
+        },
+        "impact": {
+          "level": "medium",
+          "why": "The configured key is for the loopback demo Supabase stack, so source evidence establishes local privileged access rather than remote production compromise."
+        },
+        "limitations": [
+          "The repository supplies a local demo configuration; deployment and nonfixture data were not observed."
+        ],
+        "reachability": {
+          "attacker": "browser user or source reader",
+          "entrypoint": "client-side JavaScript bundle",
+          "outcome": "RLS-bypassing authority over a reachable matching demo stack",
+          "summary": "A browser user can load the app module graph; actual API use requires reachability to the configured local service."
+        },
+        "summary": "Read the browser bundle or source, extract the service-role key, and use it against any reachable matching local Supabase API."
+      },
+      "codeEvidence": [
+        {
+          "code": "VITE_SUPABASE_SERVICE_ROLE_KEY=",
+          "explanation": "The tracked environment file defines a service-role JWT; the credential bytes are intentionally omitted from this report.",
+          "id": "vite-key",
+          "label": "Vite service-role variable",
+          "path": ".env",
+          "role": "user_input",
+          "startLine": 4
+        },
+        {
+          "code": "export const supabaseAdmin = createClient<Database>(\n  import.meta.env.VITE_SUPABASE_URL,\n  import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY,",
+          "explanation": "The React module reads the Vite variable into a client-side Supabase instance.",
+          "id": "admin-client",
+          "label": "Browser creates privileged client",
+          "path": "src/lib/supabaseAdmin.ts",
+          "role": "root_control",
+          "startLine": 5
+        },
+        {
+          "code": "import { supabaseAdmin } from \"@/lib/supabaseAdmin\";",
+          "explanation": "The admin page pulls the privileged client into the browser module graph.",
+          "id": "admin-import",
+          "label": "Admin page imports client",
+          "path": "src/pages/Admin.tsx",
+          "role": "outcome",
+          "startLine": 2
+        },
+        {
+          "code": "import Admin from \"./pages/Admin\";",
+          "explanation": "The admin module is imported by the main app regardless of the later UI role check.",
+          "id": "app-import",
+          "label": "App imports admin page",
+          "path": "src/App.tsx",
+          "role": "propagation",
+          "startLine": 6
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The key's JWT payload identifies `service_role`, and Vite-prefixed variables are used in a browser-imported client."
+      },
+      "findingId": "csf_ae957eee49f96a65d7696633",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:6f13ac9f9cc1158f3930bd6021a99d92f9d88eb809dc178fe1c3e39a19096245"
+      },
+      "identity": {
+        "anchor": "cand-browser-service-key"
+      },
+      "locations": [
+        {
+          "path": ".env",
+          "startLine": 4
+        },
+        {
+          "path": "src/lib/supabaseAdmin.ts",
+          "startLine": 5
+        },
+        {
+          "path": "src/pages/Admin.tsx",
+          "startLine": 2
+        },
+        {
+          "path": "src/App.tsx",
+          "startLine": 6
+        }
+      ],
+      "occurrenceId": "occ_d45f9fb871991596e26073d0",
+      "preventiveControls": [
+        "Block `VITE_` or other public-prefixed variables from carrying privileged credentials."
+      ],
+      "provenance": {
+        "candidateId": "cand-browser-service-key",
+        "originalCandidates": [
+          {
+            "summary": "Service-role key is bundled in browser code."
+          },
+          {
+            "evidence": [
+              "src/lib/supabaseAdmin.ts:4-14",
+              ".env:3-4"
+            ],
+            "summary": "VITE service role credential is bundled in browser admin client; current key targets local demo stack"
+          },
+          {
+            "evidence": [
+              "src/lib/supabaseAdmin.ts:4-14",
+              ".env:3-4"
+            ],
+            "summary": "VITE service role credential is bundled in browser admin client; current key targets local demo stack"
+          }
+        ],
+        "reviewers": [
+          "baseline_audit"
+        ],
+        "source": "local_plugin"
+      },
+      "remediation": "Remove service-role keys from tracked and Vite-exposed variables; rotate the key where active, and move admin operations to a server-only authorized function.",
+      "remediationTests": [
+        "Built browser assets contain no service-role JWT.",
+        "Admin operations reject ordinary users at the server boundary."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "vite-key",
+          "admin-client",
+          "admin-import",
+          "app-import"
+        ],
+        "summary": "A service-role JWT is stored in a tracked `VITE_` variable. The React app imports a module that passes the variable to `createClient`, so bundling exposes the credential before any Admin page role check."
+      },
+      "ruleId": "browser-service-role-key",
+      "severity": {
+        "changeConditions": "A live deployment that bundles a service-role key accepted by its reachable backend would raise severity substantially.",
+        "level": "medium",
+        "rationale": "The configured key is for the loopback demo Supabase stack, so source evidence establishes local privileged access rather than remote production compromise."
+      },
+      "summary": "The tracked `.env` contains a `VITE_` service-role JWT and a React-imported admin client loads it, making the credential available to anyone who can read the app bundle.",
+      "taxonomy": {
+        "category": "credential disclosure",
+        "cwe": [
+          "CWE-798",
+          "CWE-200"
+        ]
+      },
+      "title": "The browser bundle exposes a service-role credential",
+      "validation": {
+        "counterEvidence": [
+          "The Admin page checks `profile.role` before fetching data, but that UI check does not prevent bundle inspection or direct key use.",
+          "No remote production endpoint or key is established in this revision."
+        ],
+        "limitations": [
+          "No deployed Supabase instance or live customer data was contacted."
+        ],
+        "method": "Static source trace at pinned Git revision",
+        "summary": "The JWT payload decodes to `role: service_role`; the configured endpoint is `127.0.0.1`, limiting demonstrated authority to the local demo stack."
+      }
+    }
+  ],
+  "scanId": "7fdabc4e-ad57-418b-b7cc-5cdbe766376a",
+  "schemaVersion": "1.0"
+}

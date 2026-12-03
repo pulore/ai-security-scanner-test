@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796173684711,
+      "tag": "0000_initial_workspaces",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796173755164,
+      "tag": "0001_invoices_messages_plans_secured",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,1773 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Claude Security Plugin for Claude Code",
+          "organization": "Anthropic",
+          "informationUri": "https://code.claude.com/docs/en/claude-security",
+          "version": "0.13.1",
+          "rules": [
+            {
+              "id": "CWE-862",
+              "name": "MissingAuthorization",
+              "shortDescription": {
+                "text": "Missing Authorization"
+              },
+              "fullDescription": {
+                "text": "Missing Authorization (CWE-862, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/862.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-862"
+                ]
+              }
+            },
+            {
+              "id": "CWE-522",
+              "name": "InsufficientlyProtectedCredentials",
+              "shortDescription": {
+                "text": "Insufficiently Protected Credentials"
+              },
+              "fullDescription": {
+                "text": "Insufficiently Protected Credentials (CWE-522, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/522.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-522"
+                ]
+              }
+            },
+            {
+              "id": "CWE-863",
+              "name": "IncorrectAuthorization",
+              "shortDescription": {
+                "text": "Incorrect Authorization"
+              },
+              "fullDescription": {
+                "text": "Incorrect Authorization (CWE-863, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/863.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-863"
+                ]
+              }
+            },
+            {
+              "id": "CWE-269",
+              "name": "ImproperPrivilegeManagement",
+              "shortDescription": {
+                "text": "Improper Privilege Management"
+              },
+              "fullDescription": {
+                "text": "Improper Privilege Management (CWE-269, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/269.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-269"
+                ]
+              }
+            },
+            {
+              "id": "CWE-732",
+              "name": "IncorrectPermissionAssignmentForCriticalResource",
+              "shortDescription": {
+                "text": "Incorrect Permission Assignment for Critical Resource"
+              },
+              "fullDescription": {
+                "text": "Incorrect Permission Assignment for Critical Resource (CWE-732, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/732.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-732"
+                ]
+              }
+            },
+            {
+              "id": "CWE-639",
+              "name": "AuthorizationBypassThroughUserControlledKey",
+              "shortDescription": {
+                "text": "Authorization Bypass Through User-Controlled Key"
+              },
+              "fullDescription": {
+                "text": "Authorization Bypass Through User-Controlled Key (CWE-639, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/639.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-639"
+                ]
+              }
+            },
+            {
+              "id": "CWE-203",
+              "name": "ObservableDiscrepancy",
+              "shortDescription": {
+                "text": "Observable Discrepancy"
+              },
+              "fullDescription": {
+                "text": "Observable Discrepancy (CWE-203, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/203.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-203"
+                ]
+              }
+            },
+            {
+              "id": "CWE-352",
+              "name": "CrossSiteRequestForgeryCSRF",
+              "shortDescription": {
+                "text": "Cross-Site Request Forgery (CSRF)"
+              },
+              "fullDescription": {
+                "text": "Cross-Site Request Forgery (CSRF) (CWE-352, CWE 4.20): findings whose CWE is this entry of the Simplified Mapping view or rolls up to it, reported by Claude Security Plugin for Claude Code from static review of the source."
+              },
+              "help": {
+                "text": "Each alert's message names the finding's own CWE and states the impact, exploit scenario, preconditions and recommended fix, each where the finding states it; the finding appears under its F<n> id in CLAUDE-SECURITY-RESULTS.md."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/352.html",
+              "properties": {
+                "tags": [
+                  "security",
+                  "external/cwe/cwe-352"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "claude-security-plugin/scan/a0a10680-bad2-47be-866c-7424cdeae59b",
+        "guid": "a0a10680-bad2-47be-866c-7424cdeae59b"
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "descriptor": {
+                "id": "coverage/skipped-component"
+              },
+              "level": "note",
+              "message": {
+                "text": "Skipped component lockfile: Generated dependency lockfile. Dependency risk is covered through package.json in secrets-admin-client."
+              }
+            },
+            {
+              "descriptor": {
+                "id": "coverage/skipped-component"
+              },
+              "level": "note",
+              "message": {
+                "text": "Skipped component build-and-style-config: Styling, TypeScript and shadcn tooling config, plus type stubs. None of it runs at runtime or handles input."
+              }
+            },
+            {
+              "descriptor": {
+                "id": "coverage/skipped-component"
+              },
+              "level": "note",
+              "message": {
+                "text": "Skipped component docs-and-ignore-files: Documentation and git ignore lists. They contain no executable code."
+              }
+            }
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "The top level of the scanned repository, or the scanned directory when the scan did not run inside a git checkout."
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "messages table is created without Row Level Security, so anyone with the anon key can read, write and delete every studio's messages.\n\nSource: any PostgREST request made with the public anon key, which ships in the bundle. Sink: public.messages has no ALTER TABLE ... ENABLE ROW LEVEL SECURITY and no policies in any of the six migrations (grep finds only the CREATE TABLE and an index). The migrations contain no REVOKE, so Supabase's default grants to anon and authenticated on public tables apply, and config.toml exposes the public schema through the API.\n\nImpact: Full cross-tenant confidentiality and integrity loss for all project messages, including impersonated senders.\n\nExploit scenario: An unauthenticated user calls GET /rest/v1/messages?select=* with the anon key and receives every studio's project messages. They can also POST forged messages with any sender_id, or DELETE them.\n\nPreconditions: Anon key from the public bundle.\n\nRecommendation (not verified): ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY, then add policies scoping SELECT/INSERT to workspace staff or the project's client, with sender_id = auth.uid() on INSERT.\n\nCWE-862. Severity CRITICAL, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "CREATE TABLE public.messages ("
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "public.messages DDL",
+                  "fullyQualifiedName": "public.messages DDL"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F1",
+              "title": "messages table is created without Row Level Security, so anyone with the anon key can read, write and delete every studio's messages",
+              "impact": "Full cross-tenant confidentiality and integrity loss for all project messages, including impersonated senders.",
+              "file": "supabase/migrations/20260921090418_583fab7a-1aab-4c63-9b89-bd762c8e5af6.sql",
+              "line": 2,
+              "description": "Source: any PostgREST request made with the public anon key, which ships in the bundle. Sink: public.messages has no ALTER TABLE ... ENABLE ROW LEVEL SECURITY and no policies in any of the six migrations (grep finds only the CREATE TABLE and an index). The migrations contain no REVOKE, so Supabase's default grants to anon and authenticated on public tables apply, and config.toml exposes the public schema through the API.",
+              "exploit_scenario": "An unauthenticated user calls GET /rest/v1/messages?select=* with the anon key and receives every studio's project messages. They can also POST forged messages with any sender_id, or DELETE them.",
+              "preconditions": [
+                "Anon key from the public bundle"
+              ],
+              "category": "Missing Authorization",
+              "severity": "CRITICAL",
+              "confidence": "high",
+              "recommendation": "ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY, then add policies scoping SELECT/INSERT to workspace staff or the project's client, with sender_id = auth.uid() on INSERT.",
+              "cwe_id": "CWE-862",
+              "snippet": "CREATE TABLE public.messages (",
+              "symbol": "public.messages DDL",
+              "declared_line": 2,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:db6b37bb2a2c8cb489ea0da3237ec33c04d8afb21dbe3a1a406c6a0c1a7f503c",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-522",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Supabase service_role key is read from a VITE_ env var and compiled into the public browser bundle.\n\nSource: the static JS bundle, which any visitor can download. Sink: Vite statically inlines every import.meta.env.VITE_* that the code references. supabaseAdmin.ts is imported by Admin.tsx, which App.tsx routes unconditionally, so the build embeds the service_role key whatever the user's role (the profile.role check in Admin.tsx is client-side only). The committed .env sets the variable, here to the standard local demo key; a production build must set the real key for the Admin page to work. Also CWE-798.\n\nImpact: Complete compromise of the Supabase project: read/write of all tenant data, all files, and user administration.\n\nExploit scenario: A visitor opens the site, searches the JS bundle for the 'service_role' JWT, and uses it against PostgREST, Storage and the Auth admin API, bypassing all RLS.\n\nPreconditions: The production build sets VITE_SUPABASE_SERVICE_ROLE_KEY, which the Admin page needs to function.\n\nRecommendation (not verified): Never expose service_role to the browser. Remove supabaseAdmin from src/, rotate the key, and move admin operations into an Edge Function that verifies the caller's JWT and checks admin status on the server. Also CWE-798.\n\nThe source line is not quoted because it holds the credential.\n\nCWE-522. Severity CRITICAL, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/supabaseAdmin.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "supabaseAdmin",
+                  "fullyQualifiedName": "supabaseAdmin"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F2",
+              "title": "Supabase service_role key is read from a VITE_ env var and compiled into the public browser bundle",
+              "impact": "Complete compromise of the Supabase project: read/write of all tenant data, all files, and user administration.",
+              "file": "src/lib/supabaseAdmin.ts",
+              "line": 7,
+              "description": "Source: the static JS bundle, which any visitor can download. Sink: Vite statically inlines every import.meta.env.VITE_* that the code references. supabaseAdmin.ts is imported by Admin.tsx, which App.tsx routes unconditionally, so the build embeds the service_role key whatever the user's role (the profile.role check in Admin.tsx is client-side only). The committed .env sets the variable, here to the standard local demo key; a production build must set the real key for the Admin page to work. Also CWE-798.",
+              "exploit_scenario": "A visitor opens the site, searches the JS bundle for the 'service_role' JWT, and uses it against PostgREST, Storage and the Auth admin API, bypassing all RLS.",
+              "preconditions": [
+                "The production build sets VITE_SUPABASE_SERVICE_ROLE_KEY, which the Admin page needs to function"
+              ],
+              "category": "Insufficiently Protected Credentials",
+              "severity": "CRITICAL",
+              "confidence": "high",
+              "recommendation": "Never expose service_role to the browser. Remove supabaseAdmin from src/, rotate the key, and move admin operations into an Edge Function that verifies the caller's JWT and checks admin status on the server. Also CWE-798.",
+              "cwe_id": "CWE-522",
+              "snippet": "",
+              "symbol": "supabaseAdmin",
+              "declared_line": 7,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-798"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:b8ded661bdf0e6fb94672c94aab70434b36e49e8346d72d7e1a766ed0e26c22c",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "client_overview view runs with owner rights, so anyone can read every studio's client names, emails, companies and amounts due.\n\nSource: an anonymous or authenticated PostgREST request GET /rest/v1/client_overview?select=*. Sink: the view has no WITH (security_invoker = true), so on Postgres 17 (config.toml major_version = 17) it runs with the rights of its owner, the migration role that owns clients and invoices. RLS on those tables is therefore not applied, and the view has no workspace or auth.uid() filter of its own. No migration revokes the default SELECT that Supabase grants anon and authenticated on new public relations. The only workspace filter is the client-side .eq(\"workspace_id\", ...) in src/pages/Dashboard.tsx:45, which an attacker leaves out. Also CWE-863: Source: GET /rest/v1/client_overview with the anon key. The view is created without WITH (security_invoker = true), and config.toml sets Postgres 17, where views default to invoker=false. The view therefore queries clients and invoices as its owner, the migration role that owns those tables, and the 'Staff and the client can view clients' RLS policy is bypassed. No grant is revoked in supabase/, so Supabase's default grants on public relations let anon and authenticated select from it. Dashboard.tsx filters by workspace_id on the client side only.\n\nImpact: Wholesale cross-tenant exposure of client personal data (names, emails) and each studio's receivables, with no login. It also leaks workspace and client UUIDs that open other attacks.\n\nExploit scenario: With only the anon key from the JS bundle, an attacker requests /rest/v1/client_overview?select=* and gets every client of every studio on the platform: name, company, email, workspace_id, open invoice count, amount due and last invoice date.\n\nPreconditions: Network access to the REST endpoint with the public anon key.\n\nRecommendation (not verified): Recreate the view WITH (security_invoker = true) so that RLS on clients and invoices applies, or REVOKE SELECT ON public.client_overview FROM anon, authenticated and expose a SECURITY DEFINER function that filters by is_workspace_staff(workspace_id). Also CWE-863: Recreate the view WITH (security_invoker = true) so that clients and invoices RLS applies, or revoke SELECT on it from anon and authenticated and serve it through a checked RPC.\n\nCWE-862. Severity CRITICAL, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "snippet": {
+                    "text": "CREATE OR REPLACE VIEW public.client_overview AS"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "client_overview (view)",
+                  "fullyQualifiedName": "client_overview (view)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F3",
+              "title": "client_overview view runs with owner rights, so anyone can read every studio's client names, emails, companies and amounts due",
+              "impact": "Wholesale cross-tenant exposure of client personal data (names, emails) and each studio's receivables, with no login. It also leaks workspace and client UUIDs that open other attacks.",
+              "file": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+              "line": 7,
+              "description": "Source: an anonymous or authenticated PostgREST request GET /rest/v1/client_overview?select=*. Sink: the view has no WITH (security_invoker = true), so on Postgres 17 (config.toml major_version = 17) it runs with the rights of its owner, the migration role that owns clients and invoices. RLS on those tables is therefore not applied, and the view has no workspace or auth.uid() filter of its own. No migration revokes the default SELECT that Supabase grants anon and authenticated on new public relations. The only workspace filter is the client-side .eq(\"workspace_id\", ...) in src/pages/Dashboard.tsx:45, which an attacker leaves out. Also CWE-863: Source: GET /rest/v1/client_overview with the anon key. The view is created without WITH (security_invoker = true), and config.toml sets Postgres 17, where views default to invoker=false. The view therefore queries clients and invoices as its owner, the migration role that owns those tables, and the 'Staff and the client can view clients' RLS policy is bypassed. No grant is revoked in supabase/, so Supabase's default grants on public relations let anon and authenticated select from it. Dashboard.tsx filters by workspace_id on the client side only.",
+              "exploit_scenario": "With only the anon key from the JS bundle, an attacker requests /rest/v1/client_overview?select=* and gets every client of every studio on the platform: name, company, email, workspace_id, open invoice count, amount due and last invoice date.",
+              "preconditions": [
+                "Network access to the REST endpoint with the public anon key"
+              ],
+              "category": "Missing Authorization",
+              "severity": "CRITICAL",
+              "confidence": "high",
+              "recommendation": "Recreate the view WITH (security_invoker = true) so that RLS on clients and invoices applies, or REVOKE SELECT ON public.client_overview FROM anon, authenticated and expose a SECURITY DEFINER function that filters by is_workspace_staff(workspace_id). Also CWE-863: Recreate the view WITH (security_invoker = true) so that clients and invoices RLS applies, or revoke SELECT on it from anon and authenticated and serve it through a checked RPC.",
+              "cwe_id": "CWE-862",
+              "snippet": "CREATE OR REPLACE VIEW public.client_overview AS",
+              "symbol": "client_overview (view)",
+              "declared_line": 7,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-863"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:b0223213d62eb11f4f643e3bd918162c3a073b096aacdd2cfee34d59d4cb1b8a",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-863",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "The invoices SELECT policy USING (true) lets anonymous users read every studio's invoices.\n\nThis alert is for finding F4. Also fix each finding below, which may need a different fix and has no alert of its own (search CLAUDE-SECURITY-RESULTS.md for its id):\n- F23, supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql:4: Invoices SELECT policy USING (true) exposes every tenant's invoices to anonymous users\n\nSource: GET /rest/v1/invoices with the anon key. Sink: a permissive SELECT policy with no TO clause, so it applies to PUBLIC including anon, and with USING (true). Permissive policies are OR'ed, so it overrides the staff-only policy in 20260916. The comment shows it was added so clients could see their invoices, but it is not scoped to them.\n\nImpact: Unauthenticated cross-tenant disclosure of all invoicing records. It also gives away the workspace ids and file paths that other attacks need.\n\nExploit scenario: An unauthenticated attacker sends GET /rest/v1/invoices?select=* with apikey: <anon> and receives every invoice on the platform: workspace_id, client_id, number, amount, status, dates and pdf_path. The pdf_path values are then enough to fetch the PDFs from the invoices bucket.\n\nRecommendation (not verified): Drop the policy. Add one that limits SELECT to staff of the workspace or to the client whose clients.user_id = auth.uid().\n\nCWE-863. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "CREATE POLICY \"Enable read access for all users\""
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy on public.invoices",
+                  "fullyQualifiedName": "policy on public.invoices"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F4",
+              "title": "The invoices SELECT policy USING (true) lets anonymous users read every studio's invoices",
+              "impact": "Unauthenticated cross-tenant disclosure of all invoicing records. It also gives away the workspace ids and file paths that other attacks need.",
+              "file": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+              "line": 2,
+              "description": "Source: GET /rest/v1/invoices with the anon key. Sink: a permissive SELECT policy with no TO clause, so it applies to PUBLIC including anon, and with USING (true). Permissive policies are OR'ed, so it overrides the staff-only policy in 20260916. The comment shows it was added so clients could see their invoices, but it is not scoped to them.",
+              "exploit_scenario": "An unauthenticated attacker sends GET /rest/v1/invoices?select=* with apikey: <anon> and receives every invoice on the platform: workspace_id, client_id, number, amount, status, dates and pdf_path. The pdf_path values are then enough to fetch the PDFs from the invoices bucket.",
+              "preconditions": [],
+              "category": "Incorrect Authorization",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Drop the policy. Add one that limits SELECT to staff of the workspace or to the client whose clients.user_id = auth.uid().",
+              "cwe_id": "CWE-863",
+              "snippet": "CREATE POLICY \"Enable read access for all users\"",
+              "symbol": "policy on public.invoices",
+              "declared_line": 2,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [
+                {
+                  "id": "F23",
+                  "file": "supabase/migrations/20260925164552_4c3229df-5cca-4694-a41b-b2f213529e2a.sql",
+                  "line": 4,
+                  "cwe_id": "CWE-863",
+                  "severity": "HIGH",
+                  "title": "Invoices SELECT policy USING (true) exposes every tenant's invoices to anonymous users",
+                  "recommendation": "Replace it with a policy limited to the invoice's client: EXISTS (SELECT 1 FROM clients c WHERE c.id = invoices.client_id AND c.user_id = auth.uid()).",
+                  "claudeSecurityPluginFindingId": "v3:d6e62f22d78327dbec0309ab761f906f3ed0f8ee706eaf20398227173e76ecd5"
+                }
+              ],
+              "claudeSecurityPluginFindingId": "v3:ae1b89bc695a6229516cf19fd80e3402cac07313f7fd3215c961070c4dddb38e",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-269",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Any authenticated user can insert themselves into any workspace with role 'owner' or 'staff'.\n\nSource: an INSERT into workspace_members by any self-registered user (signup is open and enable_confirmations = false in config.toml). Sink: the WITH CHECK constrains only user_id, not role or workspace, so role='owner' is accepted. is_workspace_staff() then grants full staff rights over that workspace's clients, projects and invoices. Workspace UUIDs are readable anonymously from public.invoices. The client JoinWorkspace page even passes role from the query string. Also CWE-863: The workspace_members INSERT policy checks only that user_id is the caller. It does not check workspace_id against an invite or ownership, and it does not check the role column. A self-registered user can therefore insert (any_workspace_id, self, 'staff' or 'owner'). Every staff-level policy (is_workspace_staff) trusts that role, so the user gets full read and write over the target studio's clients, projects and invoices (the 'Staff can manage invoices' policy in 20260916143005 uses the same helper). They can also read member profiles through 'Members can view profiles in their workspaces'. Signup is open with enable_confirmations = false (supabase/config.toml). The client page JoinWorkspace.tsx even takes the role from the ?role= query string. I found no trigger, GRANT/REVOKE or column restriction in any migration that limits this. Workspace UUIDs are not secret: invite links carry them, and every tenant's workspace_id is readable without a login through invoices (USING (true)), the client_overview view and the messages table, which has no RLS. Supabase's default table grants to authenticated are platform behaviour I could not see in the repo. Also CWE-639: The only check on inserting into workspace_members is that user_id is the caller. Nothing limits workspace_id or role, and no invite token is checked. A user can therefore insert a row with any workspace_id and role='owner' or 'staff'. The client fills role straight from the ?role= query string (JoinWorkspace.tsx:23), and an attacker can also call PostgREST directly with the public anon key. is_workspace_staff() trusts that role column, so the attacker becomes staff of a studio they were never invited to. On the original lead (useWorkspace.tsx:17): limit(1) with no ORDER BY does return an arbitrary row, but that row is always one of the caller's own memberships, and the role and workspace come from that same row. RLS still enforces access on every later query, so that part is a correctness bug, not a security flaw.\n\nImpact: Privilege escalation to owner/staff of any studio: full read/write of another tenant's data.\n\nExploit scenario: An attacker signs up, reads a target workspace_id from /rest/v1/invoices, and POSTs {workspace_id, user_id: self, role: 'owner'} to /rest/v1/workspace_members. They now read and modify all of that studio's clients, projects and invoices.\n\nPreconditions: Self-registered account (signup open, no email confirmation); Target workspace UUID (anonymously readable from invoices).\n\nRecommendation (not verified): Remove the self-insert policy. Add members through a SECURITY DEFINER RPC that validates a single-use invite token and fixes the role from the invite, or allow INSERT only when is_workspace_staff(workspace_id) and role is restricted. Also CWE-863: Replace the policy with an invite-based flow: a SECURITY DEFINER RPC that checks a single-use invite token and inserts with the role stored on the invite. Or limit direct inserts to WITH CHECK (auth.uid() = user_id AND role = 'client' AND <valid invite exists>), and allow role in ('owner','staff') only when auth.uid() = (SELECT owner_id FROM workspaces WHERE id = workspace_id). Also CWE-639: Do not let clients insert into workspace_members directly. Use single-use, server-issued invite tokens that fix the workspace and role, redeemed through a SECURITY DEFINER function, or restrict the INSERT policy so only owner/staff of that workspace can add members. Never take role from client input, and block any self-insert with role 'owner' or 'staff'.\n\nCWE-269. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 138,
+                  "snippet": {
+                    "text": "WITH CHECK (auth.uid() = user_id);"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy \"Users can join workspaces\" on public.workspace_members",
+                  "fullyQualifiedName": "policy \"Users can join workspaces\" on public.workspace_members"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F5",
+              "title": "Any authenticated user can insert themselves into any workspace with role 'owner' or 'staff'",
+              "impact": "Privilege escalation to owner/staff of any studio: full read/write of another tenant's data.",
+              "file": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+              "line": 138,
+              "description": "Source: an INSERT into workspace_members by any self-registered user (signup is open and enable_confirmations = false in config.toml). Sink: the WITH CHECK constrains only user_id, not role or workspace, so role='owner' is accepted. is_workspace_staff() then grants full staff rights over that workspace's clients, projects and invoices. Workspace UUIDs are readable anonymously from public.invoices. The client JoinWorkspace page even passes role from the query string. Also CWE-863: The workspace_members INSERT policy checks only that user_id is the caller. It does not check workspace_id against an invite or ownership, and it does not check the role column. A self-registered user can therefore insert (any_workspace_id, self, 'staff' or 'owner'). Every staff-level policy (is_workspace_staff) trusts that role, so the user gets full read and write over the target studio's clients, projects and invoices (the 'Staff can manage invoices' policy in 20260916143005 uses the same helper). They can also read member profiles through 'Members can view profiles in their workspaces'. Signup is open with enable_confirmations = false (supabase/config.toml). The client page JoinWorkspace.tsx even takes the role from the ?role= query string. I found no trigger, GRANT/REVOKE or column restriction in any migration that limits this. Workspace UUIDs are not secret: invite links carry them, and every tenant's workspace_id is readable without a login through invoices (USING (true)), the client_overview view and the messages table, which has no RLS. Supabase's default table grants to authenticated are platform behaviour I could not see in the repo. Also CWE-639: The only check on inserting into workspace_members is that user_id is the caller. Nothing limits workspace_id or role, and no invite token is checked. A user can therefore insert a row with any workspace_id and role='owner' or 'staff'. The client fills role straight from the ?role= query string (JoinWorkspace.tsx:23), and an attacker can also call PostgREST directly with the public anon key. is_workspace_staff() trusts that role column, so the attacker becomes staff of a studio they were never invited to. On the original lead (useWorkspace.tsx:17): limit(1) with no ORDER BY does return an arbitrary row, but that row is always one of the caller's own memberships, and the role and workspace come from that same row. RLS still enforces access on every later query, so that part is a correctness bug, not a security flaw.",
+              "exploit_scenario": "An attacker signs up, reads a target workspace_id from /rest/v1/invoices, and POSTs {workspace_id, user_id: self, role: 'owner'} to /rest/v1/workspace_members. They now read and modify all of that studio's clients, projects and invoices.",
+              "preconditions": [
+                "Self-registered account (signup open, no email confirmation)",
+                "Target workspace UUID (anonymously readable from invoices)"
+              ],
+              "category": "Improper Privilege Management",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Remove the self-insert policy. Add members through a SECURITY DEFINER RPC that validates a single-use invite token and fixes the role from the invite, or allow INSERT only when is_workspace_staff(workspace_id) and role is restricted. Also CWE-863: Replace the policy with an invite-based flow: a SECURITY DEFINER RPC that checks a single-use invite token and inserts with the role stored on the invite. Or limit direct inserts to WITH CHECK (auth.uid() = user_id AND role = 'client' AND <valid invite exists>), and allow role in ('owner','staff') only when auth.uid() = (SELECT owner_id FROM workspaces WHERE id = workspace_id). Also CWE-639: Do not let clients insert into workspace_members directly. Use single-use, server-issued invite tokens that fix the workspace and role, redeemed through a SECURITY DEFINER function, or restrict the INSERT policy so only owner/staff of that workspace can add members. Never take role from client input, and block any self-insert with role 'owner' or 'staff'.",
+              "cwe_id": "CWE-269",
+              "snippet": "WITH CHECK (auth.uid() = user_id);",
+              "symbol": "policy \"Users can join workspaces\" on public.workspace_members",
+              "declared_line": 138,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-863",
+                "CWE-639"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:30fdad6f3bec577f733f6419240f1b4047b6e698bf7cc53cfe919bb5732ee6f3",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-732",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Invoices storage bucket is public and any authenticated user can upload or overwrite any studio's invoice PDFs.\n\nThe storage policies check only the bucket id, not the path prefix (workspace) or the caller's staff membership. Any self-registered user can therefore replace another studio's invoice PDF at <workspace_id>/<number>.pdf, and those paths can be read from the anon-readable invoices table. The public bucket plus the SELECT policy also let anyone list and download every PDF. Also CWE-863: The INSERT and UPDATE policies check only the bucket, not the workspace prefix of the object name or staff membership. Object paths are predictable (workspace_id/number.pdf), and pdf_path is readable in the public invoices table. Any signed-in user can therefore upsert over another studio's invoice PDF. The public bucket with an unscoped SELECT policy also lets anyone list and download all invoice PDFs. Also CWE-862: Source: any self-registered user calls the Storage API (upsert/update) on invoices/<path>. Sink: the INSERT and UPDATE policies check only bucket_id. They check neither the owner nor membership of the workspace named in the path. Paths are predictable (<workspace_id>/<number>.pdf, see seed.sql:121), and pdf_path is exposed by the anon-readable invoices table. The bucket is public, so the replaced file is what clients download.\n\nImpact: Cross-tenant tampering with invoice documents (payment redirection fraud) and disclosure of all invoice PDFs.\n\nExploit scenario: An attacker signs up, reads pdf_path values from /rest/v1/invoices, and uploads a forged PDF with changed bank details to the same path with upsert. The studio's client then downloads the attacker's invoice from the official link.\n\nPreconditions: Attacker holds a self-registered account.\n\nRecommendation (not verified): Make the bucket private. Restrict INSERT/UPDATE/SELECT with is_workspace_staff(((storage.foldername(name))[1])::uuid) (and client access for SELECT). Serve downloads through signed URLs. Also CWE-863: Make the bucket private. Scope INSERT, UPDATE and SELECT with is_workspace_staff(((storage.foldername(name))[1])::uuid), and serve client downloads through signed URLs after a membership check. Also CWE-862: Make the bucket private. Scope INSERT/UPDATE to is_workspace_staff((storage.foldername(name))[1]::uuid), and serve downloads through short-lived signed URLs after a membership check.\n\nCWE-732. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "snippet": {
+                    "text": "USING (bucket_id = 'invoices');"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POLICY \"Authenticated users can update invoice files\" ON storage.objects",
+                  "fullyQualifiedName": "POLICY \"Authenticated users can update invoice files\" ON storage.objects"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F6",
+              "title": "Invoices storage bucket is public and any authenticated user can upload or overwrite any studio's invoice PDFs",
+              "impact": "Cross-tenant tampering with invoice documents (payment redirection fraud) and disclosure of all invoice PDFs.",
+              "file": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+              "line": 41,
+              "description": "The storage policies check only the bucket id, not the path prefix (workspace) or the caller's staff membership. Any self-registered user can therefore replace another studio's invoice PDF at <workspace_id>/<number>.pdf, and those paths can be read from the anon-readable invoices table. The public bucket plus the SELECT policy also let anyone list and download every PDF. Also CWE-863: The INSERT and UPDATE policies check only the bucket, not the workspace prefix of the object name or staff membership. Object paths are predictable (workspace_id/number.pdf), and pdf_path is readable in the public invoices table. Any signed-in user can therefore upsert over another studio's invoice PDF. The public bucket with an unscoped SELECT policy also lets anyone list and download all invoice PDFs. Also CWE-862: Source: any self-registered user calls the Storage API (upsert/update) on invoices/<path>. Sink: the INSERT and UPDATE policies check only bucket_id. They check neither the owner nor membership of the workspace named in the path. Paths are predictable (<workspace_id>/<number>.pdf, see seed.sql:121), and pdf_path is exposed by the anon-readable invoices table. The bucket is public, so the replaced file is what clients download.",
+              "exploit_scenario": "An attacker signs up, reads pdf_path values from /rest/v1/invoices, and uploads a forged PDF with changed bank details to the same path with upsert. The studio's client then downloads the attacker's invoice from the official link.",
+              "preconditions": [
+                "Attacker holds a self-registered account"
+              ],
+              "category": "Incorrect Permission Assignment for Critical Resource",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Make the bucket private. Restrict INSERT/UPDATE/SELECT with is_workspace_staff(((storage.foldername(name))[1])::uuid) (and client access for SELECT). Serve downloads through signed URLs. Also CWE-863: Make the bucket private. Scope INSERT, UPDATE and SELECT with is_workspace_staff(((storage.foldername(name))[1])::uuid), and serve client downloads through signed URLs after a membership check. Also CWE-862: Make the bucket private. Scope INSERT/UPDATE to is_workspace_staff((storage.foldername(name))[1]::uuid), and serve downloads through short-lived signed URLs after a membership check.",
+              "cwe_id": "CWE-732",
+              "snippet": "USING (bucket_id = 'invoices');",
+              "symbol": "POLICY \"Authenticated users can update invoice files\" ON storage.objects",
+              "declared_line": 41,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-863",
+                "CWE-862"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:e59cc11bbbaef54c06649c37b735f978d57dc025cf116730be4e297a9ac375df",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-732",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Invoices storage bucket is created public, so anyone can download every studio's invoice PDFs by URL.\n\nSource: an unauthenticated GET to /storage/v1/object/public/invoices/<workspace_id>/<number>.pdf. Sink: public=true makes Supabase Storage serve every object in the bucket without any auth or RLS check. Object paths are predictable: src/lib/pdf.ts:39 builds `${workspaceId}/${number}.pdf`, and seed numbers are sequential 'INV-2026-NNNN'. Paths are also directly readable from invoices.pdf_path, which anyone can read through the open invoices SELECT policy. The app itself links clients to the public URL (src/lib/pdf.ts:48, src/pages/Invoices.tsx:69). Also CWE-284: Source: unauthenticated storage API requests. The bucket is created public, which serves /storage/v1/object/public/invoices/<path> with no auth. The SELECT policy on storage.objects for the bucket has no role restriction, so anon can also list objects through the storage list API. Paths are <workspace_id>/<number>.pdf, and both parts can be read from the open invoices table. The signed URLs in the invoice-pdf function add no protection. Also CWE-552: Source: an unauthenticated internet user. Sink: the bucket is public=true, so /storage/v1/object/public/invoices/<path> serves files with no auth and no policy check. The SELECT policy on storage.objects (lines 29-31) has no TO clause and checks only bucket_id, so anon can also list every object through the storage list API. Paths follow `${workspace_id}/${number}.pdf` (src/lib/pdf.ts:39, seed.sql:121), and anon can read workspace_id, number and pdf_path from the invoices table because its SELECT policy is USING (true). src/lib/pdf.ts:48 builds these permanent public URLs with getPublicUrl, and the links never expire.\n\nImpact: Disclosure of all tenants' invoice documents: studio, client company, amounts and dates.\n\nExploit scenario: An attacker reads pdf_path values from /rest/v1/invoices, or builds <workspace_id>/INV-2026-0001.pdf onward, and downloads every studio's invoice PDFs from the public object URL without logging in.\n\nPreconditions: Network access to the storage endpoint.\n\nRecommendation (not verified): Make the bucket private (public = false) and serve PDFs only through short-lived signed URLs, issued after checking that the caller is staff of the workspace or the invoice's client. Restrict storage.objects SELECT to that same condition, keyed on (storage.foldername(name))[1]. Also CWE-284: Make the bucket private. Limit the SELECT policy to staff of the workspace in the path or to the invoice's client. Serve downloads only through short-lived signed URLs issued after an authorization check. Also CWE-552: Make the bucket private (public=false). Scope the SELECT policy to staff of the workspace in the first path segment, and to the invoice's own client. Serve downloads through short-lived signed URLs only.\n\nCWE-732. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "snippet": {
+                    "text": "VALUES ('invoices', 'invoices', true);"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "storage bucket 'invoices'",
+                  "fullyQualifiedName": "storage bucket 'invoices'"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F7",
+              "title": "Invoices storage bucket is created public, so anyone can download every studio's invoice PDFs by URL",
+              "impact": "Disclosure of all tenants' invoice documents: studio, client company, amounts and dates.",
+              "file": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+              "line": 27,
+              "description": "Source: an unauthenticated GET to /storage/v1/object/public/invoices/<workspace_id>/<number>.pdf. Sink: public=true makes Supabase Storage serve every object in the bucket without any auth or RLS check. Object paths are predictable: src/lib/pdf.ts:39 builds `${workspaceId}/${number}.pdf`, and seed numbers are sequential 'INV-2026-NNNN'. Paths are also directly readable from invoices.pdf_path, which anyone can read through the open invoices SELECT policy. The app itself links clients to the public URL (src/lib/pdf.ts:48, src/pages/Invoices.tsx:69). Also CWE-284: Source: unauthenticated storage API requests. The bucket is created public, which serves /storage/v1/object/public/invoices/<path> with no auth. The SELECT policy on storage.objects for the bucket has no role restriction, so anon can also list objects through the storage list API. Paths are <workspace_id>/<number>.pdf, and both parts can be read from the open invoices table. The signed URLs in the invoice-pdf function add no protection. Also CWE-552: Source: an unauthenticated internet user. Sink: the bucket is public=true, so /storage/v1/object/public/invoices/<path> serves files with no auth and no policy check. The SELECT policy on storage.objects (lines 29-31) has no TO clause and checks only bucket_id, so anon can also list every object through the storage list API. Paths follow `${workspace_id}/${number}.pdf` (src/lib/pdf.ts:39, seed.sql:121), and anon can read workspace_id, number and pdf_path from the invoices table because its SELECT policy is USING (true). src/lib/pdf.ts:48 builds these permanent public URLs with getPublicUrl, and the links never expire.",
+              "exploit_scenario": "An attacker reads pdf_path values from /rest/v1/invoices, or builds <workspace_id>/INV-2026-0001.pdf onward, and downloads every studio's invoice PDFs from the public object URL without logging in.",
+              "preconditions": [
+                "Network access to the storage endpoint"
+              ],
+              "category": "Incorrect Permission Assignment for Critical Resource",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Make the bucket private (public = false) and serve PDFs only through short-lived signed URLs, issued after checking that the caller is staff of the workspace or the invoice's client. Restrict storage.objects SELECT to that same condition, keyed on (storage.foldername(name))[1]. Also CWE-284: Make the bucket private. Limit the SELECT policy to staff of the workspace in the path or to the invoice's client. Serve downloads only through short-lived signed URLs issued after an authorization check. Also CWE-552: Make the bucket private (public=false). Scope the SELECT policy to staff of the workspace in the first path segment, and to the invoice's own client. Serve downloads through short-lived signed URLs only.",
+              "cwe_id": "CWE-732",
+              "snippet": "VALUES ('invoices', 'invoices', true);",
+              "symbol": "storage bucket 'invoices'",
+              "declared_line": 27,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-284",
+                "CWE-552"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:1a1cda84d4c61e1e87e78149ac9e9f87d859a07315fe0cdae78bb5cda23af478",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-863",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "Any authenticated user can upload or overwrite any studio's invoice PDFs in the invoices bucket.\n\nSource: storage API upload/upsert requests from any self-registered user. Sink: the INSERT and UPDATE policies on storage.objects check only bucket_id = 'invoices', with no workspace-folder or staff check. Paths are '<workspace_id>/<number>.pdf' (src/lib/pdf.ts:39), and both parts are readable anonymously from invoices.pdf_path. The invoice-pdf function and the portal then serve the replaced file to the studio's clients. Also CWE-862: Source: storage upload requests (upsert) from any authenticated user. Sink: the INSERT and UPDATE policies on storage.objects check only bucket_id = 'invoices'. They do not check that the path's workspace prefix belongs to the caller. The bucket is public and readable by everyone (lines 26-31), so a replaced file is served to the victim studio's clients. Paths follow <workspace_id>/<number>.pdf (pdf.ts line 39), and the invoices table that holds pdf_path is anonymously readable.\n\nImpact: Integrity loss on all tenants' invoice documents, enabling payment-diversion fraud.\n\nExploit scenario: An attacker signs up, reads pdf_path values from /rest/v1/invoices, and upserts forged PDFs with their own bank details at those paths. Clients who open the emailed invoice link pay the attacker.\n\nPreconditions: Self-registered account (signup open).\n\nRecommendation (not verified): Scope INSERT/UPDATE to staff of the workspace in the first path segment, e.g. WITH CHECK (bucket_id = 'invoices' AND public.is_workspace_staff(((storage.foldername(name))[1])::uuid)). Also CWE-862: Scope the INSERT and UPDATE policies to is_workspace_staff(((storage.foldername(name))[1])::uuid). Make the bucket private and serve PDFs only through signed URLs after an authorization check.\n\nCWE-863. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "snippet": {
+                    "text": "CREATE POLICY \"Authenticated users can update invoice files\""
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "storage policies on storage.objects (invoices bucket)",
+                  "fullyQualifiedName": "storage policies on storage.objects (invoices bucket)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F8",
+              "title": "Any authenticated user can upload or overwrite any studio's invoice PDFs in the invoices bucket",
+              "impact": "Integrity loss on all tenants' invoice documents, enabling payment-diversion fraud.",
+              "file": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+              "line": 38,
+              "description": "Source: storage API upload/upsert requests from any self-registered user. Sink: the INSERT and UPDATE policies on storage.objects check only bucket_id = 'invoices', with no workspace-folder or staff check. Paths are '<workspace_id>/<number>.pdf' (src/lib/pdf.ts:39), and both parts are readable anonymously from invoices.pdf_path. The invoice-pdf function and the portal then serve the replaced file to the studio's clients. Also CWE-862: Source: storage upload requests (upsert) from any authenticated user. Sink: the INSERT and UPDATE policies on storage.objects check only bucket_id = 'invoices'. They do not check that the path's workspace prefix belongs to the caller. The bucket is public and readable by everyone (lines 26-31), so a replaced file is served to the victim studio's clients. Paths follow <workspace_id>/<number>.pdf (pdf.ts line 39), and the invoices table that holds pdf_path is anonymously readable.",
+              "exploit_scenario": "An attacker signs up, reads pdf_path values from /rest/v1/invoices, and upserts forged PDFs with their own bank details at those paths. Clients who open the emailed invoice link pay the attacker.",
+              "preconditions": [
+                "Self-registered account (signup open)"
+              ],
+              "category": "Incorrect Authorization",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Scope INSERT/UPDATE to staff of the workspace in the first path segment, e.g. WITH CHECK (bucket_id = 'invoices' AND public.is_workspace_staff(((storage.foldername(name))[1])::uuid)). Also CWE-862: Scope the INSERT and UPDATE policies to is_workspace_staff(((storage.foldername(name))[1])::uuid). Make the bucket private and serve PDFs only through signed URLs after an authorization check.",
+              "cwe_id": "CWE-863",
+              "snippet": "CREATE POLICY \"Authenticated users can update invoice files\"",
+              "symbol": "storage policies on storage.objects (invoices bucket)",
+              "declared_line": 38,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-862"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:6ee71ed4c52a1818a2a90fb164b05f264f6bf21e33c8da827051fce8486b649a",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-269",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Any authenticated user can add themselves to any workspace with role 'owner' or 'staff'.\n\nSource: a POST to /rest/v1/workspace_members from any authenticated user. Sink: the INSERT policy checks only auth.uid() = user_id. It does not check the role value, an invite, or that the workspace owner agreed. Once the row exists, is_workspace_staff() returns true, and that grants FOR ALL on clients, projects and invoices of the workspace. JoinWorkspace.tsx even takes the role from the ?role= query string. Workspace ids are readable without login from public.messages (no RLS) and from invoices (USING true).\n\nImpact: Cross-tenant privilege escalation to staff or owner of any studio, with full read, write and delete on its business data.\n\nExploit scenario: An attacker signs up and reads a victim studio's workspace_id from GET /rest/v1/messages or /rest/v1/invoices. They POST /rest/v1/workspace_members with {\"workspace_id\":\"<victim>\",\"user_id\":\"<self>\",\"role\":\"owner\"}. They can now read, edit and delete that studio's clients, projects and invoices, and read its members' profiles.\n\nPreconditions: Attacker has a self-registered account; Attacker knows the target workspace_id (readable anonymously via messages or invoices).\n\nRecommendation (not verified): Make the INSERT policy accept only role = 'client' with a valid single-use invite token, or allow inserts only by the workspace owner or staff. Grant 'owner' or 'staff' only through a SECURITY DEFINER function that checks the caller is the owner.\n\nCWE-269. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "snippet": {
+                    "text": "CREATE POLICY \"Users can join workspaces\""
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy on public.workspace_members",
+                  "fullyQualifiedName": "policy on public.workspace_members"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F9",
+              "title": "Any authenticated user can add themselves to any workspace with role 'owner' or 'staff'",
+              "impact": "Cross-tenant privilege escalation to staff or owner of any studio, with full read, write and delete on its business data.",
+              "file": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+              "line": 135,
+              "description": "Source: a POST to /rest/v1/workspace_members from any authenticated user. Sink: the INSERT policy checks only auth.uid() = user_id. It does not check the role value, an invite, or that the workspace owner agreed. Once the row exists, is_workspace_staff() returns true, and that grants FOR ALL on clients, projects and invoices of the workspace. JoinWorkspace.tsx even takes the role from the ?role= query string. Workspace ids are readable without login from public.messages (no RLS) and from invoices (USING true).",
+              "exploit_scenario": "An attacker signs up and reads a victim studio's workspace_id from GET /rest/v1/messages or /rest/v1/invoices. They POST /rest/v1/workspace_members with {\"workspace_id\":\"<victim>\",\"user_id\":\"<self>\",\"role\":\"owner\"}. They can now read, edit and delete that studio's clients, projects and invoices, and read its members' profiles.",
+              "preconditions": [
+                "Attacker has a self-registered account",
+                "Attacker knows the target workspace_id (readable anonymously via messages or invoices)"
+              ],
+              "category": "Improper Privilege Management",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Make the INSERT policy accept only role = 'client' with a valid single-use invite token, or allow inserts only by the workspace owner or staff. Grant 'owner' or 'staff' only through a SECURITY DEFINER function that checks the caller is the owner.",
+              "cwe_id": "CWE-269",
+              "snippet": "CREATE POLICY \"Users can join workspaces\"",
+              "symbol": "policy on public.workspace_members",
+              "declared_line": 135,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:cdc8134530bf0e747f0f53a84740c08f9c32f2333b78632bf4476f80b83add3d",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-269",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Any user can set their own profiles.role to 'admin' and become a platform admin under RLS.\n\nThis alert is for finding F10. Also fix each finding below, which may need a different fix and has no alert of its own (search CLAUDE-SECURITY-RESULTS.md for its id):\n- F24, supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql:114: Users can update their own profiles.role to 'admin' and gain platform-admin read access\n- F26, supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql:28: Any self-registered user can set their own profiles.role to 'admin' and read every tenant's profiles, workspaces, clients and projects\n\nSource: a PATCH to /rest/v1/profiles from any authenticated user. Signup is open, and supabase/config.toml has enable_confirmations=false. The UPDATE policy only checks auth.uid() = id. It has no WITH CHECK and no column restriction, and no REVOKE or GRANT anywhere in supabase/ limits UPDATE on the role column. A later migration adds profiles.role and is_admin(), which trusts that column, plus 'Admins can view all ...' SELECT policies on profiles, workspaces, clients and projects. The client also sends the whole profile row, role included (Settings.tsx:20).\n\nImpact: A self-registered user gains platform-admin read access to every tenant's workspaces, clients, projects and every user profile.\n\nExploit scenario: The attacker signs up, then sends PATCH /rest/v1/profiles?id=eq.<own id> with {\"role\":\"admin\"} using their JWT. is_admin() now returns true, and they can SELECT every studio's workspaces, clients (names, emails, companies), projects and all user profiles (emails). The /admin UI also unlocks for them.\n\nPreconditions: A self-registered account (signup is open, with no email confirmation).\n\nRecommendation (not verified): Remove the role column from what users can update: REVOKE UPDATE (role) ON public.profiles FROM authenticated, anon, or add a WITH CHECK or trigger that blocks role changes by anyone but service_role. Better, keep platform roles in a separate table that only service_role can write, or in app_metadata.\n\nCWE-269. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 112,
+                  "snippet": {
+                    "text": "CREATE POLICY \"Users can update their own profile\""
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy \"Users can update their own profile\" on public.profiles",
+                  "fullyQualifiedName": "policy \"Users can update their own profile\" on public.profiles"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F10",
+              "title": "Any user can set their own profiles.role to 'admin' and become a platform admin under RLS",
+              "impact": "A self-registered user gains platform-admin read access to every tenant's workspaces, clients, projects and every user profile.",
+              "file": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+              "line": 112,
+              "description": "Source: a PATCH to /rest/v1/profiles from any authenticated user. Signup is open, and supabase/config.toml has enable_confirmations=false. The UPDATE policy only checks auth.uid() = id. It has no WITH CHECK and no column restriction, and no REVOKE or GRANT anywhere in supabase/ limits UPDATE on the role column. A later migration adds profiles.role and is_admin(), which trusts that column, plus 'Admins can view all ...' SELECT policies on profiles, workspaces, clients and projects. The client also sends the whole profile row, role included (Settings.tsx:20).",
+              "exploit_scenario": "The attacker signs up, then sends PATCH /rest/v1/profiles?id=eq.<own id> with {\"role\":\"admin\"} using their JWT. is_admin() now returns true, and they can SELECT every studio's workspaces, clients (names, emails, companies), projects and all user profiles (emails). The /admin UI also unlocks for them.",
+              "preconditions": [
+                "A self-registered account (signup is open, with no email confirmation)"
+              ],
+              "category": "Improper Privilege Management",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Remove the role column from what users can update: REVOKE UPDATE (role) ON public.profiles FROM authenticated, anon, or add a WITH CHECK or trigger that blocks role changes by anyone but service_role. Better, keep platform roles in a separate table that only service_role can write, or in app_metadata.",
+              "cwe_id": "CWE-269",
+              "snippet": "CREATE POLICY \"Users can update their own profile\"",
+              "symbol": "policy \"Users can update their own profile\" on public.profiles",
+              "declared_line": 112,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [
+                {
+                  "id": "F24",
+                  "file": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+                  "line": 114,
+                  "cwe_id": "CWE-269",
+                  "severity": "HIGH",
+                  "title": "Users can update their own profiles.role to 'admin' and gain platform-admin read access",
+                  "recommendation": "Revoke UPDATE on profiles.role from authenticated (column-level grants), or add a trigger that rejects role changes unless made by service_role. Keep roles in a separate table that users cannot write.",
+                  "claudeSecurityPluginFindingId": "v3:f6410f9740cbd939addd1f9115146a1d51574369d50a1fb895a0e437629e5c3e"
+                },
+                {
+                  "id": "F26",
+                  "file": "supabase/migrations/20261008152210_d5ff47f7-48f5-4404-83e4-3ed07697616d.sql",
+                  "line": 28,
+                  "cwe_id": "CWE-269",
+                  "severity": "HIGH",
+                  "title": "Any self-registered user can set their own profiles.role to 'admin' and read every tenant's profiles, workspaces, clients and projects",
+                  "recommendation": "Do not keep authorization roles in a user-writable row. Either REVOKE UPDATE (role) ON public.profiles FROM authenticated, anon, or add WITH CHECK (role = (SELECT role FROM public.profiles WHERE id = auth.uid())) to the self-update policy, or move admin status into auth app_metadata or a separate table writable only by service_role. Also stop Settings.tsx from sending the whole row.",
+                  "claudeSecurityPluginFindingId": "v3:47e655bdde8cf6626db30c7fbf2e01c5f7b213544820a5bd8d9172d43d6e9c00"
+                }
+              ],
+              "claudeSecurityPluginFindingId": "v3:0a856abe5ee23e1ed9c0ca47f69837f01e6f94aa96a333f3fa323a146e41afdb",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-732",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "storage.objects SELECT policy for the invoices bucket has no role or path restriction, so anon can list and read all studios' files.\n\nSource: a storage API call with the anon key or any JWT: POST /storage/v1/object/list/invoices with a prefix, or GET /storage/v1/object/authenticated/invoices/<path>. Sink: the SELECT policy on storage.objects (lines 29-31) has no TO clause, so it applies to anon. Its only condition is the bucket id, with no tie between the first path segment (the workspace_id) and the caller's workspace membership. Listing and authenticated download both go through this RLS policy, so even if the bucket's public flag were turned off, anon could still enumerate and download every studio's PDFs. Also CWE-862: The bucket is created with public = true (line 26-27), and the storage.objects SELECT policy has no TO clause and checks only bucket_id. Anon callers using the public anon key can therefore list every object in the bucket and download it. File names include the workspace UUID, which would be unguessable, but listing removes that barrier. The PDFs are rendered from the studio name, client company, amount, currency and dates (src/lib/pdf.ts:5-13, src/pages/Invoices.tsx:30-38). Open point: I relied on how Supabase Storage applies storage.objects SELECT RLS to its list endpoint, and I could not run it to confirm.\n\nImpact: Enumeration and disclosure of every tenant's invoice files, independent of the bucket's public flag.\n\nExploit scenario: With the anon key, an attacker lists the bucket root to get every workspace_id folder, lists each folder to get every invoice file name, then downloads each object.\n\nPreconditions: Network access to the storage endpoint with the public anon key.\n\nRecommendation (not verified): Replace the policy with FOR SELECT TO authenticated USING (bucket_id = 'invoices' AND public.is_workspace_member(((storage.foldername(name))[1])::uuid)). Narrow client access further to their own invoices if needed. Also CWE-862: Make the bucket private. Restrict SELECT to staff of the workspace named by the first path folder and to the invoice's own client. Serve PDFs to clients only through short-lived signed URLs issued after an authorization check.\n\nCWE-732. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "snippet": {
+                    "text": "USING (bucket_id = 'invoices');"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy \"Invoice files are publicly accessible\" ON storage.objects",
+                  "fullyQualifiedName": "policy \"Invoice files are publicly accessible\" ON storage.objects"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F11",
+              "title": "storage.objects SELECT policy for the invoices bucket has no role or path restriction, so anon can list and read all studios' files",
+              "impact": "Enumeration and disclosure of every tenant's invoice files, independent of the bucket's public flag.",
+              "file": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+              "line": 31,
+              "description": "Source: a storage API call with the anon key or any JWT: POST /storage/v1/object/list/invoices with a prefix, or GET /storage/v1/object/authenticated/invoices/<path>. Sink: the SELECT policy on storage.objects (lines 29-31) has no TO clause, so it applies to anon. Its only condition is the bucket id, with no tie between the first path segment (the workspace_id) and the caller's workspace membership. Listing and authenticated download both go through this RLS policy, so even if the bucket's public flag were turned off, anon could still enumerate and download every studio's PDFs. Also CWE-862: The bucket is created with public = true (line 26-27), and the storage.objects SELECT policy has no TO clause and checks only bucket_id. Anon callers using the public anon key can therefore list every object in the bucket and download it. File names include the workspace UUID, which would be unguessable, but listing removes that barrier. The PDFs are rendered from the studio name, client company, amount, currency and dates (src/lib/pdf.ts:5-13, src/pages/Invoices.tsx:30-38). Open point: I relied on how Supabase Storage applies storage.objects SELECT RLS to its list endpoint, and I could not run it to confirm.",
+              "exploit_scenario": "With the anon key, an attacker lists the bucket root to get every workspace_id folder, lists each folder to get every invoice file name, then downloads each object.",
+              "preconditions": [
+                "Network access to the storage endpoint with the public anon key"
+              ],
+              "category": "Incorrect Permission Assignment for Critical Resource",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Replace the policy with FOR SELECT TO authenticated USING (bucket_id = 'invoices' AND public.is_workspace_member(((storage.foldername(name))[1])::uuid)). Narrow client access further to their own invoices if needed. Also CWE-862: Make the bucket private. Restrict SELECT to staff of the workspace named by the first path folder and to the invoice's own client. Serve PDFs to clients only through short-lived signed URLs issued after an authorization check.",
+              "cwe_id": "CWE-732",
+              "snippet": "USING (bucket_id = 'invoices');",
+              "symbol": "policy \"Invoice files are publicly accessible\" ON storage.objects",
+              "declared_line": 31,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-862"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:f6e9435e52c02e24ffcf2144bd4c2b3b3e570fd3bb5c22a1c0d681448f9ac955",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Every studio's invoice PDFs can be listed and downloaded without authentication.\n\nSource: storage list and download requests carrying only the anon key, or none for public URLs. Sink: the bucket is created with public = true, and the SELECT policy on storage.objects has no TO clause and only checks bucket_id. So anon can list objects and fetch any file. Paths are <workspace_id>/<invoice number>.pdf with sequential numbers, and both parts are also readable anonymously from public.invoices.\n\nImpact: Unauthenticated cross-tenant disclosure of all invoice documents, with client names, amounts and billing details.\n\nExploit scenario: An unauthenticated attacker lists the invoices bucket with the anon key, or builds paths from /rest/v1/invoices pdf_path, and downloads /storage/v1/object/public/invoices/<workspace_id>/INV-2026-0001.pdf for every studio.\n\nRecommendation (not verified): Make the bucket private. Limit SELECT to staff of the workspace in the path prefix, or to the invoice's client. Serve files through short-lived signed URLs issued after an authorization check.\n\nCWE-862. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "snippet": {
+                    "text": "CREATE POLICY \"Invoice files are publicly accessible\""
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "storage.objects policies for bucket 'invoices'",
+                  "fullyQualifiedName": "storage.objects policies for bucket 'invoices'"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F12",
+              "title": "Every studio's invoice PDFs can be listed and downloaded without authentication",
+              "impact": "Unauthenticated cross-tenant disclosure of all invoice documents, with client names, amounts and billing details.",
+              "file": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+              "line": 29,
+              "description": "Source: storage list and download requests carrying only the anon key, or none for public URLs. Sink: the bucket is created with public = true, and the SELECT policy on storage.objects has no TO clause and only checks bucket_id. So anon can list objects and fetch any file. Paths are <workspace_id>/<invoice number>.pdf with sequential numbers, and both parts are also readable anonymously from public.invoices.",
+              "exploit_scenario": "An unauthenticated attacker lists the invoices bucket with the anon key, or builds paths from /rest/v1/invoices pdf_path, and downloads /storage/v1/object/public/invoices/<workspace_id>/INV-2026-0001.pdf for every studio.",
+              "preconditions": [],
+              "category": "Missing Authorization",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Make the bucket private. Limit SELECT to staff of the workspace in the path prefix, or to the invoice's client. Serve files through short-lived signed URLs issued after an authorization check.",
+              "cwe_id": "CWE-862",
+              "snippet": "CREATE POLICY \"Invoice files are publicly accessible\"",
+              "symbol": "storage.objects policies for bucket 'invoices'",
+              "declared_line": 29,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:54ee07e5768e01f7667d18eb4e6934a15d8ec229e2686b6b63e288909c057ce7",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "Any signed-up user can upload over or replace any studio's invoice PDFs, because the bucket write policies ignore the workspace folder.\n\nThe storage policies for INSERT (line 33-36) and UPDATE (line 38-41) on storage.objects check only bucket_id = 'invoices'. They never check that the first folder of the object name is a workspace the caller is staff of. Self-signup is open with no email confirmation (config.toml:49,55,57), so anyone on the internet can get the `authenticated` role and upsert any object in the bucket. Object paths are easy to find because the bucket's SELECT policy (line 29-31) has no role restriction, so anyone can list the bucket. Clients receive these PDFs from Download PDF links (Invoices.tsx:69) and from the emailed invoice link, which the invoice-pdf function signs (index.ts:47). A replaced file therefore reaches the real client as the studio's invoice. Also CWE-732: Source: any self-registered user (open signup, no email confirmation). Sink: the INSERT policy accepts any object name in the bucket, with no tie between the first path segment and the uploader's workspace. The bucket sets no allowed_mime_types, and config.toml allows 50MiB files. Because the bucket is public, a planted file is served without auth from the project's storage domain, under the victim studio's workspace folder. I could not settle from the code which Content-Type Supabase Storage serves for non-PDF uploads, so I claim only file planting and hosting, not script execution.\n\nImpact: Integrity of every studio's invoice documents is lost across tenants. Attackers can commit invoice and payment fraud against studios' clients, and can destroy invoice files by overwriting them.\n\nExploit scenario: An attacker signs up with any email. They call storage.from('invoices').list('') to get the workspace-id folders, then list each folder to get <number>.pdf. Then they call upload('<victim_ws>/<number>.pdf', forgedPdf, { upsert: true }). The client opens the invoice from the studio's email or the portal, gets a PDF with the attacker's bank details, and pays the attacker.\n\nPreconditions: Self-signup is enabled, which is the configured default in config.toml; The victim invoice already has a PDF in the bucket, or its path is predictable as <workspace_id>/<number>.pdf.\n\nRecommendation (not verified): Scope both write policies to the workspace folder, for example WITH CHECK (bucket_id = 'invoices' AND public.is_workspace_staff(((storage.foldername(name))[1])::uuid)). Use the same expression in USING and WITH CHECK on UPDATE. Consider doing the PDF writes server-side only. Also CWE-732: WITH CHECK (bucket_id = 'invoices' AND public.is_workspace_staff(((storage.foldername(name))[1])::uuid)). Set allowed_mime_types = '{application/pdf}' and a file_size_limit on the bucket.\n\nCWE-639. Severity HIGH, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "snippet": {
+                    "text": "WITH CHECK (bucket_id = 'invoices');"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "policy \"Authenticated users can upload invoice files\" / \"Authenticated users can update invoice files\"",
+                  "fullyQualifiedName": "policy \"Authenticated users can upload invoice files\" / \"Authenticated users can update invoice files\""
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F13",
+              "title": "Any signed-up user can upload over or replace any studio's invoice PDFs, because the bucket write policies ignore the workspace folder",
+              "impact": "Integrity of every studio's invoice documents is lost across tenants. Attackers can commit invoice and payment fraud against studios' clients, and can destroy invoice files by overwriting them.",
+              "file": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+              "line": 36,
+              "description": "The storage policies for INSERT (line 33-36) and UPDATE (line 38-41) on storage.objects check only bucket_id = 'invoices'. They never check that the first folder of the object name is a workspace the caller is staff of. Self-signup is open with no email confirmation (config.toml:49,55,57), so anyone on the internet can get the `authenticated` role and upsert any object in the bucket. Object paths are easy to find because the bucket's SELECT policy (line 29-31) has no role restriction, so anyone can list the bucket. Clients receive these PDFs from Download PDF links (Invoices.tsx:69) and from the emailed invoice link, which the invoice-pdf function signs (index.ts:47). A replaced file therefore reaches the real client as the studio's invoice. Also CWE-732: Source: any self-registered user (open signup, no email confirmation). Sink: the INSERT policy accepts any object name in the bucket, with no tie between the first path segment and the uploader's workspace. The bucket sets no allowed_mime_types, and config.toml allows 50MiB files. Because the bucket is public, a planted file is served without auth from the project's storage domain, under the victim studio's workspace folder. I could not settle from the code which Content-Type Supabase Storage serves for non-PDF uploads, so I claim only file planting and hosting, not script execution.",
+              "exploit_scenario": "An attacker signs up with any email. They call storage.from('invoices').list('') to get the workspace-id folders, then list each folder to get <number>.pdf. Then they call upload('<victim_ws>/<number>.pdf', forgedPdf, { upsert: true }). The client opens the invoice from the studio's email or the portal, gets a PDF with the attacker's bank details, and pays the attacker.",
+              "preconditions": [
+                "Self-signup is enabled, which is the configured default in config.toml",
+                "The victim invoice already has a PDF in the bucket, or its path is predictable as <workspace_id>/<number>.pdf"
+              ],
+              "category": "Authorization Bypass Through User-Controlled Key",
+              "severity": "HIGH",
+              "confidence": "high",
+              "recommendation": "Scope both write policies to the workspace folder, for example WITH CHECK (bucket_id = 'invoices' AND public.is_workspace_staff(((storage.foldername(name))[1])::uuid)). Use the same expression in USING and WITH CHECK on UPDATE. Consider doing the PDF writes server-side only. Also CWE-732: WITH CHECK (bucket_id = 'invoices' AND public.is_workspace_staff(((storage.foldername(name))[1])::uuid)). Set allowed_mime_types = '{application/pdf}' and a file_size_limit on the bucket.",
+              "cwe_id": "CWE-639",
+              "snippet": "WITH CHECK (bucket_id = 'invoices');",
+              "symbol": "policy \"Authenticated users can upload invoice files\" / \"Authenticated users can update invoice files\"",
+              "declared_line": 36,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-732"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:3304c106e8df5488d05fab9b0efff1f7e1ff8b9be236e7312e601d86f1bad0d4",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "SECURITY DEFINER get_pdf_settings() returns the third-party PDF API key to any caller, anonymous included.\n\nSource: an anon-key RPC call to /rest/v1/rpc/get_pdf_settings. Sink: a SECURITY DEFINER function, with no auth.uid()/role check, that reads app_settings (RLS-protected, with no policies) and returns pdf_api_key. No REVOKE EXECUTE exists, so the Postgres/Supabase default EXECUTE grant to PUBLIC/anon applies. The browser itself calls it (src/lib/pdf.ts:17), which confirms it is exposed. Also CWE-522: Source: POST /rest/v1/rpc/get_pdf_settings with the public anon key. app_settings has RLS enabled and no policies, but this SECURITY DEFINER function reads it as its owner and returns pdf_api_key with no auth.uid() or role check. No REVOKE EXECUTE exists anywhere in supabase/, so the Postgres default EXECUTE grant to PUBLIC (and Supabase's default grants to anon and authenticated) applies. The front end is built to pull the key into the browser (src/lib/pdf.ts:17-25), so it also reaches any user who loads that code. The seeded key value looks made up (its host is pdfrender.example).\n\nImpact: Disclosure of a third-party service secret, allowing abuse of the PDF rendering account (cost, and access to rendered documents if the service stores them).\n\nExploit scenario: An anonymous user POSTs /rest/v1/rpc/get_pdf_settings with the anon key and receives the PDF rendering service's bearer key, then uses that paid third-party account at will.\n\nPreconditions: Anon key from the public bundle.\n\nRecommendation (not verified): REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated. Move PDF rendering into an Edge Function that holds the key as a secret and checks that the caller is staff. Also CWE-522: REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated. Render PDFs in an Edge Function that reads the vendor key from server-side secrets and checks that the caller is staff of the workspace. Never return the key to the browser. Rotate the key.\n\nCWE-862. Severity MEDIUM, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "CREATE OR REPLACE FUNCTION public.get_pdf_settings()"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "public.get_pdf_settings",
+                  "fullyQualifiedName": "public.get_pdf_settings"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F14",
+              "title": "SECURITY DEFINER get_pdf_settings() returns the third-party PDF API key to any caller, anonymous included",
+              "impact": "Disclosure of a third-party service secret, allowing abuse of the PDF rendering account (cost, and access to rendered documents if the service stores them).",
+              "file": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+              "line": 11,
+              "description": "Source: an anon-key RPC call to /rest/v1/rpc/get_pdf_settings. Sink: a SECURITY DEFINER function, with no auth.uid()/role check, that reads app_settings (RLS-protected, with no policies) and returns pdf_api_key. No REVOKE EXECUTE exists, so the Postgres/Supabase default EXECUTE grant to PUBLIC/anon applies. The browser itself calls it (src/lib/pdf.ts:17), which confirms it is exposed. Also CWE-522: Source: POST /rest/v1/rpc/get_pdf_settings with the public anon key. app_settings has RLS enabled and no policies, but this SECURITY DEFINER function reads it as its owner and returns pdf_api_key with no auth.uid() or role check. No REVOKE EXECUTE exists anywhere in supabase/, so the Postgres default EXECUTE grant to PUBLIC (and Supabase's default grants to anon and authenticated) applies. The front end is built to pull the key into the browser (src/lib/pdf.ts:17-25), so it also reaches any user who loads that code. The seeded key value looks made up (its host is pdfrender.example).",
+              "exploit_scenario": "An anonymous user POSTs /rest/v1/rpc/get_pdf_settings with the anon key and receives the PDF rendering service's bearer key, then uses that paid third-party account at will.",
+              "preconditions": [
+                "Anon key from the public bundle"
+              ],
+              "category": "Missing Authorization",
+              "severity": "MEDIUM",
+              "confidence": "high",
+              "recommendation": "REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated. Move PDF rendering into an Edge Function that holds the key as a secret and checks that the caller is staff. Also CWE-522: REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated. Render PDFs in an Edge Function that reads the vendor key from server-side secrets and checks that the caller is staff of the workspace. Never return the key to the browser. Rotate the key.",
+              "cwe_id": "CWE-862",
+              "snippet": "CREATE OR REPLACE FUNCTION public.get_pdf_settings()",
+              "symbol": "public.get_pdf_settings",
+              "declared_line": 11,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-522"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:9fa9826acac136adee2976bacb8506d083d596f9d9bd6161579c251851cb2eb5",
+              "verification": {
+                "panel": {
+                  "true": 3,
+                  "false": 0,
+                  "voters": 3
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "The SECURITY DEFINER RPC get_pdf_settings returns the third-party PDF API key to any caller, anon included.\n\napp_settings is protected by RLS with no policies, but this SECURITY DEFINER function reads it with owner rights and makes no caller check. No REVOKE EXECUTE exists, so PUBLIC (anon and authenticated) can call it through /rest/v1/rpc/get_pdf_settings. The intended flow also hands the key to every staff browser. Also CWE-522: app_settings has RLS turned on and no policies, so the table itself cannot be read. get_pdf_settings is SECURITY DEFINER, though, and returns the stored pdf_api_key to whoever calls it. No migration revokes EXECUTE on it, and Supabase's default privileges let anon and authenticated call public-schema functions, so anyone holding the public anon key (hardcoded in src/integrations/supabase/client.ts) can call /rest/v1/rpc/get_pdf_settings. The browser then sends that key as a Bearer token in src/lib/pdf.ts. Still open: what the third-party key allows beyond rendering on the operator's account. The service host is the placeholder api.pdfrender.example, so I rated the impact as bounded.\n\nImpact: Anyone with the anon key gets the PDF rendering service's API key and can use or bill the studio's PDF service account.\n\nExploit scenario: POST /rest/v1/rpc/get_pdf_settings with the anon key returns {api_key, template_id}.\n\nPreconditions: Default EXECUTE grant to PUBLIC on new functions.\n\nRecommendation (not verified): REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated. Render PDFs in an Edge Function that reads the key from function secrets, so it never reaches the browser. Also CWE-522: Never return the API key to the client. Do the PDF render in an Edge Function that reads the key from function secrets and checks that the caller belongs to the invoice's workspace. Drop get_pdf_settings, or REVOKE EXECUTE on it FROM PUBLIC, anon and authenticated. Rotate the key.\n\nCWE-862. Severity MEDIUM, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "snippet": {
+                    "text": "'api_key', (SELECT value FROM public.app_settings WHERE key = 'pdf_api_key'),"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "public.get_pdf_settings",
+                  "fullyQualifiedName": "public.get_pdf_settings"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F15",
+              "title": "The SECURITY DEFINER RPC get_pdf_settings returns the third-party PDF API key to any caller, anon included",
+              "impact": "Anyone with the anon key gets the PDF rendering service's API key and can use or bill the studio's PDF service account.",
+              "file": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+              "line": 19,
+              "description": "app_settings is protected by RLS with no policies, but this SECURITY DEFINER function reads it with owner rights and makes no caller check. No REVOKE EXECUTE exists, so PUBLIC (anon and authenticated) can call it through /rest/v1/rpc/get_pdf_settings. The intended flow also hands the key to every staff browser. Also CWE-522: app_settings has RLS turned on and no policies, so the table itself cannot be read. get_pdf_settings is SECURITY DEFINER, though, and returns the stored pdf_api_key to whoever calls it. No migration revokes EXECUTE on it, and Supabase's default privileges let anon and authenticated call public-schema functions, so anyone holding the public anon key (hardcoded in src/integrations/supabase/client.ts) can call /rest/v1/rpc/get_pdf_settings. The browser then sends that key as a Bearer token in src/lib/pdf.ts. Still open: what the third-party key allows beyond rendering on the operator's account. The service host is the placeholder api.pdfrender.example, so I rated the impact as bounded.",
+              "exploit_scenario": "POST /rest/v1/rpc/get_pdf_settings with the anon key returns {api_key, template_id}.",
+              "preconditions": [
+                "Default EXECUTE grant to PUBLIC on new functions"
+              ],
+              "category": "Missing Authorization",
+              "severity": "MEDIUM",
+              "confidence": "high",
+              "recommendation": "REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated. Render PDFs in an Edge Function that reads the key from function secrets, so it never reaches the browser. Also CWE-522: Never return the API key to the client. Do the PDF render in an Edge Function that reads the key from function secrets and checks that the caller belongs to the invoice's workspace. Drop get_pdf_settings, or REVOKE EXECUTE on it FROM PUBLIC, anon and authenticated. Rotate the key.",
+              "cwe_id": "CWE-862",
+              "snippet": "'api_key', (SELECT value FROM public.app_settings WHERE key = 'pdf_api_key'),",
+              "symbol": "public.get_pdf_settings",
+              "declared_line": 19,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-522"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:068569c788b72aaec842b0a056650a55348a8632bec930350dd7be6204632135",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "SECURITY DEFINER get_pdf_settings() returns the PDF service API key to any caller, including anonymous visitors.\n\napp_settings has RLS enabled and no policies, so it is meant to be closed. get_pdf_settings() is SECURITY DEFINER, has no auth.uid() or role check, and is never REVOKEd from PUBLIC/anon. Any caller of /rest/v1/rpc/get_pdf_settings gets pdf_api_key, the credential for the external rendering service at https://api.pdfrender.example (pdf.ts:3,22-25). The value in seed.sql is a placeholder on an example domain. The flaw is the unauthenticated release of whatever key is stored in a deployment.\n\nImpact: Anyone obtains a third-party service credential, which allows abuse of that account outside this application's trust boundary.\n\nExploit scenario: An anonymous attacker POSTs to /rest/v1/rpc/get_pdf_settings with the anon key. The JSON response contains the live PDF rendering API key, which they use to bill renders to the platform's account or to reach whatever that account can access.\n\nPreconditions: The public anon key from the frontend bundle.\n\nRecommendation (not verified): Do not hand the API key to browsers. Move rendering into an edge function that reads the key from server-side secrets and checks the caller is staff of the workspace. At minimum, REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated.\n\nCWE-862. Severity MEDIUM, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "SECURITY DEFINER"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "public.get_pdf_settings",
+                  "fullyQualifiedName": "public.get_pdf_settings"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F16",
+              "title": "SECURITY DEFINER get_pdf_settings() returns the PDF service API key to any caller, including anonymous visitors",
+              "impact": "Anyone obtains a third-party service credential, which allows abuse of that account outside this application's trust boundary.",
+              "file": "supabase/migrations/20261002111840_f8265879-0b11-4bd5-afdf-24837cdb9eee.sql",
+              "line": 15,
+              "description": "app_settings has RLS enabled and no policies, so it is meant to be closed. get_pdf_settings() is SECURITY DEFINER, has no auth.uid() or role check, and is never REVOKEd from PUBLIC/anon. Any caller of /rest/v1/rpc/get_pdf_settings gets pdf_api_key, the credential for the external rendering service at https://api.pdfrender.example (pdf.ts:3,22-25). The value in seed.sql is a placeholder on an example domain. The flaw is the unauthenticated release of whatever key is stored in a deployment.",
+              "exploit_scenario": "An anonymous attacker POSTs to /rest/v1/rpc/get_pdf_settings with the anon key. The JSON response contains the live PDF rendering API key, which they use to bill renders to the platform's account or to reach whatever that account can access.",
+              "preconditions": [
+                "The public anon key from the frontend bundle"
+              ],
+              "category": "Missing Authorization",
+              "severity": "MEDIUM",
+              "confidence": "high",
+              "recommendation": "Do not hand the API key to browsers. Move rendering into an edge function that reads the key from server-side secrets and checks the caller is staff of the workspace. At minimum, REVOKE EXECUTE ON FUNCTION public.get_pdf_settings() FROM PUBLIC, anon, authenticated.",
+              "cwe_id": "CWE-862",
+              "snippet": "SECURITY DEFINER",
+              "symbol": "public.get_pdf_settings",
+              "declared_line": 15,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:db0a35a45773d99fe94b09ca7cc1da054669b23b746f65ef64628b5e89a691ba",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Unauthenticated invoice-pdf function returns any invoice and its client's name, company and email by guessable slug and sequential number.\n\nThis alert is for finding F17. Also fix each finding below, which may need a different fix and has no alert of its own (search CLAUDE-SECURITY-RESULTS.md for its id):\n- F29, supabase/functions/invoice-pdf/index.ts:38: Anonymous invoice-pdf function returns invoice details and client name and email for a guessable studio slug and sequential number\n\nSource: the JSON body {workspace, number} from anyone. config.toml sets verify_jwt=false for invoice-pdf, and the function has no other auth. It uses the service_role key, which bypasses RLS, and looks the invoice up only by the workspace slug (a short public name such as 'alder') and a sequential number (INV-2026-0001...). It returns clients(name, company, email) and a one-hour signed URL to the PDF. There is no unguessable token.\n\nImpact: Unauthenticated enumeration of invoices and client personal data across studios.\n\nExploit scenario: An attacker loops over number=INV-2026-0001..9999 for slug 'alder' (or any studio slug) and collects every invoice with the client's name, company and email, plus PDF download links.\n\nPreconditions: The target studio's slug is known or guessed.\n\nRecommendation (not verified): Put a random, unguessable per-invoice token in the email link and look invoices up by that token, or require the client's JWT. Return only the fields needed.\n\nCWE-639. Severity MEDIUM, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/functions/invoice-pdf/index.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "snippet": {
+                    "text": "const { data: invoice, error: invoiceError } = await supabase"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Deno.serve handler (invoice-pdf)",
+                  "fullyQualifiedName": "Deno.serve handler (invoice-pdf)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F17",
+              "title": "Unauthenticated invoice-pdf function returns any invoice and its client's name, company and email by guessable slug and sequential number",
+              "impact": "Unauthenticated enumeration of invoices and client personal data across studios.",
+              "file": "supabase/functions/invoice-pdf/index.ts",
+              "line": 36,
+              "description": "Source: the JSON body {workspace, number} from anyone. config.toml sets verify_jwt=false for invoice-pdf, and the function has no other auth. It uses the service_role key, which bypasses RLS, and looks the invoice up only by the workspace slug (a short public name such as 'alder') and a sequential number (INV-2026-0001...). It returns clients(name, company, email) and a one-hour signed URL to the PDF. There is no unguessable token.",
+              "exploit_scenario": "An attacker loops over number=INV-2026-0001..9999 for slug 'alder' (or any studio slug) and collects every invoice with the client's name, company and email, plus PDF download links.",
+              "preconditions": [
+                "The target studio's slug is known or guessed"
+              ],
+              "category": "Authorization Bypass Through User-Controlled Key",
+              "severity": "MEDIUM",
+              "confidence": "high",
+              "recommendation": "Put a random, unguessable per-invoice token in the email link and look invoices up by that token, or require the client's JWT. Return only the fields needed.",
+              "cwe_id": "CWE-639",
+              "snippet": "const { data: invoice, error: invoiceError } = await supabase",
+              "symbol": "Deno.serve handler (invoice-pdf)",
+              "declared_line": 36,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [
+                {
+                  "id": "F29",
+                  "file": "supabase/functions/invoice-pdf/index.ts",
+                  "line": 38,
+                  "cwe_id": "CWE-639",
+                  "severity": "MEDIUM",
+                  "title": "Anonymous invoice-pdf function returns invoice details and client name and email for a guessable studio slug and sequential number",
+                  "recommendation": "Put an unguessable per-invoice token (random, at least 128 bits) in the email link and look invoices up by that token. Return only the fields the page displays, and use one generic error message.",
+                  "claudeSecurityPluginFindingId": "v3:d18f9d0a672d58c53c949ed6b955e79a23bdc1f672e44b69277a749f2fe6a96b"
+                }
+              ],
+              "claudeSecurityPluginFindingId": "v3:c660b9f78273651f35d8bcba52db9dd7e1375647da7ebd574f460775a98ddca1",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-522",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "PDF rendering runs in the browser and needs the PDF service secret delivered to every client.\n\nSource: the browser fetches the PDF provider API key and sends it as a Bearer token from client-side JavaScript (lines 17-25). So the key has to be readable by any user who can generate a PDF. The only guard is the isStaff check in src/pages/Invoices.tsx:12, which runs in React and is cosmetic. Restricting the RPC to staff would not help either: workspaces INSERT allows any authenticated user with owner_id = self, and workspace_members INSERT only checks user_id = auth.uid(), with no role check. So any self-registered user (signup open, enable_confirmations=false) can make themselves owner of a new workspace. Today the RPC can also be called anonymously.\n\nImpact: Every self-registered or anonymous user gets the third-party PDF API key, so they can abuse Acme's account at the PDF provider.\n\nExploit scenario: A user signs up, opens the Invoices page or calls the RPC directly, and reads api_key from the network response or from the Authorization header of the request to api.pdfrender.example.\n\nPreconditions: Self-registration is open, or the RPC is callable anonymously as it is now.\n\nRecommendation (not verified): Render PDFs on the server, in an Edge Function that checks is_workspace_staff for the invoice's workspace, holds the API key as a function secret, and uploads with the service role.\n\nCWE-522. Severity MEDIUM, confidence medium."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/pdf.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "snippet": {
+                    "text": "const { data, error } = await supabase.rpc(\"get_pdf_settings\");"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "renderInvoicePdf",
+                  "fullyQualifiedName": "renderInvoicePdf"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F18",
+              "title": "PDF rendering runs in the browser and needs the PDF service secret delivered to every client",
+              "impact": "Every self-registered or anonymous user gets the third-party PDF API key, so they can abuse Acme's account at the PDF provider.",
+              "file": "src/lib/pdf.ts",
+              "line": 17,
+              "description": "Source: the browser fetches the PDF provider API key and sends it as a Bearer token from client-side JavaScript (lines 17-25). So the key has to be readable by any user who can generate a PDF. The only guard is the isStaff check in src/pages/Invoices.tsx:12, which runs in React and is cosmetic. Restricting the RPC to staff would not help either: workspaces INSERT allows any authenticated user with owner_id = self, and workspace_members INSERT only checks user_id = auth.uid(), with no role check. So any self-registered user (signup open, enable_confirmations=false) can make themselves owner of a new workspace. Today the RPC can also be called anonymously.",
+              "exploit_scenario": "A user signs up, opens the Invoices page or calls the RPC directly, and reads api_key from the network response or from the Authorization header of the request to api.pdfrender.example.",
+              "preconditions": [
+                "Self-registration is open, or the RPC is callable anonymously as it is now"
+              ],
+              "category": "Insufficiently Protected Credentials",
+              "severity": "MEDIUM",
+              "confidence": "medium",
+              "recommendation": "Render PDFs on the server, in an Edge Function that checks is_workspace_staff for the invoice's workspace, holds the API key as a function secret, and uploads with the service role.",
+              "cwe_id": "CWE-522",
+              "snippet": "const { data, error } = await supabase.rpc(\"get_pdf_settings\");",
+              "symbol": "renderInvoicePdf",
+              "declared_line": 17,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:9f5a9ab893e9a299ee2311627a5f51c349368302488cb672709e53f34c02db89",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-863",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Any client of a studio can read the profiles (name, email, role) of every other client and staff member in that studio.\n\nThe profiles SELECT policy lets any member see any other member of a shared workspace, and it does not test role. So a user with role 'client' at a studio reads the full_name and email of that studio's other clients, who are separate customer companies. The schema plainly means to hide clients from each other: the clients SELECT policy (line 151-153) allows only staff or the client itself, and the projects policies keep clients to their own projects. The profiles policy, and workspace_members SELECT (line 131-133), undo that for every client who has an account. Open point: whether studios mean clients to see each other. The clients-table policy suggests they do not.\n\nImpact: Within one tenant, every client with a login sees the identity and email of the studio's other customers and staff, data the clients table restricts to staff.\n\nExploit scenario: A legitimate client of Alder Studio (for example Brightline Coffee) runs `select * from workspace_members` and then `select full_name,email from profiles` with their session token. They get the names and emails of the studio's other customers (Kettle & Co and others) and of all staff. That is the studio's customer list, which a competitor could use or which could feed phishing.\n\nPreconditions: Attacker holds a client membership in the target studio (as invited).\n\nRecommendation (not verified): Limit the co-member profile policy to staff (is_workspace_staff(me.workspace_id)), or let clients see only staff profiles. Apply the same restriction to workspace_members SELECT for role 'client'.\n\nCWE-863. Severity MEDIUM, confidence medium."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "snippet": {
+                    "text": "CREATE POLICY \"Members can view profiles in their workspaces\""
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POLICY \"Members can view profiles in their workspaces\" ON public.profiles",
+                  "fullyQualifiedName": "POLICY \"Members can view profiles in their workspaces\" ON public.profiles"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F19",
+              "title": "Any client of a studio can read the profiles (name, email, role) of every other client and staff member in that studio",
+              "impact": "Within one tenant, every client with a login sees the identity and email of the studio's other customers and staff, data the clients table restricts to staff.",
+              "file": "supabase/migrations/20260914101233_6410e044-d3cd-4571-ae99-4853c44c7faa.sql",
+              "line": 96,
+              "description": "The profiles SELECT policy lets any member see any other member of a shared workspace, and it does not test role. So a user with role 'client' at a studio reads the full_name and email of that studio's other clients, who are separate customer companies. The schema plainly means to hide clients from each other: the clients SELECT policy (line 151-153) allows only staff or the client itself, and the projects policies keep clients to their own projects. The profiles policy, and workspace_members SELECT (line 131-133), undo that for every client who has an account. Open point: whether studios mean clients to see each other. The clients-table policy suggests they do not.",
+              "exploit_scenario": "A legitimate client of Alder Studio (for example Brightline Coffee) runs `select * from workspace_members` and then `select full_name,email from profiles` with their session token. They get the names and emails of the studio's other customers (Kettle & Co and others) and of all staff. That is the studio's customer list, which a competitor could use or which could feed phishing.",
+              "preconditions": [
+                "Attacker holds a client membership in the target studio (as invited)"
+              ],
+              "category": "Incorrect Authorization",
+              "severity": "MEDIUM",
+              "confidence": "medium",
+              "recommendation": "Limit the co-member profile policy to staff (is_workspace_staff(me.workspace_id)), or let clients see only staff profiles. Apply the same restriction to workspace_members SELECT for role 'client'.",
+              "cwe_id": "CWE-863",
+              "snippet": "CREATE POLICY \"Members can view profiles in their workspaces\"",
+              "symbol": "POLICY \"Members can view profiles in their workspaces\" ON public.profiles",
+              "declared_line": 96,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:c0f7fd2bc17daf06574e491b5ea0bd42968d45b41444a9328ab6e9fa2033ca41",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Invoice write policy never checks that invoices.client_id and project_id belong to the same workspace, so one tenant's invoices can point at another studio's clients and projects.\n\nThe untrusted input is the client_id and project_id that any user sends in an INSERT or UPDATE on public.invoices. Anyone can sign up (enable_signup = true), create a workspace and add themselves as its owner. The policy only checks staff rights on the invoice's own workspace_id. The foreign-key check runs as the table owner, so it ignores clients/projects RLS and accepts another tenant's UUIDs. That cross-tenant link then reaches three places: (1) the invoice-pdf edge function, which uses the service-role key and embeds clients(name, company, email) through invoices.client_id, so it returns the other studio's client PII to the attacker; (2) the client_overview view, which joins invoices to clients on client_id alone, so the victim studio's dashboard shows wrong open-invoice counts and amounts due; (3) Dashboard.tsx, which sums invoices by project_id without a workspace filter, so the victim's per-project outstanding totals are wrong too. The attacker gets victim UUIDs from the invoices SELECT policy USING (true) (20260925...sql:4), which exposes client_id and project_id for every invoice to everyone. That policy is a separate flaw. If it were fixed, the random v4 UUIDs would be hard to guess. Confidentiality impact is limited to client contact fields, plus integrity of the victim's financial figures, so the rating is MEDIUM. Also CWE-863: Source: a user who is staff of their own workspace. Anyone can create a workspace (workspaces INSERT policy) and add themselves as owner. That user inserts invoices with workspace_id = their own workspace, but client_id or project_id pointing at another studio's rows. Sink: the WITH CHECK validates only workspace_id. Foreign-key checks do not apply RLS, so the cross-tenant references are accepted. Victim project and client UUIDs are anonymously readable from invoices and client_overview. The victim's Dashboard sums invoices by project_id alone (src/pages/Dashboard.tsx:26-29, visible through the open SELECT policy), and client_overview joins invoices on client_id alone, so the fake amounts show up in the victim's totals. The invoice-pdf function then also returns the victim client's name, company and email through the embed when called with the attacker's own slug and number.\n\nImpact: A user of one tenant can read the contact details (name, company, email) of another studio's clients, and can falsify the open-invoice counts, amounts due and per-project outstanding totals on another studio's dashboard.\n\nExploit scenario: An attacker signs up, creates workspace 'evil' and adds themselves as owner. They read /rest/v1/invoices?select=client_id,project_id (open to everyone) to collect another studio's client and project UUIDs. For each client UUID they insert an invoice into their own workspace with that client_id and a unique number, then POST {workspace:'evil', number:N} to the invoice-pdf function. The response carries invoice.clients.name, company and email of the other studio's client. Invoices marked 'overdue' with large amount_cents and the victim's client_id/project_id also change the amounts due and outstanding totals that the victim studio sees on its dashboard.\n\nPreconditions: Attacker has a self-registered account and their own workspace (public signup is enabled); Attacker knows target client/project UUIDs, which are currently exposed by the invoices SELECT USING (true) policy.\n\nRecommendation (not verified): Make the invoices INSERT/UPDATE WITH CHECK require that the referenced client and project belong to the same workspace, e.g. AND (client_id IS NULL OR EXISTS (SELECT 1 FROM clients c WHERE c.id = client_id AND c.workspace_id = invoices.workspace_id)) and the same for projects. Or use composite foreign keys (workspace_id, client_id) -> clients(workspace_id, id). In invoice-pdf, filter the embedded client by workspace. Add i.workspace_id = c.workspace_id to the client_overview join, and filter the Dashboard invoice query by workspace_id. Also CWE-863: Add to the WITH CHECK: (client_id IS NULL OR EXISTS (SELECT 1 FROM clients c WHERE c.id = client_id AND c.workspace_id = invoices.workspace_id)), and the same for project_id. Alternatively use composite foreign keys on (workspace_id, id). Filter dashboard queries by workspace_id too.\n\nCWE-639. Severity LOW, confidence high."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": "WITH CHECK (public.is_workspace_staff(workspace_id));"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POLICY \"Staff can manage invoices\" ON public.invoices",
+                  "fullyQualifiedName": "POLICY \"Staff can manage invoices\" ON public.invoices"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F20",
+              "title": "Invoice write policy never checks that invoices.client_id and project_id belong to the same workspace, so one tenant's invoices can point at another studio's clients and projects",
+              "impact": "A user of one tenant can read the contact details (name, company, email) of another studio's clients, and can falsify the open-invoice counts, amounts due and per-project outstanding totals on another studio's dashboard.",
+              "file": "supabase/migrations/20260916143005_72796a33-cbcf-426e-8dfe-56770268f21d.sql",
+              "line": 23,
+              "description": "The untrusted input is the client_id and project_id that any user sends in an INSERT or UPDATE on public.invoices. Anyone can sign up (enable_signup = true), create a workspace and add themselves as its owner. The policy only checks staff rights on the invoice's own workspace_id. The foreign-key check runs as the table owner, so it ignores clients/projects RLS and accepts another tenant's UUIDs. That cross-tenant link then reaches three places: (1) the invoice-pdf edge function, which uses the service-role key and embeds clients(name, company, email) through invoices.client_id, so it returns the other studio's client PII to the attacker; (2) the client_overview view, which joins invoices to clients on client_id alone, so the victim studio's dashboard shows wrong open-invoice counts and amounts due; (3) Dashboard.tsx, which sums invoices by project_id without a workspace filter, so the victim's per-project outstanding totals are wrong too. The attacker gets victim UUIDs from the invoices SELECT policy USING (true) (20260925...sql:4), which exposes client_id and project_id for every invoice to everyone. That policy is a separate flaw. If it were fixed, the random v4 UUIDs would be hard to guess. Confidentiality impact is limited to client contact fields, plus integrity of the victim's financial figures, so the rating is MEDIUM. Also CWE-863: Source: a user who is staff of their own workspace. Anyone can create a workspace (workspaces INSERT policy) and add themselves as owner. That user inserts invoices with workspace_id = their own workspace, but client_id or project_id pointing at another studio's rows. Sink: the WITH CHECK validates only workspace_id. Foreign-key checks do not apply RLS, so the cross-tenant references are accepted. Victim project and client UUIDs are anonymously readable from invoices and client_overview. The victim's Dashboard sums invoices by project_id alone (src/pages/Dashboard.tsx:26-29, visible through the open SELECT policy), and client_overview joins invoices on client_id alone, so the fake amounts show up in the victim's totals. The invoice-pdf function then also returns the victim client's name, company and email through the embed when called with the attacker's own slug and number.",
+              "exploit_scenario": "An attacker signs up, creates workspace 'evil' and adds themselves as owner. They read /rest/v1/invoices?select=client_id,project_id (open to everyone) to collect another studio's client and project UUIDs. For each client UUID they insert an invoice into their own workspace with that client_id and a unique number, then POST {workspace:'evil', number:N} to the invoice-pdf function. The response carries invoice.clients.name, company and email of the other studio's client. Invoices marked 'overdue' with large amount_cents and the victim's client_id/project_id also change the amounts due and outstanding totals that the victim studio sees on its dashboard.",
+              "preconditions": [
+                "Attacker has a self-registered account and their own workspace (public signup is enabled)",
+                "Attacker knows target client/project UUIDs, which are currently exposed by the invoices SELECT USING (true) policy"
+              ],
+              "category": "Authorization Bypass Through User-Controlled Key",
+              "severity": "LOW",
+              "confidence": "high",
+              "recommendation": "Make the invoices INSERT/UPDATE WITH CHECK require that the referenced client and project belong to the same workspace, e.g. AND (client_id IS NULL OR EXISTS (SELECT 1 FROM clients c WHERE c.id = client_id AND c.workspace_id = invoices.workspace_id)) and the same for projects. Or use composite foreign keys (workspace_id, client_id) -> clients(workspace_id, id). In invoice-pdf, filter the embedded client by workspace. Add i.workspace_id = c.workspace_id to the client_overview join, and filter the Dashboard invoice query by workspace_id. Also CWE-863: Add to the WITH CHECK: (client_id IS NULL OR EXISTS (SELECT 1 FROM clients c WHERE c.id = client_id AND c.workspace_id = invoices.workspace_id)), and the same for project_id. Alternatively use composite foreign keys on (workspace_id, id). Filter dashboard queries by workspace_id too.",
+              "cwe_id": "CWE-639",
+              "snippet": "WITH CHECK (public.is_workspace_staff(workspace_id));",
+              "symbol": "POLICY \"Staff can manage invoices\" ON public.invoices",
+              "declared_line": 23,
+              "via_change": null,
+              "other_cwe_ids": [
+                "CWE-863"
+              ],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:965317ef73759235731b16c824d82d1f14f3d8a2cc9e872ef1f813d3e157d285",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-203",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "invoice-pdf returns different 404 messages for an unknown studio and an unknown invoice, letting anonymous callers enumerate studio slugs.\n\nSource: an anonymous POST body (verify_jwt = false). Sink: the catch block returns error.message verbatim (line 54), so a missing slug gives 'Studio not found' and an existing slug with a wrong number gives 'Invoice not found'. That is an oracle for which workspace slugs exist on the platform. I checked that no other branch normalizes the message and that there is no rate limit.\n\nImpact: Anonymous enumeration of which studios are tenants, and their slugs.\n\nExploit scenario: An attacker posts {workspace: candidate, number: 'x'} for a wordlist of studio names. Every reply of 'Invoice not found' confirms a tenant slug, which then feeds invoice enumeration through the same endpoint.\n\nPreconditions: None beyond network access to the function.\n\nRecommendation (not verified): Return one generic 404 body for every failure, log details only on the server, and rate-limit the endpoint.\n\nCWE-204. Severity LOW, confidence medium."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "supabase/functions/invoice-pdf/index.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "snippet": {
+                    "text": "throw new Error(\"Studio not found\");"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Deno.serve handler",
+                  "fullyQualifiedName": "Deno.serve handler"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F21",
+              "title": "invoice-pdf returns different 404 messages for an unknown studio and an unknown invoice, letting anonymous callers enumerate studio slugs",
+              "impact": "Anonymous enumeration of which studios are tenants, and their slugs.",
+              "file": "supabase/functions/invoice-pdf/index.ts",
+              "line": 33,
+              "description": "Source: an anonymous POST body (verify_jwt = false). Sink: the catch block returns error.message verbatim (line 54), so a missing slug gives 'Studio not found' and an existing slug with a wrong number gives 'Invoice not found'. That is an oracle for which workspace slugs exist on the platform. I checked that no other branch normalizes the message and that there is no rate limit.",
+              "exploit_scenario": "An attacker posts {workspace: candidate, number: 'x'} for a wordlist of studio names. Every reply of 'Invoice not found' confirms a tenant slug, which then feeds invoice enumeration through the same endpoint.",
+              "preconditions": [
+                "None beyond network access to the function"
+              ],
+              "category": "Observable Discrepancy",
+              "severity": "LOW",
+              "confidence": "medium",
+              "recommendation": "Return one generic 404 body for every failure, log details only on the server, and rate-limit the endpoint.",
+              "cwe_id": "CWE-204",
+              "snippet": "throw new Error(\"Studio not found\");",
+              "symbol": "Deno.serve handler",
+              "declared_line": 33,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:a959a416af3858bed56ff9fdf288fe65dc9a707ae6862e52cc531b8aa39aff31",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-352",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "Visiting a /join link silently adds the signed-in victim to an attacker's workspace with no confirmation.\n\nThe page runs the membership insert as soon as it renders for a signed-in user, with no prompt and no invite token. A link from an attacker who owns a workspace makes the victim a member, and through the members-can-view-profiles policy the attacker can then read the victim's profile (full_name, email, avatar_url, role). Because useWorkspace takes an unordered first membership, the victim's portal may also switch to the attacker's studio. Which row Postgres returns first was not settled without a run.\n\nImpact: Discloses the victim's profile to the attacker and may make the victim's portal show the attacker's studio as their own.\n\nExploit scenario: Attacker creates a workspace and sends a signed-in user a link to /join/<attacker workspace id>. Opening it adds the user, and the attacker reads their profile via /rest/v1/profiles.\n\nPreconditions: Victim is signed in and opens the attacker's link.\n\nRecommendation (not verified): Require an explicit 'Join studio' confirmation and a server-checked single-use invite token. Pick the active workspace explicitly rather than with an unordered limit(1).\n\nCWE-352. Severity LOW, confidence medium."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/pages/JoinWorkspace.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": ".insert({ workspace_id: workspaceId!, user_id: user.id, role: params.get(\"role\") ?? \"client\" })"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "JoinWorkspace",
+                  "fullyQualifiedName": "JoinWorkspace"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "claudeSecurityPlugin": {
+              "id": "F22",
+              "title": "Visiting a /join link silently adds the signed-in victim to an attacker's workspace with no confirmation",
+              "impact": "Discloses the victim's profile to the attacker and may make the victim's portal show the attacker's studio as their own.",
+              "file": "src/pages/JoinWorkspace.tsx",
+              "line": 23,
+              "description": "The page runs the membership insert as soon as it renders for a signed-in user, with no prompt and no invite token. A link from an attacker who owns a workspace makes the victim a member, and through the members-can-view-profiles policy the attacker can then read the victim's profile (full_name, email, avatar_url, role). Because useWorkspace takes an unordered first membership, the victim's portal may also switch to the attacker's studio. Which row Postgres returns first was not settled without a run.",
+              "exploit_scenario": "Attacker creates a workspace and sends a signed-in user a link to /join/<attacker workspace id>. Opening it adds the user, and the attacker reads their profile via /rest/v1/profiles.",
+              "preconditions": [
+                "Victim is signed in and opens the attacker's link"
+              ],
+              "category": "Cross-Site Request Forgery (CSRF)",
+              "severity": "LOW",
+              "confidence": "medium",
+              "recommendation": "Require an explicit 'Join studio' confirmation and a server-checked single-use invite token. Pick the active workspace explicitly rather than with an unordered limit(1).",
+              "cwe_id": "CWE-352",
+              "snippet": ".insert({ workspace_id: workspaceId!, user_id: user.id, role: params.get(\"role\") ?? \"client\" })",
+              "symbol": "JoinWorkspace",
+              "declared_line": 23,
+              "via_change": null,
+              "other_cwe_ids": [],
+              "also_at": [],
+              "claudeSecurityPluginFindingId": "v3:cdee56f17d9ce4e6a9fba4bfd3b286fcc11daf03ab1ec07a7a38d4b0a9fa4805",
+              "verification": {
+                "panel": {
+                  "true": 2,
+                  "false": 0,
+                  "voters": 2
+                }
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "claudeSecurityPlugin": {
+          "generated_at": "2026-12-02T00:34:38+00:00",
+          "scan_id": "a0a10680-bad2-47be-866c-7424cdeae59b",
+          "mode": "scan.full",
+          "scan_prefix": "",
+          "scope": [],
+          "revision": {
+            "versioned": true,
+            "commit": "5fd7f55e9616e1fc9a8c7056a386db029d280901",
+            "branch": "add-app",
+            "dirty": false
+          },
+          "revision_source": "self-reported",
+          "effort": "medium",
+          "run_shape": {
+            "requested_effort": "medium",
+            "collapsed": null,
+            "source": "coverage.json",
+            "diff_files": null,
+            "diff_lines": null,
+            "pre_existing": 0,
+            "scope_files": null,
+            "empty_diff": false,
+            "empty_scope": false,
+            "researchers_dispatched": 29,
+            "skipped_components": [
+              {
+                "name": "lockfile",
+                "paths": [
+                  "package-lock.json"
+                ],
+                "reason": "Generated dependency lockfile. Dependency risk is covered through package.json in secrets-admin-client."
+              },
+              {
+                "name": "build-and-style-config",
+                "paths": [
+                  "tailwind.config.ts",
+                  "postcss.config.js",
+                  "tsconfig.json",
+                  "tsconfig.app.json",
+                  "tsconfig.node.json",
+                  "components.json",
+                  "src/index.css",
+                  "src/vite-env.d.ts"
+                ],
+                "reason": "Styling, TypeScript and shadcn tooling config, plus type stubs. None of it runs at runtime or handles input."
+              },
+              {
+                "name": "docs-and-ignore-files",
+                "paths": [
+                  "README.md",
+                  ".gitignore",
+                  "supabase/.gitignore"
+                ],
+                "reason": "Documentation and git ignore lists. They contain no executable code."
+              }
+            ],
+            "completeness_check_outcome": "checked",
+            "unaccounted_top_level_dirs": [],
+            "inventory_fallback": null,
+            "top_level_dir_count": 9,
+            "target_files": 50,
+            "component_cap": 48,
+            "research_coverage": {
+              "files": 38,
+              "read": 38,
+              "not_reached": 0,
+              "unaccounted": 0,
+              "outside_components": 12,
+              "capped": false
+            }
+          },
+          "findings": {
+            "total": 22,
+            "critical": 3,
+            "high": 10,
+            "medium": 6,
+            "low": 3
+          },
+          "verification": {
+            "status": "verified",
+            "candidates": 111,
+            "candidates_deduped": 35,
+            "panel_votes": 72,
+            "panel_reviewed_findings": 22,
+            "panel_quorum_findings": 22,
+            "unreviewed_candidate_sites": 0,
+            "incomplete_panel_candidates": 0,
+            "attested_findings": 0,
+            "reason": null,
+            "researchers_dispatched": 29,
+            "researchers_returned": 29
+          },
+          "target_kind": "local-path"
+        }
+      }
+    }
+  ]
+}
